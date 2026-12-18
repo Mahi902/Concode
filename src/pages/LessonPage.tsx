@@ -30,7 +30,6 @@ function Player({ courseId, lessonId }: { courseId: string; lessonId: string }) 
 
   // wrapped in an object so React doesn't treat the check function as a state updater
   const setDraft = useCallback((check: (() => boolean) | null) => setDraftState(check ? { check } : null), []);
-  useEffect(() => setDraftState(null), [session.index]);
 
   const exit = () => go("course", courseId);
   const scored = isScored(step);
@@ -44,10 +43,17 @@ function Player({ courseId, lessonId }: { courseId: string; lessonId: string }) 
     }
   }, [session.phase, courseId, lessonId, xpEarned, accuracy]);
 
+  // Clear the old step's draft when moving on. Doing this here (not in an effect) matters:
+  // the new step sets its own draft in an effect, and a parent effect would run after it and wipe it.
+  const advance = () => {
+    setDraftState(null);
+    next();
+  };
+
   const primary = () => {
     if (!draft && !feedback) return;
-    if (feedback) return next();
-    if (!scored) return next();
+    if (feedback) return advance();
+    if (!scored) return advance();
     answer(draft!.check());
   };
 
