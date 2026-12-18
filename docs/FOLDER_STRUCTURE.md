@@ -18,7 +18,9 @@ Concode/
 │   ├── content/loader.ts       ← auto-discovers /content, no registration needed
 │   ├── engine/                 ← lesson session logic + saved progress
 │   ├── components/steps/       ← one component per step type + registry.tsx
-│   ├── mascot/                 ← Conny the fox
+│   ├── mascot/                 ← Conny: emotions, reactions, lines, component
+├── public/mascot/              ← Conny art goes here: conny-<emotion>.svg|png|webp
+├── docs/deploy.yml.txt         ← GitHub Pages workflow (copy to .github/workflows/deploy.yml)
 │   ├── pages/                  ← Home, Course, Lesson, Mascot gallery
 │   ├── types.ts                ← the content schema (source of truth)
 │   └── styles.css
@@ -33,4 +35,4 @@ Concode/
 - A folder or file's name is its ID and is used to store progress. Renaming a lesson resets its saved progress.
 - Run `npm run validate` before pushing content.
 
-See [CONTENT_FORMAT.md](./CONTENT_FORMAT.md) for the JSON shape and [ADDING_STEP_TYPES.md](./ADDING_STEP_TYPES.md) for new kinds of questions.
+See [CONTENT_FORMAT.md](./CONTENT_FORMAT.md), [ADDING_STEP_TYPES.md](./ADDING_STEP_TYPES.md), [MASCOT.md](./MASCOT.md) and [DEPLOY.md](./DEPLOY.md).

@@ -11,3 +11,5 @@ npm run build
 
 - Content lives in `content/` as JSON: [docs/FOLDER_STRUCTURE.md](docs/FOLDER_STRUCTURE.md)
 - Content shape: [docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md)
+- Mascot: [docs/MASCOT.md](docs/MASCOT.md)
+- Deploying: [docs/DEPLOY.md](docs/DEPLOY.md)
