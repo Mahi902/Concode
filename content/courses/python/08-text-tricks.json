@@ -1,0 +1,177 @@
+{
+  "title": "Text tricks",
+  "description": "Count, shout, whisper and repeat.",
+  "icon": "book",
+  "xp": 60,
+  "steps": [
+    {
+      "type": "info",
+      "body": "Text is not just letters sitting there. Python can count it, shout it, whisper it, and even repeat it.",
+      "title": "Text has superpowers"
+    },
+    {
+      "type": "info",
+      "body": "The command len counts how many characters are in some text. It is short for length.",
+      "title": "Counting letters",
+      "code": "print(len(\"cat\"))"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "hello"
+      ],
+      "answer": 1,
+      "code": "print(len(\"hello\"))",
+      "explanation": "h, e, l, l, o. That is 5 letters."
+    },
+    {
+      "type": "info",
+      "body": "A space is a character too. Python counts it like any letter.",
+      "title": "Spaces count too",
+      "code": "print(len(\"a b\"))"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "7",
+        "8",
+        "2",
+        "Error"
+      ],
+      "answer": 1,
+      "code": "print(len(\"hi there\"))",
+      "explanation": "h, i, space, t, h, e, r, e. That is 8."
+    },
+    {
+      "type": "info",
+      "body": "Put .upper() after text and it turns into BIG LETTERS.",
+      "title": "Shouting",
+      "code": "print(\"hello\".upper())"
+    },
+    {
+      "type": "info",
+      "body": "Put .lower() after text and it turns into small letters.",
+      "title": "Whispering",
+      "code": "print(\"HELLO\".lower())"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "PYTHON",
+        "python",
+        "Python",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "print(\"python\".upper())"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "LOUD",
+        "loud",
+        "Loud",
+        "Error"
+      ],
+      "answer": 1,
+      "code": "print(\"LOUD\".lower())"
+    },
+    {
+      "type": "fill",
+      "prompt": "Make the text all capital letters. Type the missing word.",
+      "code": "print(\"sam\".___())",
+      "answers": [
+        "upper"
+      ],
+      "caseSensitive": true
+    },
+    {
+      "type": "info",
+      "body": "These tricks work on boxes too. The dot goes right after the box name.",
+      "title": "Tricks on variables",
+      "code": "name = \"mia\"\nprint(name.upper())"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "Cat",
+        "cat",
+        "CAT",
+        "pet"
+      ],
+      "answer": 1,
+      "code": "pet = \"Cat\"\nprint(pet.lower())",
+      "explanation": "lower makes every letter small."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "print(len(\"dog\")) shows 3.",
+      "answer": true
+    },
+    {
+      "type": "info",
+      "body": "You can multiply text with *. Python repeats it that many times.",
+      "title": "Repeating",
+      "code": "print(\"ha\" * 3)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "abab",
+        "ab2",
+        "4",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "print(\"ab\" * 2)",
+      "explanation": "ab two times is abab."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "print(\"hi\" * 3) shows hi hi hi with spaces between.",
+      "answer": false,
+      "explanation": "There are no spaces. It shows hihihi."
+    },
+    {
+      "type": "order",
+      "prompt": "Build the line that shows HELLO in capital letters.",
+      "tokens": [
+        "print",
+        "(",
+        "\"hello\"",
+        ".upper()",
+        ")"
+      ],
+      "distractors": [
+        ".lower()"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "2",
+        "6",
+        "3",
+        "gogogo"
+      ],
+      "answer": 1,
+      "code": "print(len(\"go\" * 3))",
+      "explanation": "\"go\" * 3 is gogogo. It has 6 letters, so len shows 6."
+    },
+    {
+      "type": "info",
+      "body": "Wow! You can count text, make it loud or quiet, and repeat it. Next you will meet True and False.",
+      "title": "Lesson complete"
+    }
+  ]
+}
