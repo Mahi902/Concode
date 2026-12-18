@@ -4,6 +4,7 @@ import { go, href } from "../router";
 import { completeLesson } from "../engine/progress";
 import { useLessonSession } from "../engine/session";
 import { StepView, isScored } from "../components/steps/registry";
+import Confetti from "../components/Confetti";
 import Icon from "../components/Icon";
 import Conny from "../mascot/Conny";
 import { emotionFor } from "../mascot/reactions";
@@ -63,7 +64,8 @@ function Player({ courseId, lessonId }: { courseId: string; lessonId: string }) 
   if (session.phase === "done") {
     return (
       <main className="page done">
-        <Conny emotion={emotion} size={180} />
+        {accuracy >= 0.7 && <Confetti />}
+        <Conny emotion={emotion} size={200} />
         <div className="bubble">{lineFor(emotion)}</div>
         <h1 className="h1">{lesson.title} complete</h1>
         <div className="summary">
