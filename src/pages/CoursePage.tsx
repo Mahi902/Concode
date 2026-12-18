@@ -1,6 +1,8 @@
 import { getCourse } from "../content/loader";
 import { href } from "../router";
 import { lessonKey, useProgress } from "../engine/progress";
+import { CourseIcon } from "../components/Icon";
+import Icon from "../components/Icon";
 import TopBar from "../components/TopBar";
 
 export default function CoursePage({ courseId }: { courseId: string }) {
@@ -20,7 +22,7 @@ export default function CoursePage({ courseId }: { courseId: string }) {
       <TopBar back={{ to: href(), label: "Courses" }} />
       <main className="page" style={{ ["--accent" as string]: course.color }}>
         <div className="course-head">
-          <span className="course-icon big">{course.icon}</span>
+          <span className="course-icon big"><CourseIcon icon={course.icon} size={40} /></span>
           <div>
             <h1 className="h1">{course.title}</h1>
             <p className="muted">{course.description}</p>
@@ -38,7 +40,7 @@ export default function CoursePage({ courseId }: { courseId: string }) {
               return (
                 <li key={l.id}>
                   <a className={`lesson ${rec ? "done" : ""}`} href={href("course", course.id, "lesson", l.id)}>
-                    <span className="lesson-badge">{rec ? "✓" : l.icon ?? i + 1}</span>
+                    <span className="lesson-badge">{rec ? <Icon name="check" size={22} /> : l.icon ? <CourseIcon icon={l.icon} size={22} /> : i + 1}</span>
                     <span className="lesson-text">
                       <strong>{l.title}</strong>
                       {l.description && <span>{l.description}</span>}

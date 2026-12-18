@@ -8,7 +8,7 @@ export interface Course {
   id: string; // folder name, e.g. "python"
   title: string;
   description: string;
-  icon: string; // emoji or short text
+  icon: string; // built-in icon name (see src/components/Icon.tsx) or 1-2 letters. No emoji.
   color: string; // hex, used as the course accent
   order?: number; // sort position on the home screen (lower first)
   lessons: Lesson[]; // filled in by the loader from the lesson files

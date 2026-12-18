@@ -35,7 +35,6 @@ export default function Conny({ emotion = "idle", size = 120, still }: Props) {
     >
       {missing ? (
         <div className="conny-placeholder" style={{ fontSize: Math.max(10, size / 8) }}>
-          <span>🦊</span>
           <span>{info.label}</span>
         </div>
       ) : (

@@ -1,6 +1,7 @@
 import { courses } from "../content/loader";
 import { href } from "../router";
 import { lessonKey, liveStreak, useProgress } from "../engine/progress";
+import { CourseIcon } from "../components/Icon";
 import TopBar from "../components/TopBar";
 import Conny from "../mascot/Conny";
 import { lineFor } from "../mascot/lines";
@@ -30,7 +31,7 @@ export default function Home() {
               const done = c.lessons.filter((l) => p.completed[lessonKey(c.id, l.id)]).length;
               return (
                 <a key={c.id} className="course" href={href("course", c.id)} style={{ ["--accent" as string]: c.color }}>
-                  <span className="course-icon">{c.icon}</span>
+                  <span className="course-icon"><CourseIcon icon={c.icon} /></span>
                   <span className="course-text">
                     <strong>{c.title}</strong>
                     <span>{c.description}</span>

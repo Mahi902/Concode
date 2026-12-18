@@ -5,8 +5,13 @@ import { join } from "node:path";
 const root = new URL("../content/courses", import.meta.url).pathname;
 const errors = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
+const EMOJI = /\p{Extended_Pictographic}/u;
 const read = (p) => {
-  try { return JSON.parse(readFileSync(p, "utf8")); }
+  try {
+    const text = readFileSync(p, "utf8");
+    if (EMOJI.test(text)) err(p, "contains an emoji (not allowed)");
+    return JSON.parse(text);
+  }
   catch (e) { err(p, `invalid JSON (${e.message})`); return null; }
 };
 

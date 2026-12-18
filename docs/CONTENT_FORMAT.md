@@ -6,7 +6,7 @@
 {
   "title": "Python",
   "description": "Start from zero.",
-  "icon": "🐍",
+  "icon": "code",
   "color": "#3776AB",
   "order": 1
 }
@@ -20,7 +20,7 @@
 {
   "title": "Hello, world",
   "description": "optional",
-  "icon": "👋",
+  "icon": "star",
   "xp": 20,
   "steps": [ ... ]
 }
@@ -41,3 +41,9 @@ Every scored step may also have `"explanation"` (shown after answering) and `"co
 | `order`     | `prompt`, `tokens: string[]` (correct order), optional `distractors: string[]` |
 
 The canonical definitions are in `src/types.ts`. A full working example is `content/courses/_template/01-example-lesson.json`.
+
+## Icons
+
+`icon` is a built-in icon name or 1-2 letters of plain text (for example `"Py"`). **Emoji are not allowed** and `npm run validate` fails on them.
+
+Built-in names: flame, bolt, check, close, back, star, code, puzzle, flask, book, rocket, trophy, globe. Add more in `src/components/Icon.tsx`.
