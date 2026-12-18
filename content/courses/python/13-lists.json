@@ -1,0 +1,185 @@
+{
+  "title": "Lists",
+  "description": "One box that holds many things.",
+  "icon": "book",
+  "xp": 70,
+  "steps": [
+    {
+      "type": "info",
+      "body": "So far a variable holds one thing. But a toy box holds many toys. In Python, a list is a toy box. It holds many things together.",
+      "title": "A toy box"
+    },
+    {
+      "type": "info",
+      "body": "A list uses square brackets [ ]. Things inside are split with commas.",
+      "title": "Making a list",
+      "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which brackets make a list?",
+      "options": [
+        "[ ]",
+        "< >",
+        "# #"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "info",
+      "body": "Every thing in a list has a spot number. It is called an index. Careful: counting starts at 0, not 1! The first thing is spot 0.",
+      "title": "Spots",
+      "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[0])"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "apple",
+        "banana",
+        "cherry"
+      ],
+      "answer": 0,
+      "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[0])",
+      "explanation": "Spot 0 is the first thing."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "apple",
+        "banana",
+        "cherry"
+      ],
+      "answer": 2,
+      "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[2])",
+      "explanation": "Spots go 0, 1, 2. Spot 2 is the third thing."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "apple",
+        "banana",
+        "cherry"
+      ],
+      "answer": 1,
+      "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[1])"
+    },
+    {
+      "type": "truefalse",
+      "prompt": "In a list, the first spot is number 1.",
+      "answer": false,
+      "explanation": "The first spot is number 0."
+    },
+    {
+      "type": "fill",
+      "prompt": "Type the spot number of the first thing.",
+      "code": "fruits = [\"apple\", \"banana\"]\nprint(fruits[___])",
+      "answers": [
+        "0"
+      ]
+    },
+    {
+      "type": "info",
+      "body": "len tells you how many things are in a list. len is short for length.",
+      "title": "How many",
+      "code": "pets = [\"cat\", \"dog\"]\nprint(len(pets))"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "2",
+        "3",
+        "cat"
+      ],
+      "answer": 0,
+      "code": "pets = [\"cat\", \"dog\"]\nprint(len(pets))",
+      "explanation": "There are two pets, so len gives 2."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "code": "print(len([\"a\", \"b\", \"c\", \"d\"]))",
+      "explanation": "Count them: a, b, c, d. That is 4."
+    },
+    {
+      "type": "info",
+      "body": "append puts a new thing at the end of the list.",
+      "title": "Adding",
+      "code": "pets = [\"cat\", \"dog\"]\npets.append(\"fish\")\nprint(len(pets))"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "2",
+        "3",
+        "fish"
+      ],
+      "answer": 1,
+      "code": "pets = [\"cat\", \"dog\"]\npets.append(\"fish\")\nprint(len(pets))",
+      "explanation": "The list had 2 things. fish makes 3."
+    },
+    {
+      "type": "fill",
+      "prompt": "Type the command that adds a thing to the end.",
+      "code": "pets = [\"cat\"]\npets.___(\"bird\")",
+      "answers": [
+        "append"
+      ],
+      "caseSensitive": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "10",
+        "20",
+        "30"
+      ],
+      "answer": 1,
+      "code": "nums = [10, 20, 30]\nprint(nums[1])",
+      "explanation": "Spot 1 is the second thing."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "40",
+        "50",
+        "12"
+      ],
+      "answer": 0,
+      "code": "nums = [10, 20, 30]\nprint(nums[0] + nums[2])",
+      "explanation": "nums[0] is 10 and nums[2] is 30. 10 + 30 is 40."
+    },
+    {
+      "type": "order",
+      "prompt": "Build a line that shows the first thing in fruits.",
+      "tokens": [
+        "print(",
+        "fruits",
+        "[",
+        "0",
+        "]",
+        ")"
+      ],
+      "distractors": [
+        "{"
+      ]
+    },
+    {
+      "type": "info",
+      "body": "Super! You can now keep many things in one list.",
+      "title": "Lesson complete"
+    }
+  ]
+}

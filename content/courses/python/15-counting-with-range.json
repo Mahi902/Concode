@@ -1,0 +1,195 @@
+{
+  "title": "Counting with range",
+  "description": "Make numbers to count with.",
+  "icon": "flame",
+  "xp": 80,
+  "steps": [
+    {
+      "type": "info",
+      "body": "What if you want to repeat something 5 times, but you do not have a list? Python can make numbers for you. The helper is called range.",
+      "title": "No list?"
+    },
+    {
+      "type": "info",
+      "body": "range(3) makes the numbers 0, 1 and 2. It starts at 0 and stops before 3.",
+      "title": "range",
+      "code": "for i in range(3):\n    print(i)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "0, 1, 2",
+        "1, 2, 3",
+        "0, 1, 2, 3"
+      ],
+      "answer": 0,
+      "code": "for i in range(3):\n    print(i)",
+      "explanation": "It starts at 0 and stops before 3."
+    },
+    {
+      "type": "mcq",
+      "prompt": "How many numbers does range(5) make?",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "They are 0, 1, 2, 3, 4. That is 5 numbers."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What is the last number range(4) makes?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "range(4) makes 0, 1, 2, 3. It stops before 4."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "range(3) includes the number 3.",
+      "answer": false,
+      "explanation": "It stops before 3."
+    },
+    {
+      "type": "info",
+      "body": "If you only want to repeat, you do not need to use the number. range(3) means do it 3 times.",
+      "title": "Just repeating",
+      "code": "for i in range(3):\n    print(\"Hello\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "How many times is Hello shown?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 0,
+      "code": "for i in range(3):\n    print(\"Hello\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "How many times is Hello shown?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "code": "for i in range(4):\n    print(\"Hello\")"
+    },
+    {
+      "type": "fill",
+      "prompt": "Say Hi 6 times. Type the number.",
+      "code": "for i in range(___):\n    print(\"Hi\")",
+      "answers": [
+        "6"
+      ]
+    },
+    {
+      "type": "info",
+      "body": "You can give range two numbers. The first is where to start. The second is where to stop, and it stops before it.",
+      "title": "Start and stop",
+      "code": "for i in range(1, 4):\n    print(i)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "1, 2, 3",
+        "1, 2, 3, 4",
+        "2, 3, 4"
+      ],
+      "answer": 0,
+      "code": "for i in range(1, 4):\n    print(i)",
+      "explanation": "It starts at 1 and stops before 4."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does range(2, 5) make?",
+      "options": [
+        "2, 3, 4",
+        "2, 3, 4, 5",
+        "3, 4, 5"
+      ],
+      "answer": 0,
+      "explanation": "It starts at 2 and stops before 5."
+    },
+    {
+      "type": "mcq",
+      "prompt": "How many numbers does range(1, 6) make?",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "They are 1, 2, 3, 4, 5. That is 5 numbers."
+    },
+    {
+      "type": "info",
+      "body": "Let us add the numbers 1, 2, 3 and 4.",
+      "title": "Adding with range",
+      "code": "total = 0\nfor n in range(1, 5):\n    total = total + n\nprint(total)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "4",
+        "10",
+        "15"
+      ],
+      "answer": 1,
+      "code": "total = 0\nfor n in range(1, 5):\n    total = total + n\nprint(total)",
+      "explanation": "1 + 2 + 3 + 4 is 10."
+    },
+    {
+      "type": "info",
+      "body": "Mix it with input. The user chooses how many times.",
+      "title": "Ask, then repeat",
+      "code": "times = int(input(\"How many? \"))\nfor i in range(times):\n    print(\"Yay\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Sam types 2. How many times is Yay shown?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "code": "times = int(input(\"How many? \"))\nfor i in range(times):\n    print(\"Yay\")",
+      "explanation": "range(2) means 2 times."
+    },
+    {
+      "type": "order",
+      "prompt": "Build a loop that runs 3 times.",
+      "tokens": [
+        "for",
+        "i",
+        "in",
+        "range(3)",
+        ":"
+      ],
+      "distractors": [
+        "if"
+      ]
+    },
+    {
+      "type": "truefalse",
+      "prompt": "range(1, 4) starts at 1.",
+      "answer": true
+    },
+    {
+      "type": "info",
+      "body": "You finished 15 lessons! Your programs can now choose, keep lists, and repeat. Keep going.",
+      "title": "Lesson complete"
+    }
+  ]
+}

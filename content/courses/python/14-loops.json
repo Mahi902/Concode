@@ -1,0 +1,188 @@
+{
+  "title": "Loops",
+  "description": "Do something again and again.",
+  "icon": "rocket",
+  "xp": 80,
+  "steps": [
+    {
+      "type": "info",
+      "body": "Clap your hands 5 times. You would not say clap, clap, clap, clap, clap each time. You would say clap 5 times. Python has a way to repeat things. It is called a loop.",
+      "title": "Again and again"
+    },
+    {
+      "type": "info",
+      "body": "A for loop takes each thing in a list, one at a time, and runs the lines inside.",
+      "title": "for",
+      "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nfor fruit in fruits:\n    print(fruit)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "How many lines does this show?",
+      "options": [
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": 1,
+      "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nfor fruit in fruits:\n    print(fruit)",
+      "explanation": "There are 3 fruits, so print runs 3 times."
+    },
+    {
+      "type": "info",
+      "body": "In for fruit in fruits, the word fruit is a name Python uses for the thing it is holding right now. First it is apple, then banana, then cherry. You choose the name.",
+      "title": "The helper name"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "cat, then dog",
+        "dog, then cat",
+        "pet, then pet"
+      ],
+      "answer": 0,
+      "code": "for pet in [\"cat\", \"dog\"]:\n    print(pet)",
+      "explanation": "Python goes in order. cat first, then dog."
+    },
+    {
+      "type": "info",
+      "body": "Just like if, the for line ends with a colon. And the lines inside are pushed to the right with a gap.",
+      "title": "Colon and gap"
+    },
+    {
+      "type": "fill",
+      "prompt": "Type the missing symbol.",
+      "code": "pets = [\"cat\", \"dog\"]\nfor pet in pets___\n    print(pet)",
+      "answers": [
+        ":"
+      ]
+    },
+    {
+      "type": "truefalse",
+      "prompt": "The lines inside a loop run once for each thing in the list.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "How many times does Hi get shown?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "code": "names = [\"Ann\", \"Bo\", \"Cy\", \"Di\"]\nfor name in names:\n    print(\"Hi \" + name)",
+      "explanation": "There are 4 names, so 4 times."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What is the first line shown?",
+      "options": [
+        "Hi Ann",
+        "Hi Di",
+        "Hi"
+      ],
+      "answer": 0,
+      "code": "names = [\"Ann\", \"Bo\", \"Cy\", \"Di\"]\nfor name in names:\n    print(\"Hi \" + name)"
+    },
+    {
+      "type": "info",
+      "body": "A line that is not pushed in is outside the loop. It runs only once, after the loop is finished.",
+      "title": "Ending the loop",
+      "code": "for n in [1, 2]:\n    print(\"tick\")\nprint(\"done\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What is shown last?",
+      "options": [
+        "tick",
+        "done",
+        "2"
+      ],
+      "answer": 1,
+      "code": "for n in [1, 2]:\n    print(\"tick\")\nprint(\"done\")",
+      "explanation": "done is outside the loop, so it comes after all the ticks."
+    },
+    {
+      "type": "mcq",
+      "prompt": "How many times is tick shown?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "code": "for n in [1, 2]:\n    print(\"tick\")\nprint(\"done\")"
+    },
+    {
+      "type": "info",
+      "body": "A loop is great for adding. Remember changing variables? Here total grows with each number.",
+      "title": "Adding up",
+      "code": "total = 0\nfor n in [1, 2, 3]:\n    total = total + n\nprint(total)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "3",
+        "6",
+        "123"
+      ],
+      "answer": 1,
+      "code": "total = 0\nfor n in [1, 2, 3]:\n    total = total + n\nprint(total)",
+      "explanation": "0 + 1 is 1. 1 + 2 is 3. 3 + 3 is 6."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "5",
+        "10",
+        "55"
+      ],
+      "answer": 1,
+      "code": "total = 0\nfor n in [5, 5]:\n    total = total + n\nprint(total)",
+      "explanation": "0 + 5 is 5. Then 5 + 5 is 10."
+    },
+    {
+      "type": "fill",
+      "prompt": "Type the word that starts a loop.",
+      "code": "___ pet in pets:\n    print(pet)",
+      "answers": [
+        "for"
+      ],
+      "caseSensitive": true
+    },
+    {
+      "type": "order",
+      "prompt": "Build the start of a loop over items.",
+      "tokens": [
+        "for",
+        "item",
+        "in",
+        "items",
+        ":"
+      ],
+      "distractors": [
+        "if"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which line is written correctly?",
+      "options": [
+        "for x in items",
+        "for x in items:",
+        "For x in items:",
+        "for x of items:"
+      ],
+      "answer": 1,
+      "explanation": "It needs a small f, the word in, and a colon at the end."
+    },
+    {
+      "type": "info",
+      "body": "Awesome! Loops let the computer do boring work for you.",
+      "title": "Lesson complete"
+    }
+  ]
+}
