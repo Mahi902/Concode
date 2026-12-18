@@ -12,15 +12,17 @@ Concode/
 │           ├── 01-hello.json   ← one file per lesson, sorted by file name
 │           └── 02-variables.json
 ├── docs/                       ← you are here
+│   └── deploy.yml.txt          ← GitHub Pages workflow (copy to .github/workflows/deploy.yml)
+├── public/
+│   └── mascot/                 ← Conny art: conny-<emotion>.svg|png|webp
 ├── scripts/
-│   └── validate-content.mjs    ← `npm run validate` checks every JSON file
+│   ├── validate-content.mjs    ← `npm run validate` checks every JSON file
+│   └── build-mascot.mjs        ← `npm run mascot` redraws Conny's SVGs
 ├── src/                        ← the app (no content in here)
 │   ├── content/loader.ts       ← auto-discovers /content, no registration needed
 │   ├── engine/                 ← lesson session logic + saved progress
 │   ├── components/steps/       ← one component per step type + registry.tsx
 │   ├── mascot/                 ← Conny: emotions, reactions, lines, component
-├── public/mascot/              ← Conny art goes here: conny-<emotion>.svg|png|webp
-├── docs/deploy.yml.txt         ← GitHub Pages workflow (copy to .github/workflows/deploy.yml)
 │   ├── pages/                  ← Home, Course, Lesson, Mascot gallery
 │   ├── types.ts                ← the content schema (source of truth)
 │   └── styles.css

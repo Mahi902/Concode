@@ -6,6 +6,7 @@ A code-learning platform in the spirit of Duolingo and Mimo. Short lessons, inst
 npm install
 npm run dev        # start the app
 npm run validate   # check content files
+npm run mascot     # redraw Conny's emotion SVGs
 npm run build
 ```
 
