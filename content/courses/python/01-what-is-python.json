@@ -1,0 +1,126 @@
+{
+  "title": "What is Python?",
+  "description": "Meet your new computer language.",
+  "icon": "rocket",
+  "xp": 30,
+  "steps": [
+    {
+      "type": "info",
+      "body": "Computers are very fast, but they cannot think for themselves. They only do exactly what they are told.",
+      "title": "Computers need instructions"
+    },
+    {
+      "type": "info",
+      "body": "A program is a list of instructions for a computer. Like a recipe tells you how to bake a cake, a program tells a computer what to do."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What is a program?",
+      "options": [
+        "A list of instructions for a computer",
+        "A kind of computer screen",
+        "A game only kids can play",
+        "A cable"
+      ],
+      "answer": 0,
+      "explanation": "Yes! A program is a list of instructions, like a recipe."
+    },
+    {
+      "type": "info",
+      "body": "Computers do not understand English. We talk to them using a special language. Python is one of those languages, and it is one of the easiest to learn.",
+      "title": "Meet Python"
+    },
+    {
+      "type": "info",
+      "body": "Fun fact: Python is named after a comedy show called Monty Python, not after the snake!"
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Python is a language we use to give instructions to a computer.",
+      "answer": true
+    },
+    {
+      "type": "truefalse",
+      "prompt": "A computer can guess what you want without any instructions.",
+      "answer": false,
+      "explanation": "Computers only do what they are told. That is why instructions matter."
+    },
+    {
+      "type": "info",
+      "body": "Here is a tiny Python program. It has three lines. Do not worry about what the words mean yet. We will learn them soon.",
+      "title": "Your first look at code",
+      "code": "print(\"A\")\nprint(\"B\")\nprint(\"C\")"
+    },
+    {
+      "type": "info",
+      "body": "Python reads a program from the top to the bottom, one line at a time, just like you read a book."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which line does Python run FIRST?",
+      "options": [
+        "print(\"A\")",
+        "print(\"B\")",
+        "print(\"C\")"
+      ],
+      "answer": 0,
+      "code": "print(\"A\")\nprint(\"B\")\nprint(\"C\")",
+      "explanation": "The top line runs first. Python reads from the top down."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which line does Python run LAST?",
+      "options": [
+        "print(\"A\")",
+        "print(\"B\")",
+        "print(\"C\")"
+      ],
+      "answer": 2,
+      "code": "print(\"A\")\nprint(\"B\")\nprint(\"C\")",
+      "explanation": "The bottom line is last."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Python reads a program from the bottom to the top.",
+      "answer": false
+    },
+    {
+      "type": "info",
+      "body": "Python is very careful. If you spell something wrong, it gets confused and shows an error. Do not worry! Everyone makes errors, even experts. Errors help us learn.",
+      "title": "Errors are okay"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Python shows an error. What should you do?",
+      "options": [
+        "Give up forever",
+        "Stay calm and look for the mistake",
+        "Throw the computer",
+        "Delete everything"
+      ],
+      "answer": 1,
+      "explanation": "Errors are normal. Read it, find the mistake, fix it, and try again."
+    },
+    {
+      "type": "order",
+      "prompt": "Put the words in order to make a true sentence.",
+      "tokens": [
+        "A",
+        "program",
+        "is",
+        "a",
+        "list",
+        "of",
+        "instructions"
+      ],
+      "distractors": [
+        "pizza"
+      ]
+    },
+    {
+      "type": "info",
+      "body": "Great start! You learned that a program is a list of instructions, that Python is a language for talking to computers, and that Python reads from top to bottom. Next, you will write your very own line of code.",
+      "title": "Lesson complete"
+    }
+  ]
+}
