@@ -1,1 +1,13 @@
 # Concode
+
+A code-learning platform in the spirit of Duolingo and Mimo. Short lessons, instant feedback, and Conny the fox cheering you on.
+
+```bash
+npm install
+npm run dev        # start the app
+npm run validate   # check content files
+npm run build
+```
+
+- Content lives in `content/` as JSON: [docs/FOLDER_STRUCTURE.md](docs/FOLDER_STRUCTURE.md)
+- Content shape: [docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md)
