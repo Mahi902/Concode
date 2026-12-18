@@ -1,0 +1,194 @@
+{
+  "title": "Your first game",
+  "description": "Build a number guessing game.",
+  "icon": "trophy",
+  "xp": 100,
+  "steps": [
+    {
+      "type": "info",
+      "body": "Time to make a real game! The computer hides a secret number. You try to guess it. After each guess, the computer says if your guess is too small or too big. We will build it in small pieces. Every piece is something you already know.",
+      "title": "Let us build a game"
+    },
+    {
+      "type": "info",
+      "body": "First we need a box to hold the secret number. We will say it is 7. In real games the computer picks a random number, but we will learn that later.",
+      "title": "Piece 1: the secret",
+      "code": "secret = 7"
+    },
+    {
+      "type": "info",
+      "body": "We ask the player for a number. Remember: input always gives back text, even if the player types digits. int turns text into a real number, so we can compare it later.",
+      "title": "Piece 2: asking for a guess",
+      "code": "guess = int(input(\"Guess: \"))"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Why do we put int around input?",
+      "options": [
+        "To turn the typed text into a number",
+        "To make the text big",
+        "To hide the secret"
+      ],
+      "answer": 0,
+      "explanation": "Text cannot be compared with > and < the way numbers can. int turns it into a number."
+    },
+    {
+      "type": "info",
+      "body": "Now we compare the guess with the secret. There are three cases, so we use if, elif and else.",
+      "title": "Piece 3: checking the guess",
+      "code": "if guess == secret:\n    print(\"You got it!\")\nelif guess < secret:\n    print(\"Too small\")\nelse:\n    print(\"Too big\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "The secret is 7. The player types 3. What is shown?",
+      "options": [
+        "You got it!",
+        "Too small",
+        "Too big"
+      ],
+      "answer": 1,
+      "code": "secret = 7\nguess = 3\nif guess == secret:\n    print(\"You got it!\")\nelif guess < secret:\n    print(\"Too small\")\nelse:\n    print(\"Too big\")",
+      "explanation": "3 is smaller than 7."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The secret is 7. The player types 9. What is shown?",
+      "options": [
+        "You got it!",
+        "Too small",
+        "Too big"
+      ],
+      "answer": 2,
+      "code": "secret = 7\nguess = 9\nif guess == secret:\n    print(\"You got it!\")\nelif guess < secret:\n    print(\"Too small\")\nelse:\n    print(\"Too big\")",
+      "explanation": "9 is bigger than 7."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The secret is 7. The player types 7. What is shown?",
+      "options": [
+        "You got it!",
+        "Too small",
+        "Too big"
+      ],
+      "answer": 0,
+      "code": "secret = 7\nguess = 7\nif guess == secret:\n    print(\"You got it!\")\nelif guess < secret:\n    print(\"Too small\")\nelse:\n    print(\"Too big\")",
+      "explanation": "7 is the same as 7, so the first question is True."
+    },
+    {
+      "type": "info",
+      "body": "One guess is not enough. We want to keep asking until the player is right. That is a job for while. The loop keeps going while guess is not the same as secret. Before the loop we write guess = 0. Why? The while question needs a guess box to look at the very first time, before the player has typed anything. 0 is just a starting value that is never the secret.",
+      "title": "Piece 4: keep asking",
+      "code": "secret = 7\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess: \"))\n    if guess < secret:\n        print(\"Too small\")\n    elif guess > secret:\n        print(\"Too big\")\nprint(\"You got it!\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What is guess = 0 for?",
+      "options": [
+        "It gives the box a starting value so the while question can be asked the first time",
+        "It makes the secret number 0",
+        "It shows 0 on the screen"
+      ],
+      "answer": 0,
+      "code": "secret = 7\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess: \"))\n    if guess < secret:\n        print(\"Too small\")\n    elif guess > secret:\n        print(\"Too big\")\nprint(\"You got it!\")",
+      "explanation": "guess must exist before the while line looks at it."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Tom types 3, then 9, then 7. How many times is Guess: asked?",
+      "options": [
+        "2",
+        "3",
+        "7"
+      ],
+      "answer": 1,
+      "code": "secret = 7\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess: \"))\n    if guess < secret:\n        print(\"Too small\")\n    elif guess > secret:\n        print(\"Too big\")\nprint(\"You got it!\")",
+      "explanation": "Once for each guess. 3, 9, 7. That is 3 times."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does Tom see after typing 9?",
+      "options": [
+        "Too small",
+        "Too big",
+        "You got it!"
+      ],
+      "answer": 1,
+      "code": "secret = 7\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess: \"))\n    if guess < secret:\n        print(\"Too small\")\n    elif guess > secret:\n        print(\"Too big\")\nprint(\"You got it!\")",
+      "explanation": "9 is bigger than 7."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What is shown at the very end?",
+      "options": [
+        "Too big",
+        "You got it!",
+        "Guess: "
+      ],
+      "answer": 1,
+      "code": "secret = 7\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess: \"))\n    if guess < secret:\n        print(\"Too small\")\n    elif guess > secret:\n        print(\"Too big\")\nprint(\"You got it!\")",
+      "explanation": "The last line is not pushed in. It runs once, after the loop stops."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "print(\"You got it!\") is outside the loop.",
+      "answer": true,
+      "explanation": "It has no gap in front, so it is not inside the while."
+    },
+    {
+      "type": "info",
+      "body": "Let us count how many guesses the player needs. We make a box called tries that starts at 0. Each round we add 1. At the end we want to join text and a number, but + cannot join the two. The command str turns a number into text. str(3) becomes the text 3. Then + can join it.",
+      "title": "Piece 5: counting tries",
+      "code": "secret = 7\nguess = 0\ntries = 0\nwhile guess != secret:\n    guess = int(input(\"Guess: \"))\n    tries = tries + 1\n    if guess < secret:\n        print(\"Too small\")\n    elif guess > secret:\n        print(\"Too big\")\nprint(\"You got it in \" + str(tries) + \" tries!\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does str(3) do?",
+      "options": [
+        "Turns the number 3 into text",
+        "Adds 3",
+        "Shows 3 times"
+      ],
+      "answer": 0,
+      "explanation": "str is short for string, which is another name for text."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Tom types 3, then 9, then 7. What is the last line shown?",
+      "options": [
+        "You got it in 1 tries!",
+        "You got it in 3 tries!",
+        "You got it in 7 tries!"
+      ],
+      "answer": 1,
+      "code": "secret = 7\nguess = 0\ntries = 0\nwhile guess != secret:\n    guess = int(input(\"Guess: \"))\n    tries = tries + 1\n    if guess < secret:\n        print(\"Too small\")\n    elif guess > secret:\n        print(\"Too big\")\nprint(\"You got it in \" + str(tries) + \" tries!\")",
+      "explanation": "tries goes up by 1 on every guess. Three guesses, so 3."
+    },
+    {
+      "type": "fill",
+      "prompt": "Type the symbol that adds 1 to tries each round.",
+      "code": "tries = tries ___ 1",
+      "answers": [
+        "+"
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Build the while line that keeps going until the guess is the secret.",
+      "tokens": [
+        "while",
+        "guess",
+        "!=",
+        "secret",
+        ":"
+      ],
+      "distractors": [
+        "for"
+      ]
+    },
+    {
+      "type": "info",
+      "body": "You made a real game! You used input, int, variables, while, if, elif, else, and str, all in one program. Try changing the secret number, or the messages. Playing with code is how you learn.",
+      "title": "Lesson complete"
+    }
+  ]
+}

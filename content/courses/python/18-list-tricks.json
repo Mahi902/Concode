@@ -1,0 +1,192 @@
+{
+  "title": "List tricks",
+  "description": "Swap, find, remove and sort.",
+  "icon": "star",
+  "xp": 80,
+  "steps": [
+    {
+      "type": "info",
+      "body": "A list is like a toy box. You can swap a toy, check if a toy is inside, take a toy out, and put the toys in order. Let us learn each trick, one at a time.",
+      "title": "Lists can change"
+    },
+    {
+      "type": "info",
+      "body": "To swap, write the list name, the spot number in square brackets, an equals sign, and the new thing. The new thing goes into that spot. The old thing is gone.",
+      "title": "Swapping a thing",
+      "code": "pets = [\"cat\", \"dog\", \"fish\"]\npets[1] = \"bird\"\nprint(pets[1])"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "dog",
+        "bird",
+        "fish"
+      ],
+      "answer": 1,
+      "code": "pets = [\"cat\", \"dog\", \"fish\"]\npets[1] = \"bird\"\nprint(pets[1])",
+      "explanation": "Spot 1 was dog. We swapped it for bird."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "cat",
+        "bird",
+        "fish"
+      ],
+      "answer": 0,
+      "code": "pets = [\"cat\", \"dog\", \"fish\"]\npets[1] = \"bird\"\nprint(pets[0])",
+      "explanation": "Only spot 1 changed. Spot 0 is still cat."
+    },
+    {
+      "type": "info",
+      "body": "The word in asks a question: is this thing inside the list? Python answers True or False.",
+      "title": "Is it in there?",
+      "code": "pets = [\"cat\", \"dog\"]\nprint(\"dog\" in pets)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "code": "pets = [\"cat\", \"dog\"]\nprint(\"dog\" in pets)",
+      "explanation": "dog is in the list, so the answer is True."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "code": "pets = [\"cat\", \"dog\"]\nprint(\"fish\" in pets)",
+      "explanation": "There is no fish in the list, so the answer is False."
+    },
+    {
+      "type": "info",
+      "body": "Because in gives True or False, we can use it with if.",
+      "title": "in with if",
+      "code": "pets = [\"cat\", \"dog\"]\nif \"cat\" in pets:\n    print(\"Found cat\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "Found cat",
+        "Nothing"
+      ],
+      "answer": 0,
+      "code": "pets = [\"cat\", \"dog\"]\nif \"cat\" in pets:\n    print(\"Found cat\")",
+      "explanation": "cat is in the list, so the question is True and the line runs."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "in gives the answer True or False.",
+      "answer": true
+    },
+    {
+      "type": "info",
+      "body": "remove takes a thing out of the list. Put the thing you want to take out in the brackets.",
+      "title": "Taking a thing out",
+      "code": "pets = [\"cat\", \"dog\", \"fish\"]\npets.remove(\"dog\")\nprint(len(pets))"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "2",
+        "3",
+        "dog"
+      ],
+      "answer": 0,
+      "code": "pets = [\"cat\", \"dog\", \"fish\"]\npets.remove(\"dog\")\nprint(len(pets))",
+      "explanation": "There were 3 pets. We took one out, so 2 are left."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "cat",
+        "dog",
+        "fish"
+      ],
+      "answer": 1,
+      "code": "pets = [\"cat\", \"dog\", \"fish\"]\npets.remove(\"cat\")\nprint(pets[0])",
+      "explanation": "cat is gone, so the others slide up. dog is now at spot 0."
+    },
+    {
+      "type": "fill",
+      "prompt": "Type the command that takes a thing out of a list.",
+      "code": "pets = [\"cat\", \"dog\"]\npets.___(\"dog\")",
+      "answers": [
+        "remove"
+      ],
+      "caseSensitive": true
+    },
+    {
+      "type": "info",
+      "body": "sort puts the things in order. Numbers go from small to big. Words go in ABC order. Careful: it changes the list itself.",
+      "title": "Putting in order",
+      "code": "nums = [3, 1, 2]\nnums.sort()\nprint(nums[0])"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "3",
+        "1",
+        "2"
+      ],
+      "answer": 1,
+      "code": "nums = [3, 1, 2]\nnums.sort()\nprint(nums[0])",
+      "explanation": "After sort the list is 1, 2, 3. Spot 0 is 1."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "2",
+        "5",
+        "9"
+      ],
+      "answer": 0,
+      "code": "nums = [5, 2, 9]\nnums.sort()\nprint(nums[0])",
+      "explanation": "The smallest number goes first."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "Zed",
+        "Amy",
+        "Bo"
+      ],
+      "answer": 1,
+      "code": "names = [\"Zed\", \"Amy\", \"Bo\"]\nnames.sort()\nprint(names[0])",
+      "explanation": "In ABC order, Amy comes first."
+    },
+    {
+      "type": "order",
+      "prompt": "Build a line that takes dog out of pets.",
+      "tokens": [
+        "pets",
+        ".remove(",
+        "\"dog\"",
+        ")"
+      ],
+      "distractors": [
+        ".add("
+      ]
+    },
+    {
+      "type": "info",
+      "body": "Brilliant! Your lists can now swap, search, shrink and sort.",
+      "title": "Lesson complete"
+    }
+  ]
+}
