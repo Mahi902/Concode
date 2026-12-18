@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getCourse, getLesson } from "../content/loader";
 import { go, href } from "../router";
-import { completeLesson } from "../engine/progress";
+import { completeLesson, unlockedCount, useProgress } from "../engine/progress";
 import { useLessonSession } from "../engine/session";
 import { StepView, isScored } from "../components/steps/registry";
 import Confetti from "../components/Confetti";
@@ -12,11 +12,21 @@ import { lineFor } from "../mascot/lines";
 
 export default function LessonPage({ courseId, lessonId }: { courseId: string; lessonId: string }) {
   const lesson = getLesson(courseId, lessonId);
-  if (!lesson || !getCourse(courseId))
+  const course = getCourse(courseId);
+  const p = useProgress();
+  if (!lesson || !course)
     return (
       <main className="page">
         <p className="empty">Lesson not found.</p>
         <a className="btn" href={href()}>Home</a>
+      </main>
+    );
+  const ids = course.lessons.map((l) => l.id);
+  if (ids.indexOf(lessonId) >= unlockedCount(courseId, ids, p))
+    return (
+      <main className="page">
+        <p className="empty">Finish the lessons before this one first. Then it opens up.</p>
+        <a className="btn" href={href("course", courseId)}>Back to the course</a>
       </main>
     );
   return <Player key={`${courseId}/${lessonId}`} courseId={courseId} lessonId={lessonId} />;

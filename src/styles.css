@@ -212,8 +212,7 @@ body {
 .lesson-badge { width: 52px; height: 52px; font-family: var(--display); font-size: 1.3rem; box-shadow: inset 0 -4px 0 rgba(0,0,0,.2); }
 .lesson.done { border-color: var(--good); }
 .lesson-list { gap: 14px; }
-.lesson-list li:nth-child(4n+2) { margin-left: 22px; }
-.lesson-list li:nth-child(4n+4) { margin-right: 22px; }
+.lesson-more { text-align: center; color: var(--muted); font-weight: 700; margin: 18px 0 0; }
 
 .lesson-top { padding: 18px 20px; }
 .close { color: var(--muted); width: 40px; height: 40px; border-radius: 12px; }
