@@ -18,4 +18,5 @@ npm run build
 ## Style rules
 
 - No emoji anywhere (app, content, docs). Use the built-in SVG icons in `src/components/Icon.tsx`.
+- Teach as if the learner knows nothing. Explain every new word before using it, walk through code step by step, and never assume earlier knowledge beyond what a previous lesson taught.
 - Keep it bright, chunky and friendly for kids. Colours and radii live at the top of the polish block in `src/styles.css`.

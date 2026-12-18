@@ -1,0 +1,176 @@
+{
+  "title": "Your own commands",
+  "description": "Teach Python a new trick.",
+  "icon": "rocket",
+  "xp": 90,
+  "steps": [
+    {
+      "type": "info",
+      "body": "You already use commands that other people made, like print, input and len. Now you will make your own! A command you make is called a function. It is like teaching a dog a trick. First you teach the trick and give it a name. Later you say the name, and the dog does the trick.",
+      "title": "Making a command"
+    },
+    {
+      "type": "info",
+      "body": "def is short for define, which means to make something new. After def comes the name we choose, then round brackets (), then a colon. The lines inside are pushed in with a gap, just like if and for.",
+      "title": "Teaching the trick",
+      "code": "def say_hello():\n    print(\"Hello!\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Does this code show anything?",
+      "options": [
+        "Yes, it shows Hello!",
+        "No, it only teaches the trick"
+      ],
+      "answer": 1,
+      "code": "def say_hello():\n    print(\"Hello!\")",
+      "explanation": "def only teaches Python the trick. The trick is not done yet. We have to ask for it."
+    },
+    {
+      "type": "info",
+      "body": "To use the function, write its name with round brackets. This is called calling the function. Each time we call it, the trick runs.",
+      "title": "Asking for the trick",
+      "code": "def say_hello():\n    print(\"Hello!\")\nsay_hello()\nsay_hello()"
+    },
+    {
+      "type": "mcq",
+      "prompt": "How many times is Hello! shown?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "code": "def say_hello():\n    print(\"Hello!\")\nsay_hello()\nsay_hello()",
+      "explanation": "We called the function two times, so the trick ran two times."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Writing def makes the function and also runs it right away.",
+      "answer": false,
+      "explanation": "def only makes it. You run it by calling its name."
+    },
+    {
+      "type": "fill",
+      "prompt": "Type the word that teaches Python a new function.",
+      "code": "___ say_hi():\n    print(\"Hi!\")",
+      "answers": [
+        "def"
+      ],
+      "caseSensitive": true
+    },
+    {
+      "type": "info",
+      "body": "Sometimes a trick needs something to work on. Think of print: you put something in the brackets, and print shows it. Our function can have a blank space too. The name inside the brackets is the blank. When we call the function, we fill the blank.",
+      "title": "Giving the trick something to work on",
+      "code": "def greet(name):\n    print(\"Hello \" + name)\ngreet(\"Ann\")\ngreet(\"Bo\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does greet(\"Bo\") show?",
+      "options": [
+        "Hello name",
+        "Hello Bo",
+        "Hello Ann"
+      ],
+      "answer": 1,
+      "code": "def greet(name):\n    print(\"Hello \" + name)\ngreet(\"Bo\")",
+      "explanation": "The blank called name is filled with Bo, so the line shows Hello Bo."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "Hi!",
+        "word!",
+        "Hi"
+      ],
+      "answer": 0,
+      "code": "def shout(word):\n    print(word + \"!\")\nshout(\"Hi\")",
+      "explanation": "word is filled with Hi. Then the exclamation mark is added."
+    },
+    {
+      "type": "info",
+      "body": "Some functions give an answer back to us. The word for this is return. A function can work something out and hand us the result, and we can keep it in a box.",
+      "title": "Getting an answer back",
+      "code": "def double(n):\n    return n * 2\nx = double(4)\nprint(x)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "4",
+        "8",
+        "double"
+      ],
+      "answer": 1,
+      "code": "def double(n):\n    return n * 2\nx = double(4)\nprint(x)",
+      "explanation": "4 is put in the blank n. 4 times 2 is 8. return hands 8 back, and it goes into the box x."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "5",
+        "10",
+        "25"
+      ],
+      "answer": 1,
+      "code": "def double(n):\n    return n * 2\nprint(double(5))",
+      "explanation": "5 times 2 is 10."
+    },
+    {
+      "type": "info",
+      "body": "A function can have more than one blank. Split them with a comma. When you call it, give the things in the same order.",
+      "title": "Two blanks",
+      "code": "def add(a, b):\n    return a + b\nprint(add(2, 3))"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "23",
+        "5",
+        "a + b"
+      ],
+      "answer": 1,
+      "code": "def add(a, b):\n    return a + b\nprint(add(2, 3))",
+      "explanation": "a is 2 and b is 3. 2 + 3 is 5."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "return hands an answer back from the function.",
+      "answer": true
+    },
+    {
+      "type": "order",
+      "prompt": "Build the first line of a function called hello.",
+      "tokens": [
+        "def",
+        "hello",
+        "()",
+        ":"
+      ],
+      "distractors": [
+        "for"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which line is written correctly?",
+      "options": [
+        "def hello()",
+        "def hello():",
+        "Def hello():",
+        "define hello():"
+      ],
+      "answer": 1,
+      "explanation": "It needs a small def, round brackets, and a colon at the end."
+    },
+    {
+      "type": "info",
+      "body": "Amazing! You can now make your own commands. Big programs are built from many small functions.",
+      "title": "Lesson complete"
+    }
+  ]
+}
