@@ -11,8 +11,10 @@ Concode/
 │           ├── course.json     ← title, description, icon, color, order
 │           ├── 01-hello.json   ← one file per lesson, sorted by file name
 │           └── 02-variables.json
+├── .github/workflows/
+│   └── deploy.yml              ← builds and deploys to GitHub Pages on every push to main
 ├── docs/                       ← you are here
-│   └── deploy.yml.txt          ← GitHub Pages workflow (copy to .github/workflows/deploy.yml)
+│   └── deploy.yml.txt          ← copy of the workflow, for reference
 ├── public/
 │   └── mascot/                 ← Conny art: conny-<emotion>.svg|png|webp
 ├── scripts/
