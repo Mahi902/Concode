@@ -1,0 +1,181 @@
+{
+  "title": "And, or, not",
+  "description": "Ask two questions at once.",
+  "icon": "bolt",
+  "xp": 70,
+  "steps": [
+    {
+      "type": "info",
+      "body": "Sometimes one question is not enough. You can go out to play if your homework is done and it is not raining. That is two questions together. Python has small words for this: and, or, not.",
+      "title": "Two questions"
+    },
+    {
+      "type": "info",
+      "body": "and needs both questions to be True. If even one is False, the whole thing is False.",
+      "title": "and",
+      "code": "age = 8\nsunny = True\nif age > 5 and sunny:\n    print(\"Play outside\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "Both",
+        "Nothing",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "if 3 > 1 and 5 > 2:\n    print(\"Both\")",
+      "explanation": "3 > 1 is True and 5 > 2 is True. Both are True, so it runs."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "Both",
+        "Nothing",
+        "Error"
+      ],
+      "answer": 1,
+      "code": "if 3 > 1 and 5 > 9:\n    print(\"Both\")",
+      "explanation": "5 > 9 is False. and needs both to be True, so Python skips the line."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "and needs both questions to be True.",
+      "answer": true
+    },
+    {
+      "type": "info",
+      "body": "or needs only one question to be True. It is happy if either one is True.",
+      "title": "or",
+      "code": "day = \"Sunday\"\nif day == \"Saturday\" or day == \"Sunday\":\n    print(\"Weekend\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "Weekend",
+        "Nothing"
+      ],
+      "answer": 0,
+      "code": "day = \"Sunday\"\nif day == \"Saturday\" or day == \"Sunday\":\n    print(\"Weekend\")",
+      "explanation": "day is Sunday, so the second question is True. One True is enough for or."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Now day is Monday. What does this show?",
+      "options": [
+        "Weekend",
+        "Nothing"
+      ],
+      "answer": 1,
+      "code": "day = \"Monday\"\nif day == \"Saturday\" or day == \"Sunday\":\n    print(\"Weekend\")",
+      "explanation": "Monday is not Saturday and not Sunday. Both are False."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "Yes",
+        "Nothing",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "if 1 > 5 or 2 > 1:\n    print(\"Yes\")",
+      "explanation": "1 > 5 is False but 2 > 1 is True. One True is enough."
+    },
+    {
+      "type": "fill",
+      "prompt": "Type the word that needs only one True.",
+      "code": "if 2 > 1 ___ 1 > 5:\n    print(\"Yes\")",
+      "answers": [
+        "or"
+      ],
+      "caseSensitive": true
+    },
+    {
+      "type": "truefalse",
+      "prompt": "or needs both questions to be True.",
+      "answer": false,
+      "explanation": "or needs only one."
+    },
+    {
+      "type": "info",
+      "body": "not flips the answer. not True becomes False. not False becomes True.",
+      "title": "not",
+      "code": "happy = False\nif not happy:\n    print(\"Cheer up\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What is not True?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "not flips True into False."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "Cheer up",
+        "Nothing"
+      ],
+      "answer": 0,
+      "code": "happy = False\nif not happy:\n    print(\"Cheer up\")",
+      "explanation": "happy is False. not False is True, so the line runs."
+    },
+    {
+      "type": "info",
+      "body": "You can mix and with questions from the user. Here age must be 7 or more and also 12 or less.",
+      "title": "With input",
+      "code": "age = int(input(\"Age? \"))\nif age >= 7 and age <= 12:\n    print(\"Kids club\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Mia types 9. What does this show?",
+      "options": [
+        "Kids club",
+        "Nothing"
+      ],
+      "answer": 0,
+      "code": "age = int(input(\"Age? \"))\nif age >= 7 and age <= 12:\n    print(\"Kids club\")",
+      "explanation": "9 is 7 or more and 12 or less. Both are True."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Tom types 15. What does this show?",
+      "options": [
+        "Kids club",
+        "Nothing"
+      ],
+      "answer": 1,
+      "code": "age = int(input(\"Age? \"))\nif age >= 7 and age <= 12:\n    print(\"Kids club\")",
+      "explanation": "15 is not 12 or less. One is False, so and fails."
+    },
+    {
+      "type": "order",
+      "prompt": "Build an if line that asks if x is bigger than 1 and smaller than 9.",
+      "tokens": [
+        "if",
+        "x",
+        ">",
+        "1",
+        "and",
+        "x",
+        "<",
+        "9",
+        ":"
+      ],
+      "distractors": [
+        "or"
+      ]
+    },
+    {
+      "type": "info",
+      "body": "Great job! Now you can ask two questions at the same time.",
+      "title": "Lesson complete"
+    }
+  ]
+}

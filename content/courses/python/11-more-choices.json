@@ -1,0 +1,172 @@
+{
+  "title": "More choices",
+  "description": "When two choices are not enough.",
+  "icon": "puzzle",
+  "xp": 70,
+  "steps": [
+    {
+      "type": "info",
+      "body": "A traffic light has three colors. Red means stop. Yellow means wait. Green means go. That is more than two choices. if and else only give us two, so we need a new friend.",
+      "title": "Three choices"
+    },
+    {
+      "type": "info",
+      "body": "elif means else if. It is a second question. Python asks it only when the first question was False.",
+      "title": "elif",
+      "code": "color = \"yellow\"\nif color == \"red\":\n    print(\"Stop\")\nelif color == \"yellow\":\n    print(\"Wait\")\nelse:\n    print(\"Go\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "Stop",
+        "Wait",
+        "Go",
+        "Nothing"
+      ],
+      "answer": 1,
+      "code": "color = \"yellow\"\nif color == \"red\":\n    print(\"Stop\")\nelif color == \"yellow\":\n    print(\"Wait\")\nelse:\n    print(\"Go\")",
+      "explanation": "The color is yellow. The first question is False, the second question is True, so Wait is shown."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The color is now green. What does this show?",
+      "options": [
+        "Stop",
+        "Wait",
+        "Go",
+        "Nothing"
+      ],
+      "answer": 2,
+      "code": "color = \"green\"\nif color == \"red\":\n    print(\"Stop\")\nelif color == \"yellow\":\n    print(\"Wait\")\nelse:\n    print(\"Go\")",
+      "explanation": "Green is not red and not yellow. Both questions are False, so else runs."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The color is now red. What does this show?",
+      "options": [
+        "Stop",
+        "Wait",
+        "Go",
+        "Nothing"
+      ],
+      "answer": 0,
+      "code": "color = \"red\"\nif color == \"red\":\n    print(\"Stop\")\nelif color == \"yellow\":\n    print(\"Wait\")\nelse:\n    print(\"Go\")",
+      "explanation": "The very first question is True, so Stop is shown."
+    },
+    {
+      "type": "info",
+      "body": "Python reads from the top, one question at a time. The first True question wins. After that, Python skips all the others.",
+      "title": "Top to bottom"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "A",
+        "B",
+        "A and B",
+        "Nothing"
+      ],
+      "answer": 0,
+      "code": "n = 10\nif n > 5:\n    print(\"A\")\nelif n > 8:\n    print(\"B\")",
+      "explanation": "n > 5 is True, so A is shown. Python then skips the elif, even though n > 8 is also True."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Python can run two parts of an if, elif and else group.",
+      "answer": false,
+      "explanation": "It picks only one part. The first True one."
+    },
+    {
+      "type": "fill",
+      "prompt": "Type the word that means else if.",
+      "code": "x = 2\nif x == 1:\n    print(\"One\")\n___ x == 2:\n    print(\"Two\")",
+      "answers": [
+        "elif"
+      ],
+      "caseSensitive": true
+    },
+    {
+      "type": "info",
+      "body": "You can have as many elif parts as you like. else goes last and has no question of its own.",
+      "title": "Many elifs",
+      "code": "score = 75\nif score >= 90:\n    print(\"Gold\")\nelif score >= 60:\n    print(\"Silver\")\nelse:\n    print(\"Keep trying\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "The score is 75. What does this show?",
+      "options": [
+        "Gold",
+        "Silver",
+        "Keep trying",
+        "Nothing"
+      ],
+      "answer": 1,
+      "code": "score = 75\nif score >= 90:\n    print(\"Gold\")\nelif score >= 60:\n    print(\"Silver\")\nelse:\n    print(\"Keep trying\")",
+      "explanation": "75 is not 90 or more. But 75 is 60 or more, so Silver."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The score is 95. What does this show?",
+      "options": [
+        "Gold",
+        "Silver",
+        "Keep trying",
+        "Nothing"
+      ],
+      "answer": 0,
+      "code": "score = 95\nif score >= 90:\n    print(\"Gold\")\nelif score >= 60:\n    print(\"Silver\")\nelse:\n    print(\"Keep trying\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "The score is 30. What does this show?",
+      "options": [
+        "Gold",
+        "Silver",
+        "Keep trying",
+        "Nothing"
+      ],
+      "answer": 2,
+      "code": "score = 30\nif score >= 90:\n    print(\"Gold\")\nelif score >= 60:\n    print(\"Silver\")\nelse:\n    print(\"Keep trying\")",
+      "explanation": "30 fails both questions, so else runs."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "else has its own question.",
+      "answer": false,
+      "explanation": "else has no question. It catches everything that is left."
+    },
+    {
+      "type": "order",
+      "prompt": "Build an elif line that asks if age is bigger than 3.",
+      "tokens": [
+        "elif",
+        "age",
+        ">",
+        "3",
+        ":"
+      ],
+      "distractors": [
+        "else"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which line is written correctly?",
+      "options": [
+        "else if x == 2:",
+        "elif x == 2:",
+        "elif x = 2:",
+        "elif x == 2"
+      ],
+      "answer": 1,
+      "explanation": "It is elif in one word, == to compare, and a colon at the end."
+    },
+    {
+      "type": "info",
+      "body": "Well done! Now your programs can pick from many choices, not just two.",
+      "title": "Lesson complete"
+    }
+  ]
+}
