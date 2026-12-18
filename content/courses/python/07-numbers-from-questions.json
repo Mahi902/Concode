@@ -1,0 +1,170 @@
+{
+  "title": "Numbers from questions",
+  "description": "Why 5 and 5 can make 55.",
+  "icon": "code",
+  "xp": 60,
+  "steps": [
+    {
+      "type": "info",
+      "body": "When you type something into input, Python always gets it as text. Even if you type a number! Remember: text is a bunch of letters and digits in quotes.",
+      "title": "A surprise"
+    },
+    {
+      "type": "info",
+      "body": "When you use + on text, Python glues the pieces together. It does not do maths.",
+      "title": "Text plus text",
+      "code": "print(\"5\" + \"5\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "10",
+        "55",
+        "\"5\" + \"5\"",
+        "Error"
+      ],
+      "answer": 1,
+      "code": "print(\"5\" + \"5\")",
+      "explanation": "These are two pieces of text, so Python glues them together."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "10",
+        "55",
+        "5 + 5",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "print(5 + 5)",
+      "explanation": "There are no quotes, so these are numbers and Python does maths."
+    },
+    {
+      "type": "info",
+      "body": "Look what happens if someone types 4. Python gets the text 4, not the number 4. So + glues it.",
+      "title": "input gives text",
+      "code": "age = input(\"Age? \")\nprint(age + age)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Mia types 3. What does this show?",
+      "options": [
+        "6",
+        "33",
+        "n + n",
+        "Error"
+      ],
+      "answer": 1,
+      "code": "n = input(\"Number? \")\nprint(n + n)",
+      "explanation": "The answer is text. Text plus text is glued: 3 and 3 make 33."
+    },
+    {
+      "type": "info",
+      "body": "The word int is short for integer, which means a whole number. int( ) takes some text and gives back a real number.",
+      "title": "int turns text into a number",
+      "code": "print(int(\"5\") + 1)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "6",
+        "51",
+        "5 + 1",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "print(int(\"5\") + 1)",
+      "explanation": "int(\"5\") turns the text into the number 5. Then 5 + 1 is 6."
+    },
+    {
+      "type": "info",
+      "body": "To get a real number from a question, put int around input. Python works from the inside out: first it asks, then it turns the answer into a number.",
+      "title": "Wrap the input",
+      "code": "age = int(input(\"Age? \"))\nprint(age + 1)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Leo types 10. What does this show?",
+      "options": [
+        "20",
+        "1010",
+        "n + n",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "n = int(input(\"Number? \"))\nprint(n + n)",
+      "explanation": "int made it a real number, so 10 + 10 is 20."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "input gives you text, even when you type a number.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "Turn the answer into a whole number. Type the missing word.",
+      "code": "age = ___(input(\"Age? \"))",
+      "answers": [
+        "int"
+      ],
+      "caseSensitive": true
+    },
+    {
+      "type": "info",
+      "body": "Python cannot glue text and a number with +. That gives an error. Use a comma instead, like in lesson 5.",
+      "title": "Text and numbers do not mix with +",
+      "code": "print(\"Age:\", 5)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which line works?",
+      "options": [
+        "print(\"Age: \" + 5)",
+        "print(\"Age:\", 5)",
+        "print(\"Age: \" 5)",
+        "print(Age: 5)"
+      ],
+      "answer": 1,
+      "explanation": "The comma is the safe way to show text and a number together."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Sam types 8. What does this show?",
+      "options": [
+        "Double: 16",
+        "Double: 88",
+        "Double: n * 2",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "n = int(input(\"Number? \"))\nprint(\"Double:\", n * 2)",
+      "explanation": "8 times 2 is 16."
+    },
+    {
+      "type": "order",
+      "prompt": "Build the line that asks Age? and keeps the answer as a whole number in a box called age.",
+      "tokens": [
+        "age",
+        "=",
+        "int",
+        "(",
+        "input",
+        "(",
+        "\"Age? \"",
+        ")",
+        ")"
+      ],
+      "distractors": [
+        "print"
+      ]
+    },
+    {
+      "type": "info",
+      "body": "Amazing! You know that input gives text and that int( ) can turn it into a number. Now your programs can do maths with answers.",
+      "title": "Lesson complete"
+    }
+  ]
+}

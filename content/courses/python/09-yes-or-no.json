@@ -1,0 +1,187 @@
+{
+  "title": "Yes or no",
+  "description": "Python can answer yes-or-no questions.",
+  "icon": "flame",
+  "xp": 70,
+  "steps": [
+    {
+      "type": "info",
+      "body": "Python can ask yes-or-no questions too. Instead of yes and no, it answers with two special words: True and False.",
+      "title": "Yes or no questions"
+    },
+    {
+      "type": "info",
+      "body": "The symbol > means bigger than. Python answers True because 5 is bigger than 3.",
+      "title": "Is 5 bigger than 3?",
+      "code": "print(5 > 3)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "True",
+        "False",
+        "5",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "print(5 > 3)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "True",
+        "False",
+        "2",
+        "Error"
+      ],
+      "answer": 1,
+      "code": "print(2 > 9)",
+      "explanation": "2 is not bigger than 9, so the answer is False."
+    },
+    {
+      "type": "info",
+      "body": "The symbol < means smaller than. A trick: the open side of the arrow always faces the bigger number.",
+      "title": "Smaller than",
+      "code": "print(2 < 9)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "True",
+        "False",
+        "4",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "print(1 < 4)"
+    },
+    {
+      "type": "info",
+      "body": "To ask if two things are the same, use two equals signs ==. One equals sign = puts things into a box. Two equals signs == ask a question.",
+      "title": "Is it the same?",
+      "code": "print(3 == 3)\nprint(3 == 4)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "True",
+        "False",
+        "7",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "print(7 == 7)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "True",
+        "False",
+        "9",
+        "Error"
+      ],
+      "answer": 1,
+      "code": "print(4 == 5)",
+      "explanation": "4 is not the same as 5."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "One equals sign = asks if two things are the same.",
+      "answer": false,
+      "explanation": "One = puts something in a box. Two == ask the question."
+    },
+    {
+      "type": "fill",
+      "prompt": "Ask if 6 is the same as 6. Type the missing symbols.",
+      "code": "print(6 ___ 6)",
+      "answers": [
+        "=="
+      ]
+    },
+    {
+      "type": "info",
+      "body": "The symbol != means not the same. Think of it as the equals sign with a no-way line through it.",
+      "title": "Not the same",
+      "code": "print(3 != 4)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "True",
+        "False",
+        "5",
+        "Error"
+      ],
+      "answer": 1,
+      "code": "print(5 != 5)",
+      "explanation": "5 is the same as 5, so asking if it is NOT the same gives False."
+    },
+    {
+      "type": "info",
+      "body": "You can ask questions about variables too.",
+      "title": "Questions about boxes",
+      "code": "age = 10\nprint(age > 7)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "True",
+        "False",
+        "3",
+        "Error"
+      ],
+      "answer": 1,
+      "code": "score = 3\nprint(score > 5)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "True",
+        "False",
+        "Mia",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "name = \"Mia\"\nprint(name == \"Mia\")",
+      "explanation": "Text can be checked too. Both are Mia, so it is True."
+    },
+    {
+      "type": "info",
+      "body": "True and False are not text, so there are no quote marks. And they always start with a capital letter.",
+      "title": "True and False are special"
+    },
+    {
+      "type": "truefalse",
+      "prompt": "print(10 > 20) shows False.",
+      "answer": true
+    },
+    {
+      "type": "order",
+      "prompt": "Build the line that asks if 8 is bigger than 2.",
+      "tokens": [
+        "print",
+        "(",
+        "8",
+        ">",
+        "2",
+        ")"
+      ],
+      "distractors": [
+        "<"
+      ]
+    },
+    {
+      "type": "info",
+      "body": "Brilliant! You can now ask Python yes-or-no questions. In the next lesson, Python will use the answers to make choices.",
+      "title": "Lesson complete"
+    }
+  ]
+}

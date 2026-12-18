@@ -1,0 +1,159 @@
+{
+  "title": "Asking questions",
+  "description": "Let the computer ask, and remember your answer.",
+  "icon": "globe",
+  "xp": 60,
+  "steps": [
+    {
+      "type": "info",
+      "body": "So far, Python has only talked to us. Now it can ask a question, wait for you to type, and listen.",
+      "title": "Computers can ask too"
+    },
+    {
+      "type": "info",
+      "body": "The command input shows a question on the screen and then waits. Whatever you type is the answer.",
+      "title": "The input command",
+      "code": "input(\"What is your name? \")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which word makes Python ask a question and wait?",
+      "options": [
+        "input",
+        "print",
+        "ask",
+        "name"
+      ],
+      "answer": 0,
+      "explanation": "input asks and waits. print only shows things."
+    },
+    {
+      "type": "info",
+      "body": "If you do nothing, the answer is lost. So put it in a box! This is a variable, just like in lesson 4.",
+      "title": "Keep the answer",
+      "code": "name = input(\"Your name? \")\nprint(name)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "In this code, what is the name of the box?",
+      "options": [
+        "pet",
+        "input",
+        "\"Favorite pet? \"",
+        "="
+      ],
+      "answer": 0,
+      "code": "pet = input(\"Favorite pet? \")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "The person types dog. What does this show?",
+      "options": [
+        "dog",
+        "pet",
+        "Favorite pet?",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "pet = input(\"Favorite pet? \")\nprint(pet)",
+      "explanation": "The answer dog went into the box called pet. print(pet) opens the box."
+    },
+    {
+      "type": "info",
+      "body": "Now we can talk back! If the person types Mia, the screen shows Hello Mia.",
+      "title": "Say hello",
+      "code": "name = input(\"Your name? \")\nprint(\"Hello\", name)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Sam types Sam. What does this show?",
+      "options": [
+        "Hi Sam",
+        "Hi name",
+        "Sam",
+        "Hi, Sam"
+      ],
+      "answer": 0,
+      "code": "name = input(\"Your name? \")\nprint(\"Hi\", name)",
+      "explanation": "The comma shows both things with a space between them."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "input waits until the person types something and presses Enter.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "Make Python ask the question. Type the missing word.",
+      "code": "color = ___(\"Favorite color? \")",
+      "answers": [
+        "input"
+      ],
+      "caseSensitive": true
+    },
+    {
+      "type": "info",
+      "body": "Put one space at the end of your question, inside the quotes. It keeps the question and the answer from touching.",
+      "title": "A space after the question"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which line leaves a space after the question?",
+      "options": [
+        "input(\"Age? \")",
+        "input(\"Age?\")",
+        "print(\"Age? \")"
+      ],
+      "answer": 0,
+      "explanation": "The space is just before the closing quote."
+    },
+    {
+      "type": "order",
+      "prompt": "Build the line that asks Your name? and puts the answer in a box called name.",
+      "tokens": [
+        "name",
+        "=",
+        "input",
+        "(",
+        "\"Your name? \"",
+        ")"
+      ],
+      "distractors": [
+        "print"
+      ]
+    },
+    {
+      "type": "info",
+      "body": "You can ask as many questions as you like. Give each answer its own box.",
+      "title": "Many questions",
+      "code": "pet = input(\"Pet? \")\nname = input(\"Name? \")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which question does Python ask FIRST?",
+      "options": [
+        "Color?",
+        "Animal?",
+        "Both at the same time",
+        "Neither"
+      ],
+      "answer": 0,
+      "code": "a = input(\"Color? \")\nb = input(\"Animal? \")",
+      "explanation": "Python reads from the top to the bottom, one line at a time."
+    },
+    {
+      "type": "fill",
+      "prompt": "Show the answer the person typed. Type the missing box name.",
+      "code": "pet = input(\"Pet? \")\nprint(\"I love\", ___)",
+      "answers": [
+        "pet"
+      ],
+      "caseSensitive": true
+    },
+    {
+      "type": "info",
+      "body": "Great job! Now your programs can ask questions and remember the answers. That is how apps talk to people.",
+      "title": "Lesson complete"
+    }
+  ]
+}
