@@ -4,6 +4,7 @@ import { go, href } from "../router";
 import { completeLesson } from "../engine/progress";
 import { useLessonSession } from "../engine/session";
 import { StepView, isScored } from "../components/steps/registry";
+import Icon from "../components/Icon";
 import Conny from "../mascot/Conny";
 import { emotionFor } from "../mascot/reactions";
 import { lineFor } from "../mascot/lines";
@@ -78,7 +79,7 @@ function Player({ courseId, lessonId }: { courseId: string; lessonId: string }) 
   return (
     <div className="lesson-shell">
       <header className="lesson-top">
-        <button className="close" onClick={exit} aria-label="Leave lesson">✕</button>
+        <button className="close" onClick={exit} aria-label="Leave lesson"><Icon name="close" size={22} /></button>
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={session.index}>
           <div className="progress-fill" style={{ width: `${(session.index / total) * 100}%` }} />
         </div>

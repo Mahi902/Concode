@@ -1,7 +1,7 @@
 {
   "title": "Example lesson",
   "description": "One of every step type.",
-  "icon": "🧩",
+  "icon": "puzzle",
   "steps": [
     { "type": "info", "title": "Info card", "body": "A teaching card. No answer needed.", "code": "print('hello')" },
     { "type": "mcq", "prompt": "Pick the right one", "options": ["A", "B", "C"], "answer": 1, "explanation": "B is right." },
