@@ -21,7 +21,7 @@ export interface Lesson {
   title: string;
   description?: string;
   icon?: string;
-  xp?: number; // XP for finishing (default 10 + 2 per scored step)
+  xp?: number; // XP for finishing (default 10 + 2 per correct answer)
   steps: Step[];
 }
 

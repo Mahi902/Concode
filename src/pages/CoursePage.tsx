@@ -1,0 +1,56 @@
+import { getCourse } from "../content/loader";
+import { href } from "../router";
+import { lessonKey, useProgress } from "../engine/progress";
+import TopBar from "../components/TopBar";
+
+export default function CoursePage({ courseId }: { courseId: string }) {
+  const course = getCourse(courseId);
+  const p = useProgress();
+
+  if (!course)
+    return (
+      <>
+        <TopBar back={{ to: href(), label: "Courses" }} />
+        <main className="page"><p className="empty">That course doesn't exist.</p></main>
+      </>
+    );
+
+  return (
+    <>
+      <TopBar back={{ to: href(), label: "Courses" }} />
+      <main className="page" style={{ ["--accent" as string]: course.color }}>
+        <div className="course-head">
+          <span className="course-icon big">{course.icon}</span>
+          <div>
+            <h1 className="h1">{course.title}</h1>
+            <p className="muted">{course.description}</p>
+          </div>
+        </div>
+
+        {course.lessons.length === 0 ? (
+          <p className="empty">
+            No lessons yet. Drop lesson files like <code>01-intro.json</code> into <code>content/courses/{course.id}/</code>.
+          </p>
+        ) : (
+          <ol className="lesson-list">
+            {course.lessons.map((l, i) => {
+              const rec = p.completed[lessonKey(course.id, l.id)];
+              return (
+                <li key={l.id}>
+                  <a className={`lesson ${rec ? "done" : ""}`} href={href("course", course.id, "lesson", l.id)}>
+                    <span className="lesson-badge">{rec ? "✓" : l.icon ?? i + 1}</span>
+                    <span className="lesson-text">
+                      <strong>{l.title}</strong>
+                      {l.description && <span>{l.description}</span>}
+                    </span>
+                    {rec && <span className="lesson-acc">{Math.round(rec.bestAccuracy * 100)}%</span>}
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </main>
+    </>
+  );
+}
