@@ -1,0 +1,156 @@
+{
+  "title": "Changing variables",
+  "description": "Update boxes, print more, and leave notes.",
+  "icon": "flask",
+  "xp": 60,
+  "steps": [
+    {
+      "type": "info",
+      "body": "The word variable means it can vary, which means change! You can put a new thing in the box any time. The new thing replaces the old thing.",
+      "title": "Boxes can change"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "Error"
+      ],
+      "answer": 1,
+      "code": "score = 1\nscore = 2\nprint(score)",
+      "explanation": "score was 1, then it became 2. The newest value wins."
+    },
+    {
+      "type": "info",
+      "body": "A box can even use its own old value to make a new one. Python works out the right side first, then puts the answer in the box.",
+      "title": "Using the old value",
+      "code": "points = 5\npoints = points + 2\nprint(points)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "5",
+        "2",
+        "7",
+        "52"
+      ],
+      "answer": 2,
+      "code": "points = 5\npoints = points + 2\nprint(points)",
+      "explanation": "5 + 2 is 7, and 7 goes back into points."
+    },
+    {
+      "type": "fill",
+      "prompt": "What number does this show?",
+      "code": "lives = 3\nlives = lives - 1\nprint(lives)",
+      "answers": [
+        "2"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "10",
+        "12",
+        "20",
+        "100"
+      ],
+      "answer": 2,
+      "code": "coins = 10\ncoins = coins * 2\nprint(coins)"
+    },
+    {
+      "type": "info",
+      "body": "There is a shortcut. += means: add to the box. So score += 5 does the same as score = score + 5.",
+      "title": "The shortcut +=",
+      "code": "score = 0\nscore += 5\nprint(score)"
+    },
+    {
+      "type": "fill",
+      "prompt": "What number does this show?",
+      "code": "n = 4\nn += 3\nprint(n)",
+      "answers": [
+        "7"
+      ]
+    },
+    {
+      "type": "truefalse",
+      "prompt": "You can only put something in a variable one time.",
+      "answer": false,
+      "explanation": "You can change a variable as many times as you like."
+    },
+    {
+      "type": "info",
+      "body": "You can print more than one thing at once. Put a comma between them. Python adds a space for you.",
+      "title": "Print many things",
+      "code": "score = 3\nprint(\"Score:\", score)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "Hi Leo",
+        "HiLeo",
+        "Hi, Leo",
+        "Hi name"
+      ],
+      "answer": 0,
+      "code": "name = \"Leo\"\nprint(\"Hi\", name)",
+      "explanation": "The comma makes Python show both things with a space between."
+    },
+    {
+      "type": "fill",
+      "prompt": "Show the age after the word Age:. Type the missing variable.",
+      "code": "age = 9\nprint(\"Age:\", ___)",
+      "answers": [
+        "age"
+      ],
+      "caseSensitive": true
+    },
+    {
+      "type": "info",
+      "body": "You can leave notes in your code for people to read. A note starts with the # symbol. Python skips it completely.",
+      "title": "Comments",
+      "code": "# This line says hello\nprint(\"Hello\")"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "options": [
+        "Hi",
+        "# this is a note",
+        "Both lines",
+        "Error"
+      ],
+      "answer": 0,
+      "code": "# this is a note\nprint(\"Hi\")",
+      "explanation": "Python ignores the note, so only Hi is shown."
+    },
+    {
+      "type": "truefalse",
+      "prompt": "Python tries to run the lines that start with #.",
+      "answer": false
+    },
+    {
+      "type": "order",
+      "prompt": "Build the line that adds 1 to score.",
+      "tokens": [
+        "score",
+        "=",
+        "score",
+        "+",
+        "1"
+      ],
+      "distractors": [
+        "print"
+      ]
+    },
+    {
+      "type": "info",
+      "body": "Fantastic! You finished the first 5 lessons. You can print, use text and numbers, store things in variables, change them, and write comments. You are officially a Python programmer.",
+      "title": "Lesson complete"
+    }
+  ]
+}
