@@ -1,10 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
-import { courses } from "./content/loader";
+import App from "./App";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <p>Concode: {courses.length} course(s) loaded.</p>
+    <App />
   </StrictMode>,
 );
