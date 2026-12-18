@@ -1,6 +1,6 @@
 import { getCourse } from "../content/loader";
 import { href } from "../router";
-import { lessonKey, useProgress } from "../engine/progress";
+import { lessonKey, unlockedCount, useProgress } from "../engine/progress";
 import { CourseIcon } from "../components/Icon";
 import Icon from "../components/Icon";
 import TopBar from "../components/TopBar";
@@ -16,6 +16,9 @@ export default function CoursePage({ courseId }: { courseId: string }) {
         <main className="page"><p className="empty">That course doesn't exist.</p></main>
       </>
     );
+
+  const open = unlockedCount(course.id, course.lessons.map((l) => l.id), p);
+  const hidden = course.lessons.length - open;
 
   return (
     <>
@@ -35,7 +38,7 @@ export default function CoursePage({ courseId }: { courseId: string }) {
           </p>
         ) : (
           <ol className="lesson-list">
-            {course.lessons.map((l, i) => {
+            {course.lessons.slice(0, open).map((l, i) => {
               const rec = p.completed[lessonKey(course.id, l.id)];
               return (
                 <li key={l.id}>
@@ -51,6 +54,11 @@ export default function CoursePage({ courseId }: { courseId: string }) {
               );
             })}
           </ol>
+        )}
+        {hidden > 0 && (
+          <p className="lesson-more">
+            {hidden} more {hidden === 1 ? "lesson" : "lessons"} will appear as you finish each one.
+          </p>
         )}
       </main>
     </>

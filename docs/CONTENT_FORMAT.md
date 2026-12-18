@@ -28,6 +28,8 @@
 
 `icon` and `xp` are optional. A lesson is an ordered list of **steps**.
 
+Lessons unlock one by one in file-name order: a lesson only appears (and only opens) once every lesson above it is finished.
+
 ## Step types
 
 Every scored step may also have `"explanation"` (shown after answering) and `"code"` (a code block shown with the prompt).

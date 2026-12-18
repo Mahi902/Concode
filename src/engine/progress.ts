@@ -63,6 +63,16 @@ export function completeLesson(courseId: string, lessonId: string, xp: number, a
   });
 }
 
+/**
+ * Lessons unlock one by one: lesson N is open only when every lesson before it is finished.
+ * Returns how many lessons (from the top) the person may see and open.
+ */
+export function unlockedCount(courseId: string, lessonIds: string[], p: Progress): number {
+  let done = 0;
+  while (done < lessonIds.length && p.completed[lessonKey(courseId, lessonIds[done])]) done++;
+  return Math.min(done + 1, lessonIds.length);
+}
+
 export function resetProgress() {
   commit(empty);
 }
