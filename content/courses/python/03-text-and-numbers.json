@@ -6,8 +6,8 @@
   "steps": [
     {
       "type": "info",
-      "body": "Python knows two very common kinds of things. Text, like \"Hello\", and numbers, like 7. Text is also called a string.",
-      "title": "Two kinds of things"
+      "title": "Text and numbers",
+      "body": "Python knows two very common kinds of things: text, like \"Hello\", and numbers, like 7. Text is also called a string."
     },
     {
       "type": "info",
@@ -23,8 +23,7 @@
         "12",
         "3.5"
       ],
-      "answer": 1,
-      "explanation": "Quote marks make it text."
+      "answer": 1
     },
     {
       "type": "mcq",
@@ -35,44 +34,47 @@
         "5",
         "\"five\""
       ],
-      "answer": 2,
-      "explanation": "A number has no quote marks. Even \"5\" in quotes is text, not a number."
+      "answer": 2
+    },
+    {
+      "type": "truefalse",
+      "prompt": "\"5\" with quote marks is a number.",
+      "answer": false,
+      "explanation": "Quote marks make it text, even when it looks like a number."
     },
     {
       "type": "info",
+      "title": "Maths time",
       "body": "Python is also a super calculator! Use + to add and - to take away.",
-      "title": "Python can do maths",
       "code": "print(2 + 3)\nprint(10 - 4)"
     },
     {
       "type": "mcq",
       "prompt": "What does this show?",
+      "code": "print(2 + 3)",
       "options": [
         "2 + 3",
         "5",
         "23",
         "Error"
       ],
-      "answer": 1,
-      "code": "print(2 + 3)",
-      "explanation": "Python works out the answer for you."
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "What does this show?",
+      "code": "print(10 - 4)",
       "options": [
         "6",
         "14",
         "104",
         "-6"
       ],
-      "answer": 0,
-      "code": "print(10 - 4)"
+      "answer": 0
     },
     {
       "type": "info",
-      "body": "For times we use the star * and for divide we use the slash /. We do not use x or the normal divide sign.",
-      "title": "Times and divide",
+      "body": "For times we use the star *, and for divide we use the slash /. We do not use x or the normal divide sign.",
       "code": "print(4 * 3)\nprint(20 / 4)"
     },
     {
@@ -84,70 +86,69 @@
       ]
     },
     {
+      "type": "fill",
+      "prompt": "What number does this show?",
+      "code": "print(5 * 2)",
+      "answers": [
+        "10"
+      ]
+    },
+    {
       "type": "info",
-      "body": "Careful: when you divide, Python gives a decimal number. 20 divided by 4 shows 5.0 and not 5. That is normal!",
-      "title": "Division gives decimals"
+      "body": "Careful: when you divide, Python gives a decimal number. 20 divided by 4 shows 5.0 and not 5, and that is normal!"
     },
     {
       "type": "mcq",
       "prompt": "What does this show?",
+      "code": "print(20 / 4)",
       "options": [
         "5",
         "5.0",
         "80",
         "24"
       ],
-      "answer": 1,
-      "code": "print(20 / 4)"
+      "answer": 1
     },
     {
       "type": "info",
-      "body": "What if you put maths inside quote marks? Then Python thinks it is just text, so it does NOT do the maths. It shows it exactly as you typed it.",
-      "title": "Quotes switch maths off",
+      "body": "What if you put maths inside quote marks? Then Python thinks it is just text, so it does NOT do the maths.",
       "code": "print(\"2 + 3\")"
     },
     {
       "type": "mcq",
       "prompt": "What does this show?",
+      "code": "print(\"2 + 3\")",
       "options": [
         "5",
         "2 + 3",
         "23",
         "Error"
       ],
-      "answer": 1,
-      "code": "print(\"2 + 3\")",
-      "explanation": "Inside quotes it is only text, so no maths happens."
+      "answer": 1
     },
     {
       "type": "truefalse",
       "prompt": "print(\"2 + 2\") shows 4.",
       "answer": false,
-      "explanation": "Quote marks turn the maths into plain text, so it shows 2 + 2."
-    },
-    {
-      "type": "truefalse",
-      "prompt": "print(2 + 2) shows 4.",
-      "answer": true
+      "explanation": "Quote marks make it text, so it shows 2 + 2."
     },
     {
       "type": "info",
-      "body": "You can also glue text together with +. This is called joining. Notice the space after Hi, we have to add it ourselves.",
       "title": "Joining text",
+      "body": "You can also glue text together with +. This is called joining, and Python does not add spaces for you.",
       "code": "print(\"Hi \" + \"there\")"
     },
     {
       "type": "mcq",
       "prompt": "What does this show?",
+      "code": "print(\"Py\" + \"thon\")",
       "options": [
         "Python",
         "Py thon",
         "Py + thon",
         "Error"
       ],
-      "answer": 0,
-      "code": "print(\"Py\" + \"thon\")",
-      "explanation": "Joining Py and thon makes Python."
+      "answer": 0
     },
     {
       "type": "order",
@@ -161,13 +162,13 @@
         ")"
       ],
       "distractors": [
-        "+"
+        "x"
       ]
     },
     {
       "type": "info",
-      "body": "Well done! You learned text, numbers, and how Python can do maths. Quote marks mean text, no quote marks mean number.",
-      "title": "Lesson complete"
+      "title": "Lesson complete",
+      "body": "Well done! Quote marks mean text, no quote marks mean a number, and Python can do maths for you."
     }
   ]
 }

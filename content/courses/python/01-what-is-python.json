@@ -7,33 +7,39 @@
   "steps": [
     {
       "type": "info",
-      "body": "Computers are very fast, but they cannot think for themselves. They only do exactly what they are told.",
-      "title": "Computers need instructions"
+      "title": "Computers need instructions",
+      "body": "Computers are very fast, but they cannot think for themselves. They only do exactly what they are told."
     },
     {
       "type": "info",
-      "body": "A program is a list of instructions for a computer. Like a recipe tells you how to bake a cake, a program tells a computer what to do."
+      "body": "A program is a list of instructions for a computer. It is like a recipe that tells you how to bake a cake."
     },
     {
       "type": "mcq",
       "prompt": "What is a program?",
       "options": [
         "A list of instructions for a computer",
-        "A kind of computer screen",
-        "A game only kids can play",
-        "A cable"
+        "A kind of snake",
+        "A TV show",
+        "A cake"
       ],
-      "answer": 0,
-      "explanation": "Yes! A program is a list of instructions, like a recipe."
+      "answer": 0
+    },
+    {
+      "type": "truefalse",
+      "prompt": "A computer can guess what you want without any instructions.",
+      "answer": false,
+      "explanation": "A computer only does what it is told."
     },
     {
       "type": "info",
-      "body": "Computers do not understand English. We talk to them using a special language. Python is one of those languages, and it is one of the easiest to learn.",
-      "title": "Meet Python"
+      "title": "Languages for computers",
+      "body": "Computers do not understand English. We talk to them using special languages."
     },
     {
       "type": "info",
-      "body": "Fun fact: Python is named after a comedy show called Monty Python, not after the snake!"
+      "title": "Meet Python",
+      "body": "Python is one of those languages, and it is one of the easiest to learn. Millions of people use it, from kids to scientists."
     },
     {
       "type": "truefalse",
@@ -41,87 +47,110 @@
       "answer": true
     },
     {
-      "type": "truefalse",
-      "prompt": "A computer can guess what you want without any instructions.",
-      "answer": false,
-      "explanation": "Computers only do what they are told. That is why instructions matter."
+      "type": "mcq",
+      "prompt": "Which of these is a programming language?",
+      "options": [
+        "Python",
+        "Pizza",
+        "Pencil",
+        "Puzzle"
+      ],
+      "answer": 0
     },
     {
       "type": "info",
-      "body": "Here is a tiny Python program. It has three lines. Do not worry about what the words mean yet. We will learn them soon.",
+      "body": "Fun fact: Python is named after a comedy show called Monty Python. It is not named after the snake!"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What is Python named after?",
+      "options": [
+        "A comedy show",
+        "A snake",
+        "A pizza shop",
+        "A cartoon fox"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "info",
       "title": "Your first look at code",
+      "body": "Here is a tiny Python program with three lines. Do not worry about the words yet, we will learn them soon.",
       "code": "print(\"A\")\nprint(\"B\")\nprint(\"C\")"
     },
     {
       "type": "info",
-      "body": "Python reads a program from the top to the bottom, one line at a time, just like you read a book."
+      "body": "Python reads a program from the top to the bottom, one line at a time. It is just like you read a book."
     },
     {
       "type": "mcq",
       "prompt": "Which line does Python run FIRST?",
+      "code": "print(\"A\")\nprint(\"B\")\nprint(\"C\")",
       "options": [
         "print(\"A\")",
         "print(\"B\")",
-        "print(\"C\")"
+        "print(\"C\")",
+        "All at once"
       ],
-      "answer": 0,
-      "code": "print(\"A\")\nprint(\"B\")\nprint(\"C\")",
-      "explanation": "The top line runs first. Python reads from the top down."
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "Which line does Python run LAST?",
+      "code": "print(\"A\")\nprint(\"B\")\nprint(\"C\")",
       "options": [
         "print(\"A\")",
         "print(\"B\")",
-        "print(\"C\")"
+        "print(\"C\")",
+        "All at once"
       ],
-      "answer": 2,
-      "code": "print(\"A\")\nprint(\"B\")\nprint(\"C\")",
-      "explanation": "The bottom line is last."
+      "answer": 2
+    },
+    {
+      "type": "order",
+      "prompt": "Build a true sentence.",
+      "tokens": [
+        "Python",
+        "reads",
+        "from",
+        "top",
+        "to",
+        "bottom"
+      ],
+      "distractors": [
+        "backwards"
+      ]
     },
     {
       "type": "truefalse",
       "prompt": "Python reads a program from the bottom to the top.",
-      "answer": false
+      "answer": false,
+      "explanation": "It reads from the top to the bottom."
     },
     {
       "type": "info",
-      "body": "Python is very careful. If you spell something wrong, it gets confused and shows an error. Do not worry! Everyone makes errors, even experts. Errors help us learn.",
-      "title": "Errors are okay"
+      "title": "Errors are okay",
+      "body": "Python is very careful. If you spell something wrong, it gets confused and shows an error."
+    },
+    {
+      "type": "info",
+      "body": "Do not worry about errors. Everyone gets them, even experts, and they help us learn."
     },
     {
       "type": "mcq",
       "prompt": "Python shows an error. What should you do?",
       "options": [
+        "Read it calmly and fix the mistake",
         "Give up forever",
-        "Stay calm and look for the mistake",
         "Throw the computer",
-        "Delete everything"
+        "Hide it"
       ],
-      "answer": 1,
-      "explanation": "Errors are normal. Read it, find the mistake, fix it, and try again."
-    },
-    {
-      "type": "order",
-      "prompt": "Put the words in order to make a true sentence.",
-      "tokens": [
-        "A",
-        "program",
-        "is",
-        "a",
-        "list",
-        "of",
-        "instructions"
-      ],
-      "distractors": [
-        "pizza"
-      ]
+      "answer": 0
     },
     {
       "type": "info",
-      "body": "Great start! You learned that a program is a list of instructions, that Python is a language for talking to computers, and that Python reads from top to bottom. Next, you will write your very own line of code.",
-      "title": "Lesson complete"
+      "title": "Lesson complete",
+      "body": "Great start! You learned that a program is a list of instructions, that Python is a language for computers, and that Python reads from top to bottom. Next, you will write your very own line of code."
     }
   ]
 }
