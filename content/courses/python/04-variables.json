@@ -7,47 +7,52 @@
   "steps": [
     {
       "type": "info",
-      "body": "Imagine a box with a name sticker on it. You can put something inside and use it later. In Python, this is called a variable.",
-      "title": "A box with a name"
+      "title": "A box with a name",
+      "body": "Imagine a box with a name sticker on it. You can put something inside and use it later."
     },
     {
       "type": "info",
-      "body": "Here we make a box called age and put the number 10 inside. The equals sign = means: put this into the box. Python does not read it as maths equals here.",
+      "body": "In Python, this box is called a variable. The name sticker is the name of the variable."
+    },
+    {
+      "type": "info",
+      "body": "Here we make a box called age and put the number 10 inside. The equals sign = means: put this into the box.",
       "code": "age = 10"
     },
     {
       "type": "mcq",
       "prompt": "In this code, what is the name of the box?",
+      "code": "score = 5",
       "options": [
         "score",
         "5",
         "=",
         "print"
       ],
-      "answer": 0,
-      "code": "score = 5"
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "In this code, what is stored inside the box?",
+      "code": "score = 5",
       "options": [
         "score",
         "5",
         "=",
         "nothing"
       ],
-      "answer": 1,
-      "code": "score = 5"
+      "answer": 1
     },
     {
       "type": "info",
-      "body": "To use what is inside the box, just write the box name. There are NO quote marks around it.",
       "title": "Using a variable",
+      "body": "To use what is inside the box, just write the box name. There are NO quote marks around it.",
       "code": "age = 10\nprint(age)"
     },
     {
       "type": "mcq",
       "prompt": "What does this show?",
+      "code": "age = 10\nprint(age)",
       "options": [
         "age",
         "10",
@@ -55,29 +60,29 @@
         "Error"
       ],
       "answer": 1,
-      "code": "age = 10\nprint(age)",
       "explanation": "print(age) opens the box and shows what is inside."
     },
     {
       "type": "mcq",
       "prompt": "What does this show?",
+      "code": "pet = \"cat\"\nprint(pet)",
       "options": [
         "cat",
         "pet",
         "\"cat\"",
         "Error"
       ],
-      "answer": 0,
-      "code": "pet = \"cat\"\nprint(pet)"
+      "answer": 0
     },
     {
       "type": "info",
-      "body": "Be careful with quotes! print(pet) opens the box. print(\"pet\") just shows the word pet, because quotes make it plain text.",
-      "title": "Quotes or no quotes?"
+      "title": "Quotes or no quotes?",
+      "body": "Be careful with quotes! print(pet) opens the box, but print(\"pet\") just shows the word pet."
     },
     {
       "type": "mcq",
       "prompt": "What does this show?",
+      "code": "pet = \"dog\"\nprint(\"pet\")",
       "options": [
         "dog",
         "pet",
@@ -85,8 +90,7 @@
         "Error"
       ],
       "answer": 1,
-      "code": "pet = \"dog\"\nprint(\"pet\")",
-      "explanation": "Quotes mean text, so Python shows the word pet and does not open the box."
+      "explanation": "Quotes mean text, so Python shows the word pet."
     },
     {
       "type": "truefalse",
@@ -124,8 +128,12 @@
     },
     {
       "type": "info",
-      "body": "Variable names have rules. Use letters, numbers, and underscores _. No spaces. Do not start with a number. For two words, join them with an underscore, like my_pet.",
-      "title": "Naming rules"
+      "title": "Naming rules",
+      "body": "Variable names have rules. Use letters, numbers and underscores, with no spaces, and never start with a number."
+    },
+    {
+      "type": "info",
+      "body": "For two words, join them with an underscore. For example, my_pet is a good name."
     },
     {
       "type": "mcq",
@@ -147,6 +155,7 @@
     {
       "type": "mcq",
       "prompt": "What does this show?",
+      "code": "x = 3\ny = 4\nprint(x + y)",
       "options": [
         "34",
         "7",
@@ -154,13 +163,12 @@
         "Error"
       ],
       "answer": 1,
-      "code": "x = 3\ny = 4\nprint(x + y)",
       "explanation": "x is 3 and y is 4, so x + y is 7."
     },
     {
       "type": "info",
-      "body": "You did it! You can now store things in variables and use them later. A variable is a box with a name.",
-      "title": "Lesson complete"
+      "title": "Lesson complete",
+      "body": "You did it! A variable is a box with a name, and you can use it any time. Next, you will learn to change what is inside."
     }
   ]
 }

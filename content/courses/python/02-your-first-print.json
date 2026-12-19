@@ -6,8 +6,8 @@
   "steps": [
     {
       "type": "info",
-      "body": "Let's make the computer talk! In Python, the word print means: show this on the screen.",
-      "title": "The print command"
+      "title": "The print command",
+      "body": "Let's make the computer talk! In Python, the word print means: show this on the screen."
     },
     {
       "type": "info",
@@ -23,18 +23,17 @@
         "say",
         "talk"
       ],
-      "answer": 1,
-      "explanation": "print is the magic word."
+      "answer": 1
     },
     {
       "type": "info",
-      "body": "Look closely at the code. It has 3 parts: the word print, round brackets ( ), and the message inside quote marks.",
-      "title": "Three parts",
+      "body": "Look closely at the code. It has 3 parts: the word print, round brackets ( ), and a message inside quote marks.",
       "code": "print(\"Hello\")"
     },
     {
       "type": "mcq",
       "prompt": "What do you see on the screen when this runs?",
+      "code": "print(\"Hello\")",
       "options": [
         "print",
         "Hello",
@@ -42,8 +41,7 @@
         "print(Hello)"
       ],
       "answer": 1,
-      "code": "print(\"Hello\")",
-      "explanation": "The quote marks are not shown. Only the message inside them appears."
+      "explanation": "The quote marks are not shown. Only the message inside them is."
     },
     {
       "type": "fill",
@@ -51,25 +49,24 @@
       "code": "print(\"___\")",
       "answers": [
         "Hi"
-      ],
-      "explanation": "Whatever you put between the quotes is what gets shown."
+      ]
     },
     {
       "type": "info",
-      "body": "The quote marks tell Python: this part is just words (we call this text). Text must always have a quote mark at the start and at the end.",
-      "title": "Quotes hold text"
+      "title": "Quote marks",
+      "body": "The quote marks tell Python: this part is just words. We call words like this text, and text needs a quote mark at the start and at the end."
     },
     {
       "type": "mcq",
       "prompt": "What does this program show?",
+      "code": "print(\"Hello Sam\")",
       "options": [
         "Hello Sam",
         "print Hello Sam",
         "\"Hello Sam\"",
         "Sam"
       ],
-      "answer": 0,
-      "code": "print(\"Hello Sam\")"
+      "answer": 0
     },
     {
       "type": "order",
@@ -80,30 +77,51 @@
         "\"Hello\"",
         ")"
       ],
-      "explanation": "First the word print, then an open bracket, then the text in quotes, then a close bracket."
+      "distractors": [
+        "["
+      ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Make Python say Wow. Type the missing word.",
+      "code": "print(\"___\")",
+      "answers": [
+        "Wow"
+      ]
     },
     {
       "type": "info",
-      "body": "You can use print as many times as you like. Each print starts on a new line on the screen.",
-      "title": "Many prints"
+      "title": "More than one print",
+      "body": "You can use print as many times as you like. Each print starts on a new line on the screen."
     },
     {
       "type": "mcq",
       "prompt": "How many lines will appear on the screen?",
+      "code": "print(\"Ready\")\nprint(\"Set\")\nprint(\"Go\")",
       "options": [
         "1",
         "2",
         "3",
         "0"
       ],
-      "answer": 2,
-      "code": "print(\"Ready\")\nprint(\"Set\")\nprint(\"Go\")",
-      "explanation": "Three prints make three lines."
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which word does the screen show SECOND?",
+      "code": "print(\"one\")\nprint(\"two\")\nprint(\"three\")",
+      "options": [
+        "one",
+        "two",
+        "three",
+        "none"
+      ],
+      "answer": 1
     },
     {
       "type": "info",
-      "body": "Be careful! Python cares about small letters and capital letters. Print with a big P is NOT the same as print with a small p.",
-      "title": "Small letters matter"
+      "title": "Big and small letters",
+      "body": "Be careful! Python cares about small letters and capital letters. Print with a big P is NOT the same as print with a small p."
     },
     {
       "type": "mcq",
@@ -114,13 +132,13 @@
         "print(Hi\")",
         "print \"Hi\""
       ],
-      "answer": 1,
-      "explanation": "Only the second one has a small p, both brackets, and both quote marks."
+      "answer": 1
     },
     {
       "type": "truefalse",
       "prompt": "Python treats Print and print as the same word.",
-      "answer": false
+      "answer": false,
+      "explanation": "Python sees them as two different words."
     },
     {
       "type": "fill",
@@ -140,9 +158,22 @@
       "caseSensitive": true
     },
     {
+      "type": "order",
+      "prompt": "Build a line that shows Go.",
+      "tokens": [
+        "print",
+        "(",
+        "\"Go\"",
+        ")"
+      ],
+      "distractors": [
+        "]"
+      ]
+    },
+    {
       "type": "info",
-      "body": "Amazing! You can now make the computer talk. You learned: print shows things, brackets go around the message, quotes hold text, and capital letters matter.",
-      "title": "Lesson complete"
+      "title": "Lesson complete",
+      "body": "Amazing! You can now make the computer talk. Print shows things, brackets go around the message, quotes hold text, and capital letters matter."
     }
   ]
 }
