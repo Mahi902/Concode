@@ -7,8 +7,8 @@ import TopBar from "../components/TopBar";
 
 /** Roadmap geometry (SVG units). The map is 360 wide; nodes wind left and right. */
 const W = 360;
-const ROW = 118; // vertical distance between lesson nodes
-const BANNER = 112; // height reserved for a unit banner
+const ROW = 165; // vertical distance between lesson nodes
+const BANNER = 125; // height reserved for a unit banner
 const SWING = [0, 62, 96, 62, 0, -62, -96, -62]; // sideways offset pattern
 
 interface Spot {
@@ -41,7 +41,7 @@ export default function CoursePage({ courseId }: { courseId: string }) {
   let y = 20;
   course.lessons.forEach((l, i) => {
     if (l.unit) {
-      spots.push({ kind: "banner", index: i, x: W / 2, y: y + BANNER / 2 - 10, title: l.unit });
+      spots.push({ kind: "banner", index: i, x: W / 2, y: y + 62, title: l.unit });
       y += BANNER;
     }
     spots.push({ kind: "node", index: i, x: W / 2 + SWING[i % SWING.length], y: y + 40 });

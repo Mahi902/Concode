@@ -278,7 +278,7 @@ body {
 .course-meter-bar span { display: block; height: 100%; min-width: 0; border-radius: 99px; background: var(--good); transition: width .5s; }
 .course-meter-text { font-family: var(--display); font-weight: 800; color: var(--muted); }
 
-.roadmap { position: relative; max-width: 360px; margin: 26px auto 0; }
+.roadmap { position: relative; max-width: 360px; overflow: visible; margin: 26px auto 0; }
 .roadmap-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .trail { fill: none; stroke: var(--line); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 2 20; vector-effect: non-scaling-stroke; }
 .trail.done { stroke: var(--good); stroke-dasharray: none; stroke-width: 10; opacity: .85; }
@@ -287,7 +287,7 @@ body {
 .unit-banner::before, .unit-banner::after { content: ""; flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
 .unit-banner span { font-family: var(--display); font-weight: 800; font-size: 1.1rem; background: var(--grape); color: #fff; border-radius: 99px; padding: 6px 18px; box-shadow: 0 4px 0 rgba(0,0,0,.2); }
 
-.node { position: absolute; transform: translate(-50%, -40px); display: grid; justify-items: center; width: 150px; }
+.node { position: absolute; transform: translate(-50%, -40px); display: grid; justify-items: center; width: 200px; }
 .node-btn { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 1.8rem; font-weight: 800; color: #fff; background: var(--accent); border: 0; box-shadow: 0 8px 0 rgba(0,0,0,.22), inset 0 -6px 0 rgba(0,0,0,.14); transition: transform .1s, box-shadow .1s; }
 a.node-btn:hover { transform: translateY(-3px); }
 a.node-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 rgba(0,0,0,.22), inset 0 -6px 0 rgba(0,0,0,.14); }
