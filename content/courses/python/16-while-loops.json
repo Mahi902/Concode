@@ -6,60 +6,68 @@
   "steps": [
     {
       "type": "info",
-      "body": "A for loop repeats once for every thing in a list. But sometimes we do not know how many times we need. Example: keep eating while you are still hungry. You stop only when you are full. Python has this too. It is called a while loop.",
-      "title": "Another kind of loop"
+      "title": "When we do not know how many",
+      "body": "A for loop repeats once for every thing in a list. But sometimes we do not know how many times we need."
     },
     {
       "type": "info",
-      "body": "while asks a yes-or-no question, just like if. If the answer is True, Python runs the lines inside. Then it jumps back up and asks the question again. It keeps doing this until the answer is False.",
-      "title": "while",
+      "body": "Think about eating while you are still hungry: you stop only when you are full. Python has this too, and it is called a while loop."
+    },
+    {
+      "type": "info",
+      "title": "How while works",
+      "body": "The word while asks a yes-or-no question, just like if. If it is True, Python runs the lines inside and then jumps back up to ask again.",
       "code": "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1"
     },
     {
       "type": "info",
-      "body": "Round 1: count is 1. Is 1 <= 3 True? Yes. Show 1. Then count becomes 2. Round 2: count is 2. Is 2 <= 3 True? Yes. Show 2. Then count becomes 3. Round 3: count is 3. Is 3 <= 3 True? Yes. Show 3. Then count becomes 4. Round 4: count is 4. Is 4 <= 3 True? No! Python stops. The symbol <= means smaller than or the same as.",
-      "title": "Walking through it slowly"
+      "title": "Round by round",
+      "body": "In round 1, count is 1 and 1 <= 3 is True, so Python shows 1 and count becomes 2. Rounds 2 and 3 work the same way, and when count is 4 the question is False, so Python stops.",
+      "code": "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1"
     },
     {
       "type": "mcq",
       "prompt": "What does this show?",
+      "code": "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1",
       "options": [
         "1, 2, 3",
         "1, 2",
         "3"
       ],
-      "answer": 0,
-      "code": "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1",
-      "explanation": "It shows 1, then 2, then 3, each on its own line."
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "How many times do the lines inside the loop run?",
+      "code": "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1",
       "options": [
         "2",
         "3",
         "4"
       ],
-      "answer": 1,
-      "code": "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1",
-      "explanation": "One time for 1, one for 2, one for 3. That is 3 times."
+      "answer": 1
     },
     {
       "type": "info",
-      "body": "Look at the line count = count + 1. It makes count grow every round. That is how the question finally becomes False. If we forget this line, count stays 1 forever. The question is always True, so the loop never stops. This is called an endless loop. The computer would keep going and going until someone presses stop. Always make sure something inside your loop changes.",
-      "title": "The most important line"
+      "title": "Make something change",
+      "body": "The line count = count + 1 makes count grow every round. That is how the question finally becomes False."
+    },
+    {
+      "type": "info",
+      "title": "Endless loops",
+      "body": "If we forget that line, count stays 1 forever and the loop never stops. This is called an endless loop."
     },
     {
       "type": "mcq",
       "prompt": "What goes wrong here?",
+      "code": "count = 1\nwhile count <= 3:\n    print(count)",
       "options": [
         "It never stops",
         "It shows nothing",
         "It shows 3"
       ],
       "answer": 0,
-      "code": "count = 1\nwhile count <= 3:\n    print(count)",
-      "explanation": "count never changes. 1 <= 3 is always True, so Python shows 1 again and again, forever."
+      "explanation": "Nothing changes count, so the question is always True."
     },
     {
       "type": "truefalse",
@@ -67,22 +75,33 @@
       "answer": true
     },
     {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "code": "n = 1\nwhile n < 4:\n    print(n)\n    n = n + 2",
+      "options": [
+        "1, 3",
+        "1, 2, 3",
+        "1, 3, 5"
+      ],
+      "answer": 0,
+      "explanation": "n is 1, then 3, then 5. Since 5 < 4 is False, the loop stops."
+    },
+    {
       "type": "info",
-      "body": "We can also count down. Here we take 1 away each round, using a minus sign.",
       "title": "Counting down",
+      "body": "We can also count down by taking 1 away each round with a minus sign.",
       "code": "n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(\"Go!\")"
     },
     {
       "type": "mcq",
       "prompt": "What does this show?",
+      "code": "n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(\"Go!\")",
       "options": [
         "3, 2, 1, Go!",
         "1, 2, 3, Go!",
         "3, 2, 1, 0, Go!"
       ],
-      "answer": 0,
-      "code": "n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(\"Go!\")",
-      "explanation": "When n becomes 0, the question 0 > 0 is False, so the loop stops before showing 0. Then Go! is shown once, because it is not pushed in."
+      "answer": 0
     },
     {
       "type": "fill",
@@ -94,33 +113,20 @@
     },
     {
       "type": "info",
-      "body": "while is great for asking again and again. This program keeps asking until you type yes. != means not the same, remember? The first line makes answer an empty box of text, so the question can be asked the first time.",
-      "title": "Waiting for an answer",
+      "title": "Ask again and again",
+      "body": "This program keeps asking until you type yes, and != means not the same. The first line makes answer an empty text box, so the question can be asked the first time.",
       "code": "answer = \"\"\nwhile answer != \"yes\":\n    answer = input(\"Say yes: \")\nprint(\"Thank you\")"
     },
     {
       "type": "mcq",
       "prompt": "Sam types no, then maybe, then yes. How many times is he asked?",
+      "code": "answer = \"\"\nwhile answer != \"yes\":\n    answer = input(\"Say yes: \")\nprint(\"Thank you\")",
       "options": [
         "1",
         "2",
         "3"
       ],
-      "answer": 2,
-      "code": "answer = \"\"\nwhile answer != \"yes\":\n    answer = input(\"Say yes: \")\nprint(\"Thank you\")",
-      "explanation": "He is asked once for each answer. no, maybe, yes. That is 3 times."
-    },
-    {
-      "type": "mcq",
-      "prompt": "What is shown at the very end?",
-      "options": [
-        "Say yes: ",
-        "Thank you",
-        "yes"
-      ],
-      "answer": 1,
-      "code": "answer = \"\"\nwhile answer != \"yes\":\n    answer = input(\"Say yes: \")\nprint(\"Thank you\")",
-      "explanation": "Thank you is not pushed in, so it runs once, after the loop is finished."
+      "answer": 2
     },
     {
       "type": "fill",
@@ -142,7 +148,7 @@
         ":"
       ],
       "distractors": [
-        "for"
+        ">"
       ]
     },
     {
@@ -154,13 +160,12 @@
         "While n > 0:",
         "while n => 0:"
       ],
-      "answer": 1,
-      "explanation": "It needs a small w, a real question, and a colon at the end."
+      "answer": 1
     },
     {
       "type": "info",
-      "body": "Great work! Now you know two kinds of loops. for goes through a list. while keeps going until the question is False.",
-      "title": "Lesson complete"
+      "title": "Lesson complete",
+      "body": "Great work! A for loop goes through a list, and a while loop keeps going until the question is False."
     }
   ]
 }

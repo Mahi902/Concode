@@ -6,7 +6,7 @@
   "steps": [
     {
       "type": "info",
-      "body": "Text is a row of letters, side by side, like beads on a string. Each letter has its own spot number, just like things in a list. Remember: counting starts at 0, not 1.",
+      "body": "Text is a row of letters side by side, like beads on a string. Each letter has its own spot number, and counting starts at 0, not 1.",
       "title": "Beads on a string"
     },
     {
@@ -52,7 +52,7 @@
     },
     {
       "type": "info",
-      "body": "Remember len? It counts the characters in text. A space counts as a character too.",
+      "body": "Remember len? It counts the characters in text, and a space counts as a character too.",
       "title": "Counting letters again",
       "code": "print(len(\"hi there\"))"
     },
@@ -110,8 +110,18 @@
     },
     {
       "type": "info",
-      "body": "Let us count how many times the letter a is in banana. We start with count at 0. For each letter, we ask: is it an a? If yes, we add 1. Notice the line count = count + 1 is pushed in two gaps. It is inside the if, and the if is inside the for. The last line is not pushed in at all, so it runs only once, at the end.",
-      "title": "Counting one letter",
+      "title": "Counting letters",
+      "body": "Let us count how many times the letter a is in banana. We start with count at 0, and for each letter we ask: is it an a?",
+      "code": "count = 0\nfor letter in \"banana\":\n    if letter == \"a\":\n        count = count + 1\nprint(count)"
+    },
+    {
+      "type": "info",
+      "body": "If it is an a, we add 1 to count. That line is pushed in two gaps, because it is inside the if, and the if is inside the for.",
+      "code": "count = 0\nfor letter in \"banana\":\n    if letter == \"a\":\n        count = count + 1\nprint(count)"
+    },
+    {
+      "type": "info",
+      "body": "The last line is not pushed in at all. So it runs only once, at the very end.",
       "code": "count = 0\nfor letter in \"banana\":\n    if letter == \"a\":\n        count = count + 1\nprint(count)"
     },
     {
