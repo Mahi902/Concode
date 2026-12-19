@@ -45,11 +45,19 @@ export const TEMPLATES: Template[] = [
 
 const KEY = "concode:playground:v1";
 
+/** Keeps storage small: once there are more than this, the least recently edited ones are dropped. */
+const MAX_ENVS = 100;
+function capped(list: Env[]): Env[] {
+  if (list.length <= MAX_ENVS) return list;
+  const keep = new Set([...list].sort((a, b) => b.updated - a.updated).slice(0, MAX_ENVS).map((e) => e.id));
+  return list.filter((e) => keep.has(e.id));
+}
+
 function load(): Env[] {
   try {
     const raw = localStorage.getItem(KEY);
     const list = raw ? JSON.parse(raw) : [];
-    return Array.isArray(list) ? list : [];
+    return Array.isArray(list) ? capped(list) : [];
   } catch {
     return [];
   }
@@ -72,7 +80,7 @@ export function createEnv(name: string, templateId: string): string {
   const t = TEMPLATES.find((x) => x.id === templateId) ?? TEMPLATES[0];
   const now = Date.now();
   const id = `${now.toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  commit([{ id, name: name.trim() || "My program", code: t.code, input: t.input, created: now, updated: now }, ...state]);
+  commit(capped([{ id, name: name.trim() || "My program", code: t.code, input: t.input, created: now, updated: now }, ...state]));
   return id;
 }
 

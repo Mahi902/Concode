@@ -13,6 +13,7 @@ export interface Settings {
   introDone: boolean; // false until the welcome tour has been seen
   name: string;
   dailyGoal: number; // XP per day
+  suggestions: boolean; // code suggestions in the Playground
   reminders: Reminders;
 }
 
@@ -22,6 +23,7 @@ const defaults: Settings = {
   introDone: false,
   name: "",
   dailyGoal: 60,
+  suggestions: false,
   reminders: { enabled: false, hour: 18, minute: 0, days: [0, 1, 2, 3, 4, 5, 6], streakSaver: true },
 };
 
