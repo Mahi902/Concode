@@ -121,7 +121,7 @@
     {
       "type": "info",
       "title": "Big and small letters",
-      "body": "Be careful! Python cares about small letters and capital letters. Print with a big P is NOT the same as print with a small p."
+      "body": "Be careful! Python cares about big and small letters, so Print is NOT the same as print."
     },
     {
       "type": "mcq",
@@ -173,7 +173,7 @@
     {
       "type": "info",
       "title": "Lesson complete",
-      "body": "Amazing! You can now make the computer talk. Print shows things, brackets go around the message, quotes hold text, and capital letters matter."
+      "body": "Amazing! You can now make the computer talk. Print shows things, quotes hold text, and capital letters matter."
     }
   ]
 }

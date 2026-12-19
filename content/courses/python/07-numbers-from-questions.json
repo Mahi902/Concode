@@ -6,7 +6,7 @@
   "steps": [
     {
       "type": "info",
-      "body": "When you type something into input, Python always gets it as text. Even if you type a number! Remember: text is a bunch of letters and digits in quotes.",
+      "body": "Python always gets what you type as text, even if you type a number. Text is a bunch of letters and digits inside quotes.",
       "title": "A surprise"
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "type": "info",
-      "body": "Look what happens if someone types 4. Python gets the text 4, not the number 4. So + glues it.",
+      "body": "If someone types 4, Python gets the text 4 and not the number 4. So + glues the pieces together.",
       "title": "input gives text",
       "code": "age = input(\"Age? \")\nprint(age + age)"
     },
@@ -65,6 +65,19 @@
       "body": "The word int is short for integer, which means a whole number. int( ) takes some text and gives back a real number.",
       "title": "int turns text into a number",
       "code": "print(int(\"5\") + 1)"
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "code": "print(\"2\" + \"3\")",
+      "options": [
+        "23",
+        "5",
+        "2 + 3",
+        "Error"
+      ],
+      "answer": 0,
+      "explanation": "Both are text, so + glues them together."
     },
     {
       "type": "mcq",
@@ -99,8 +112,21 @@
       "explanation": "int made it a real number, so 10 + 10 is 20."
     },
     {
+      "type": "fill",
+      "prompt": "Double the number. Type the missing symbol.",
+      "code": "n = int(input(\"Number? \"))\nprint(n ___ 2)",
+      "answers": [
+        "*"
+      ]
+    },
+    {
       "type": "truefalse",
       "prompt": "input gives you text, even when you type a number.",
+      "answer": true
+    },
+    {
+      "type": "truefalse",
+      "prompt": "int(\"8\") gives the number 8.",
       "answer": true
     },
     {
@@ -114,7 +140,7 @@
     },
     {
       "type": "info",
-      "body": "Python cannot glue text and a number with +. That gives an error. Use a comma instead, like in lesson 5.",
+      "body": "Python cannot glue text and a number with +, because that gives an error. Use a comma instead, like in lesson 5.",
       "title": "Text and numbers do not mix with +",
       "code": "print(\"Age:\", 5)"
     },
@@ -163,7 +189,7 @@
     },
     {
       "type": "info",
-      "body": "Amazing! You know that input gives text and that int( ) can turn it into a number. Now your programs can do maths with answers.",
+      "body": "Amazing! Input gives text, and int( ) turns it into a number. Now your programs can do maths with answers.",
       "title": "Lesson complete"
     }
   ]

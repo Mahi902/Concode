@@ -30,7 +30,7 @@
     },
     {
       "type": "info",
-      "body": "If you do nothing, the answer is lost. So put it in a box! This is a variable, just like in lesson 4.",
+      "body": "If you do nothing, the answer is lost, so put it in a box. That box is a variable, just like in lesson 4.",
       "title": "Keep the answer",
       "code": "name = input(\"Your name? \")\nprint(name)"
     },
@@ -93,6 +93,18 @@
       "caseSensitive": true
     },
     {
+      "type": "mcq",
+      "prompt": "Mia types Mia. What does this show?",
+      "code": "name = input(\"Name? \")\nprint(\"Bye\", name)",
+      "options": [
+        "Bye Mia",
+        "Bye name",
+        "Mia",
+        "Bye, Mia"
+      ],
+      "answer": 0
+    },
+    {
       "type": "info",
       "body": "Put one space at the end of your question, inside the quotes. It keeps the question and the answer from touching.",
       "title": "A space after the question"
@@ -109,6 +121,15 @@
       "explanation": "The space is just before the closing quote."
     },
     {
+      "type": "fill",
+      "prompt": "Show a hello to the person. Type the missing box name.",
+      "code": "name = input(\"Name? \")\nprint(\"Hello\", ___)",
+      "answers": [
+        "name"
+      ],
+      "caseSensitive": true
+    },
+    {
       "type": "order",
       "prompt": "Build the line that asks Your name? and puts the answer in a box called name.",
       "tokens": [
@@ -121,6 +142,21 @@
       ],
       "distractors": [
         "print"
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Build the line that shows Hi and then the box called name.",
+      "tokens": [
+        "print",
+        "(",
+        "\"Hi\"",
+        ",",
+        "name",
+        ")"
+      ],
+      "distractors": [
+        "input"
       ]
     },
     {
@@ -153,7 +189,7 @@
     },
     {
       "type": "info",
-      "body": "Great job! Now your programs can ask questions and remember the answers. That is how apps talk to people.",
+      "body": "Great job! Your programs can now ask questions and remember the answers.",
       "title": "Lesson complete"
     }
   ]
