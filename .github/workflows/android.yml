@@ -33,7 +33,13 @@ jobs:
       - run: npx cap sync android
       - name: Build signed release APK
         working-directory: android
-        run: ./gradlew assembleRelease -PappBuild=${{ github.run_number }} --no-daemon
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew assembleRelease -PappBuild=${{ github.run_number }} --no-daemon 2>&1 | tee ../gradle.log || {
+            echo "::error title=Gradle failed::$(grep -A25 -i 'what went wrong' ../gradle.log | head -c 3500 | sed ':a;N;$!ba;s/\n/%0A/g')"
+            exit 1
+          }
       - name: Name the APK
         run: cp android/app/build/outputs/apk/release/app-release.apk Concode.apk
       - uses: actions/upload-artifact@v4
