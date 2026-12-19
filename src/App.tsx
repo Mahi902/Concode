@@ -5,6 +5,8 @@ import LessonPage from "./pages/LessonPage";
 import SettingsPage from "./pages/SettingsPage";
 import MascotGallery from "./pages/MascotGallery";
 import Inventory from "./pages/Inventory";
+import PlaygroundList from "./pages/PlaygroundList";
+import PlaygroundEditor from "./pages/PlaygroundEditor";
 import Intro from "./pages/Intro";
 import Celebrations from "./components/Celebrations";
 import { useSettings } from "./engine/settings";
@@ -15,6 +17,7 @@ function Routes() {
   if (a === "course" && b) return <CoursePage courseId={b} />;
   if (a === "settings") return <SettingsPage />;
   if (a === "inventory") return <Inventory />;
+  if (a === "playground") return b ? <PlaygroundEditor key={b} id={b} /> : <PlaygroundList />;
   if (a === "mascot") return <MascotGallery />;
   return <Home />;
 }

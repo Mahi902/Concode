@@ -85,6 +85,14 @@ export default function Home() {
           </a>
         )}
 
+        <a className="playground-card" href={href("playground")}>
+          <span className="playground-icon"><Icon name="code" size={30} /></span>
+          <span className="playground-text">
+            <strong>Playground</strong>
+            <span>Write and run your own Python. Works offline.</span>
+          </span>
+        </a>
+
         <h1 className="h1">Courses</h1>
         {courses.length === 0 ? (
           <p className="empty">
