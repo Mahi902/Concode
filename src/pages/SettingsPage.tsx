@@ -59,7 +59,7 @@ export default function SettingsPage() {
           <label className="switch-row">
             <span>
               Code suggestions
-              <small className="muted block">Shows words you can tap above the keyboard while you type Python.</small>
+              <small className="muted block">Shows words you can tap above the keyboard while you type. Recommended to keep this off while you are learning, so you remember the words yourself.</small>
             </span>
             <input type="checkbox" checked={s.suggestions} onChange={(e) => setSetting("suggestions", e.target.checked)} />
           </label>

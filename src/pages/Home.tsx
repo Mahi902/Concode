@@ -89,7 +89,7 @@ export default function Home() {
           <span className="playground-icon"><Icon name="code" size={30} /></span>
           <span className="playground-text">
             <strong>Playground</strong>
-            <span>Write and run your own Python. Works offline.</span>
+            <span>Write and run your own code. Works offline.</span>
           </span>
         </a>
 

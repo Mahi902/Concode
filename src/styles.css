@@ -679,3 +679,10 @@ a.stat:hover { transform: translateY(-2px); }
 .sug-name { color: #ffd86b; border-color: #8a7020; }
 .sug-method { color: #7ff0c0; border-color: #2a7d5c; }
 .sug-module { color: #ffc766; border-color: #8a6a20; }
+
+.pg-limit { margin: 4px 0 16px; padding: 14px 18px; border-radius: 20px; background: var(--bad-bg); border: 3px solid var(--bad); display: grid; gap: 4px; animation: cardin .4s var(--pop); }
+.pg-limit strong { font-family: var(--display); font-size: 1.25rem; color: var(--bad); }
+.pg-limit p { margin: 0; font-weight: 700; }
+.pg-pick { padding: 12px 16px 12px 12px; transition: transform .12s; }
+.pg-pick:hover { transform: translateY(-3px); }
+.pg-pick .pg-icon { width: 58px; height: 58px; border-radius: 18px; }

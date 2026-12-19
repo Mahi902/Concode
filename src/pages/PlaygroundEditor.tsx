@@ -63,7 +63,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
 
   return (
     <>
-      <TopBar back={{ to: href("playground"), label: "Playground" }} />
+      <TopBar back={{ to: href("playground", env.lang), label: "Playground" }} />
       <main className="page pg-editor">
         <div className="pg-head">
           <input
