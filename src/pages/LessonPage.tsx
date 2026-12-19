@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getCourse, getLesson } from "../content/loader";
 import { go, href } from "../router";
-import { completeLesson, unlockedCount, useProgress } from "../engine/progress";
+import { completeLesson, liveStreak, unlockedCount, useProgress, xpToday } from "../engine/progress";
+import { useSettings } from "../engine/settings";
+import CountUp from "../components/CountUp";
 import { useLessonSession } from "../engine/session";
 import { StepView, isScored } from "../components/steps/registry";
 import Confetti from "../components/Confetti";
@@ -37,6 +39,10 @@ function Player({ courseId, lessonId }: { courseId: string; lessonId: string }) 
   const { session, step, total, answer, next, accuracy, xpEarned } = useLessonSession(lesson);
   const [draft, setDraftState] = useState<{ check: () => boolean } | null>(null);
   const saved = useRef(false);
+  const p = useProgress();
+  const { dailyGoal } = useSettings();
+  // What things looked like before this lesson counted, so the summary can say what changed.
+  const before = useRef({ streak: liveStreak(p), goalMet: xpToday(p) >= dailyGoal });
 
   // wrapped in an object so React doesn't treat the check function as a state updater
   const setDraft = useCallback((check: (() => boolean) | null) => setDraftState(check ? { check } : null), []);
@@ -78,17 +84,32 @@ function Player({ courseId, lessonId }: { courseId: string; lessonId: string }) 
   const emotion = emotionFor(session, step, accuracy);
 
   if (session.phase === "done") {
+    const streak = liveStreak(p);
+    const streakUp = saved.current && streak > before.current.streak;
+    const goalNow = saved.current && !before.current.goalMet && xpToday(p) >= dailyGoal;
     return (
       <main className="page done">
         {accuracy >= 0.7 && <Confetti />}
-        <Conny emotion={emotion} size={200} />
-        <div className="bubble">{lineFor(emotion)}</div>
+        <div className="done-conny"><Conny emotion={emotion} size={200} /></div>
+        <div className="bubble pop">{lineFor(emotion)}</div>
         <h1 className="h1">{lesson.title} complete</h1>
         <div className="summary">
-          <div><strong>+{xpEarned}</strong><span>XP</span></div>
-          <div><strong>{Math.round(accuracy * 100)}%</strong><span>accuracy</span></div>
-          <div><strong>{session.bestRun}</strong><span>best streak</span></div>
+          <div style={{ ["--i" as string]: 0 }}><strong>+<CountUp to={xpEarned} delay={300} /></strong><span>XP</span></div>
+          <div style={{ ["--i" as string]: 1 }}><strong><CountUp to={Math.round(accuracy * 100)} delay={450} suffix="%" /></strong><span>accuracy</span></div>
+          <div style={{ ["--i" as string]: 2 }}><strong><CountUp to={session.bestRun} delay={600} ms={500} /></strong><span>best run</span></div>
         </div>
+        {streakUp && (
+          <div className="win-card streak-win">
+            <span className="win-icon"><Icon name="flame" size={30} /></span>
+            <span><strong>{streak}-day streak</strong><small>{streak === 1 ? "A new streak begins!" : "Come back tomorrow to keep it going."}</small></span>
+          </div>
+        )}
+        {goalNow && (
+          <div className="win-card goal-win" style={{ ["--d" as string]: "250ms" }}>
+            <span className="win-icon"><Icon name="target" size={30} /></span>
+            <span><strong>Daily goal reached</strong><small>{dailyGoal} XP done for today.</small></span>
+          </div>
+        )}
         <button className="btn primary" onClick={exit}>Continue</button>
       </main>
     );
@@ -101,12 +122,15 @@ function Player({ courseId, lessonId }: { courseId: string; lessonId: string }) 
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={session.index}>
           <div className="progress-fill" style={{ width: `${(session.index / total) * 100}%` }} />
         </div>
+        {session.correctRun >= 3 && (
+          <span className="combo" key={session.correctRun} title="Right answers in a row"><Icon name="flame" size={18} /> {session.correctRun}</span>
+        )}
       </header>
 
       <main className="lesson-main">
         <div className="coach">
           <Conny emotion={emotion} size={96} />
-          <div className="bubble">{lineFor(emotion, session.index)}</div>
+          <div className="bubble" key={`${emotion}-${session.index}`}>{lineFor(emotion, session.index)}</div>
         </div>
         <StepView key={session.index} step={step} status={status} setDraft={setDraft} />
       </main>
@@ -116,8 +140,9 @@ function Player({ courseId, lessonId }: { courseId: string; lessonId: string }) 
           <div className="feedback">
             {feedback && (
               <>
+                <span className={`fb-icon ${session.lastCorrect ? "ok" : "no"}`}><Icon name={session.lastCorrect ? "check" : "close"} size={22} /></span>
                 <strong>{session.lastCorrect ? "Correct!" : "Not quite"}</strong>
-                {"explanation" in step && step.explanation && <span>{step.explanation}</span>}
+                {"explanation" in step && step.explanation && <span className="fb-text">{step.explanation}</span>}
               </>
             )}
           </div>

@@ -10,6 +10,10 @@ import "./styles.css";
 import "./engine/settings";
 import App from "./App";
 import { Capacitor } from "@capacitor/core";
+import { startReminderSync } from "./engine/reminders";
+
+// Keep scheduled reminders in step with settings and streak (Android app only).
+startReminderSync();
 
 // In the Android app: the back button goes back a screen, and leaves the app from the home screen.
 if (Capacitor.isNativePlatform()) {
