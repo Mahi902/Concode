@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Concode: learn to code, one tiny step at a time</title>
+  <meta name="description" content="Concode is a free coding app with short lessons, instant feedback, streaks and badges. Download the Android app." />
+  <meta name="theme-color" content="#fff7ec" />
+  <link rel="icon" href="app/mascot/conny-happy.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #fff7ec; --surface: #fff; --ink: #2b2250; --muted: #7a6f9b; --line: #efe3d0;
+      --fox: #ff6b2c; --fox-deep: #d94a10; --sun: #ffc233; --sky: #35c2ff; --grape: #7c5cff; --good: #1fb36f;
+      --display: "Baloo 2", "Arial Rounded MT Bold", "Nunito", ui-rounded, system-ui, sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1d1640; --surface: #2a2158; --ink: #fff4e6; --muted: #b7acdf; --line: #3d3280; color-scheme: dark; }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--bg) radial-gradient(color-mix(in srgb, var(--fox) 14%, transparent) 2px, transparent 2.5px) 0 0 / 28px 28px;
+      color: var(--ink); font: 500 18px/1.55 "Nunito", system-ui, sans-serif;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--fox); outline-offset: 3px; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 22px; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+    .brand { font: 800 1.9rem var(--display); color: var(--fox); text-decoration: none; letter-spacing: -.02em; }
+    .nav-link { font-weight: 800; color: var(--muted); text-decoration: none; }
+    .nav-link:hover { color: var(--ink); }
+
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center; padding: 28px 0 44px; }
+    h1 { font: 800 clamp(2.4rem, 6vw, 3.6rem)/1.02 var(--display); margin: 0 0 16px; letter-spacing: -.02em; }
+    .lead { color: var(--muted); font-size: 1.2rem; margin: 0 0 24px; max-width: 30em; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 800 1.25rem var(--display); padding: 14px 30px; border-radius: 18px; border: 3px solid var(--line); border-bottom-width: 7px; background: var(--surface); transition: transform .1s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(4px); border-bottom-width: 3px; }
+    .btn.primary { background: var(--fox); border-color: var(--fox-deep); color: #fff; }
+    .btn svg { flex: none; }
+    .meta { margin: 12px 0 0; color: var(--muted); font-size: .95rem; font-weight: 700; min-height: 1.5em; }
+
+    .mascot { display: grid; place-items: center; background: linear-gradient(135deg, color-mix(in srgb, var(--sun) 40%, var(--surface)), color-mix(in srgb, var(--fox) 22%, var(--surface))); border: 3px solid color-mix(in srgb, var(--fox) 35%, var(--line)); border-bottom-width: 8px; border-radius: 34px; aspect-ratio: 1; }
+    .mascot img { width: 78%; height: 78%; object-fit: contain; animation: bob 3s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-8px) rotate(2deg); } }
+
+    h2 { font: 800 1.9rem var(--display); margin: 0 0 16px; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; padding: 8px 0 36px; }
+    .card { background: var(--surface); border: 3px solid var(--line); border-bottom-width: 7px; border-radius: 24px; padding: 18px; }
+    .card strong { display: block; font: 800 1.25rem/1.15 var(--display); margin: 10px 0 4px; }
+    .card p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.4; }
+    .dot { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; color: #fff; box-shadow: inset 0 -4px 0 rgba(0,0,0,.18); }
+
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 0 0 40px; display: grid; gap: 12px; }
+    .steps li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border: 3px solid var(--line); border-radius: 20px; padding: 14px 16px; }
+    .steps li::before { content: counter(s); flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--grape); color: #fff; display: grid; place-items: center; font: 800 1.1rem var(--display); }
+    .steps b { font-family: var(--display); font-size: 1.1rem; }
+    .steps span { display: block; color: var(--muted); font-size: .95rem; }
+
+    footer { text-align: center; color: var(--muted); font-size: .95rem; padding: 12px 0 40px; }
+    footer a { color: var(--grape); font-weight: 800; }
+    @media (max-width: 700px) { .hero { grid-template-columns: 1fr; text-align: center; } .lead { margin-inline: auto; } .cta { justify-content: center; } .mascot { max-width: 300px; margin: 0 auto; order: -1; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./">Concode</a>
+      <a class="nav-link" href="app/">Open web version</a>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <h1>Learn to code, one tiny step at a time.</h1>
+        <p class="lead">Short lessons, instant feedback and Conny the fox cheering you on. No experience needed, and every new word is explained.</p>
+        <div class="cta">
+          <a class="btn primary" id="apk" href="https://github.com/Mahi902/Concode/releases/latest/download/Concode.apk" download="Concode.apk">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+            Download for Android
+          </a>
+          <a class="btn" href="app/">Try it in your browser</a>
+        </div>
+        <p class="meta" id="meta">Free. Direct APK download.</p>
+      </div>
+      <div class="mascot"><img src="app/mascot/conny-excited.svg" alt="Conny the fox waving" width="320" height="320" /></div>
+    </header>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Made to keep you coming back</h2>
+      <div class="features">
+        <div class="card"><span class="dot" style="background:var(--sky)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><strong>Learn by doing</strong><p>Tap, type and drag to answer. You find out right away if you got it.</p></div>
+        <div class="card"><span class="dot" style="background:var(--fox)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg></span><strong>Streaks that count</strong><p>Learn a little every day. Miss a whole day and the streak starts again.</p></div>
+        <div class="card"><span class="dot" style="background:var(--grape)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0zM3 4h4v3a3 3 0 0 1-3-1zm14 0h4v2a3 3 0 0 1-4 1zM10 13h4v4h3v3H7v-3h3z"/></svg></span><strong>Badges and levels</strong><p>Earn XP, level up and collect badges for streaks and milestones.</p></div>
+        <div class="card"><span class="dot" style="background:var(--good)"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a1.5 1.5 0 0 1 1.5 1.5v.6A6.5 6.5 0 0 1 18.5 11v4l2 3h-17l2-3v-4a6.5 6.5 0 0 1 5-6.4V4A1.5 1.5 0 0 1 12 2.5zM9.5 20h5a2.5 2.5 0 0 1-5 0z"/></svg></span><strong>Friendly reminders</strong><p>Pick when and how often. They arrive even when the app is closed.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="install">
+      <h2 id="install">Install in three steps</h2>
+      <ol class="steps">
+        <li><div><b>Download the APK</b><span>Tap the download button above on your Android phone.</span></div></li>
+        <li><div><b>Open the file</b><span>If Android asks, allow installs from your browser or Files app, just this once.</span></div></li>
+        <li><div><b>Tap Install</b><span>Updates install over the old version and keep your progress.</span></div></li>
+      </ol>
+    </section>
+
+    <footer>
+      Made by <a href="https://github.com/Mahi902" target="_blank" rel="noopener noreferrer">Mahi902</a>.
+      <a href="https://github.com/Mahi902/Concode/releases" target="_blank" rel="noopener noreferrer">All versions</a>
+    </footer>
+  </div>
+
+  <script>
+    // Show which version the download button will give you. The button works without this.
+    fetch("https://api.github.com/repos/Mahi902/Concode/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel) return;
+        var apk = (rel.assets || []).filter(function (a) { return /\.apk$/.test(a.name); })[0];
+        if (!apk) return;
+        var mb = (apk.size / 1048576).toFixed(1);
+        var when = new Date(rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        document.getElementById("apk").href = apk.browser_download_url;
+        document.getElementById("meta").textContent = "Version " + String(rel.tag_name).replace(/^v/, "") + ", " + mb + " MB, released " + when + ". Free.";
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>
