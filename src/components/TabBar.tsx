@@ -11,13 +11,14 @@ const TABS = [
 
 /** The main buttons, kept under your thumb at the bottom of the screen. */
 export default function TabBar({ active }: { active: string }) {
-  const newBadges = unseenBadges(useProgress()).length;
+  const p = useProgress();
+  const newBadges = unseenBadges(p).length;
   return (
     <nav className="tabbar" aria-label="Main">
       {TABS.map((t) => (
         <a key={t.id} className={`tab${active === t.id ? " on" : ""}`} href={t.to()} aria-current={active === t.id ? "page" : undefined}>
           <span className="tab-icon">
-            <Icon name={t.icon} size={26} />
+            <Icon name={t.id === "playground" && !p.playground ? "lock" : t.icon} size={26} />
             {t.id === "inventory" && newBadges > 0 && <span className="dot" aria-label={`${newBadges} new`} />}
           </span>
           <span className="tab-label">{t.label}</span>
