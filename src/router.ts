@@ -11,7 +11,7 @@ export function useRoute(): string[] {
   useEffect(() => {
     const on = () => {
       setParts(read());
-      window.scrollTo(0, 0);
+      document.querySelector(".app-scroll")?.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);

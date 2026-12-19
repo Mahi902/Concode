@@ -1,6 +1,6 @@
 import { courses } from "../content/loader";
 import { href } from "../router";
-import { PRICES, balance, dayKey, dismissBroken, dismissShielded, lessonKey, liveStreak, streakAtRisk, unlockedCount, useProgress, xpToday, type Progress } from "../engine/progress";
+import { dayKey, dismissBroken, dismissShielded, lessonKey, liveStreak, streakAtRisk, unlockedCount, useProgress, xpToday, type Progress } from "../engine/progress";
 import { levelInfo } from "../engine/badges";
 import { useSettings } from "../engine/settings";
 import { CourseIcon } from "../components/Icon";
@@ -10,11 +10,6 @@ import TopBar from "../components/TopBar";
 import Conny from "../mascot/Conny";
 import type { Emotion } from "../mascot/emotions";
 import { lineFor } from "../mascot/lines";
-
-const greeting = () => {
-  const h = new Date().getHours();
-  return h < 5 ? "Hello, night owl" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
-};
 
 /** The lesson to offer on the Continue card: where you left off, else the first unfinished one. */
 function nextUp(p: Progress) {
@@ -50,11 +45,10 @@ export default function Home() {
   return (
     <>
       <TopBar />
-      <main className="page">
+      <main className="page home">
         <section className="hero">
           <Conny emotion={emotion} size={96} key={emotion} />
           <div className="hero-text">
-            <div className="greet">{greeting()}{who}</div>
             <div className="bubble" key={say}>{say}</div>
           </div>
         </section>
@@ -85,15 +79,7 @@ export default function Home() {
           </div>
         </section>
 
-        <a className="playground-card" href={href("playground")}>
-          <span className="playground-icon"><Icon name={p.playground ? "code" : "lock"} size={30} /></span>
-          <span className="playground-text">
-            <strong>Playground</strong>
-            <span>{p.playground ? "Write and run your own code. Works offline." : `Locked. Unlock it forever for ${PRICES.playground} XP (you have ${balance(p)}).`}</span>
-          </span>
-        </a>
-
-        <h1 className="h1">Courses</h1>
+        <h2 className="home-label">Courses</h2>
         {courses.length === 0 ? (
           <p className="empty">
             No courses yet. Add a folder in <code>content/courses/</code> with a <code>course.json</code> and it shows up here.

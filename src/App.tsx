@@ -46,15 +46,20 @@ export default function App() {
     document.body.classList.toggle("has-tabs", tabs);
     return () => document.body.classList.remove("has-tabs");
   }, [tabs]);
-  // First launch: show the welcome tour before anything else.
-  if (!introDone) return <Intro />;
+  // The page scrolls inside .app-scroll, so the rubbery pull moves only the content, never the tab bar.
   return (
-    <>
-      <div key={route.join("/")} className="route">
-        <Routes />
+    <div className="app-shell">
+      <div className="app-scroll">
+        {introDone ? (
+          <div key={route.join("/")} className="route">
+            <Routes />
+          </div>
+        ) : (
+          <Intro />
+        )}
       </div>
       {tabs && <TabBar active={a === "playground" || a === "inventory" || a === "settings" ? a : "home"} />}
       <Celebrations />
-    </>
+    </div>
   );
 }

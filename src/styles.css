@@ -815,3 +815,34 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .store-text { flex-basis: calc(100% - 70px); }
   .store-item > .btn, .store-item > .buy-confirm, .store-item > .store-owned { margin-left: auto; }
 }
+
+/* ===== Part 30: app feel (no page scroll, no text selecting, flatter home) ===== */
+html, body { height: 100%; overflow: hidden; padding: 0; overscroll-behavior: none; }
+body { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+input, textarea, .console, .code-input, [contenteditable] { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
+img { -webkit-user-drag: none; }
+.app-shell { position: fixed; inset: 0; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
+.app-scroll { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+body.has-tabs .page { padding-bottom: 32px; }
+.tabbar { position: static; flex: none; }
+.lesson-shell { min-height: calc(100dvh - env(safe-area-inset-top, 0px)); }
+.confetti { z-index: 20; }
+
+/* home: Conny, his message, Continue, the daily goal and the courses. Flat, like an app. */
+.home .hero { background: none; border: 0; box-shadow: none; padding: 4px 0 0; margin: 4px 0 0; }
+.home .hero .conny { filter: drop-shadow(0 6px 0 rgba(0,0,0,.08)); }
+.home .bubble { box-shadow: none; border-width: 2px; }
+.home .today { margin: 14px 0; padding: 10px 14px; gap: 12px; border-width: 2px; border-bottom-width: 2px; border-radius: 22px; }
+.home .today .goal-ring { margin: -4px; transform: scale(.72); transform-origin: center; }
+.home .today-text strong { font-size: 1.1rem; }
+.home .today-text span { font-size: .9rem; }
+.home .streak-box { min-width: 0; grid-auto-flow: column; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 99px; }
+.home .streak-box strong { font-size: 1.2rem; }
+.home .streak-box small { display: none; }
+.home .streak-flame .icon { width: 22px; height: 22px; }
+.home .continue { margin: 12px 0 0; border-bottom-width: 5px; }
+.home-label { margin: 22px 2px 8px; font: 800 .85rem var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.home .course { border-width: 2px; border-bottom-width: 4px; }
+.home .course-list { gap: 10px; }
+@media (hover: hover) { .course:hover, .lesson:hover, .continue:hover, a.stat:hover { transform: none; } }
+.home .course:active, .continue:active { transform: scale(.98); }
