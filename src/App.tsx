@@ -6,6 +6,8 @@ import SettingsPage from "./pages/SettingsPage";
 import MascotGallery from "./pages/MascotGallery";
 import Inventory from "./pages/Inventory";
 import PlaygroundList from "./pages/PlaygroundList";
+import PlaygroundPicker from "./pages/PlaygroundPicker";
+import { playgroundById } from "./engine/playgrounds";
 import PlaygroundEditor from "./pages/PlaygroundEditor";
 import Intro from "./pages/Intro";
 import Celebrations from "./components/Celebrations";
@@ -17,7 +19,11 @@ function Routes() {
   if (a === "course" && b) return <CoursePage courseId={b} />;
   if (a === "settings") return <SettingsPage />;
   if (a === "inventory") return <Inventory />;
-  if (a === "playground") return b ? <PlaygroundEditor key={b} id={b} /> : <PlaygroundList />;
+  if (a === "playground") {
+    if (!b) return <PlaygroundPicker />;
+    if (playgroundById(b)) return c ? <PlaygroundEditor key={c} id={c} /> : <PlaygroundList lang={b} />;
+    return <PlaygroundEditor key={b} id={b} />; // links made before there were several playgrounds
+  }
   if (a === "mascot") return <MascotGallery />;
   return <Home />;
 }

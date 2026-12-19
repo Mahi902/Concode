@@ -2,7 +2,8 @@ import { useState } from "react";
 import TopBar from "../components/TopBar";
 import Conny from "../mascot/Conny";
 import Icon from "../components/Icon";
-import { TEMPLATES, createEnv, deleteEnv, useEnvs } from "../engine/playground";
+import { MAX_ENVS, createEnv, deleteEnv, templatesFor, useEnvs } from "../engine/playground";
+import { playgroundById } from "../engine/playgrounds";
 import { go, href } from "../router";
 
 function ago(t: number) {
@@ -15,25 +16,32 @@ function ago(t: number) {
   return `${d} ${d === 1 ? "day" : "days"} ago`;
 }
 
-export default function PlaygroundList() {
-  const envs = useEnvs();
+export default function PlaygroundList({ lang }: { lang: string }) {
+  const all = useEnvs();
+  const info = playgroundById(lang);
+  const envs = all.filter((e) => e.lang === lang);
+  const full = all.length >= MAX_ENVS;
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState("");
   const [tpl, setTpl] = useState("hello");
   const [confirm, setConfirm] = useState<string | null>(null);
-  const showForm = creating || envs.length === 0;
+  const showForm = !full && (creating || envs.length === 0);
 
-  const create = () => go("playground", createEnv(name, tpl));
+  const create = () => {
+    const id = createEnv(name, tpl, lang);
+    if (id) go("playground", lang, id);
+    // null means the limit was reached; the page then shows the limit message instead of the form.
+  };
 
   return (
     <>
-      <TopBar back={{ to: href(), label: "Home" }} />
+      <TopBar back={{ to: href("playground"), label: "Playground" }} />
       <main className="page">
         <section className="hero pg-hero">
           <Conny emotion="excited" size={96} />
           <div className="hero-text">
-            <div className="greet">Playground</div>
-            <div className="bubble">Write real Python and run it right here. No setup, and it works offline.</div>
+            <div className="greet">{info?.name ?? "Playground"} playground</div>
+            <div className="bubble">Write real {info?.name ?? "code"} and run it right here. No setup, and it works offline.</div>
           </div>
         </section>
 
@@ -47,7 +55,7 @@ export default function PlaygroundList() {
             <div className="field">
               <span>Start from</span>
               <div className="tpl-grid" role="radiogroup" aria-label="Starting point">
-                {TEMPLATES.map((t) => (
+                {templatesFor(lang).map((t) => (
                   <button key={t.id} role="radio" aria-checked={tpl === t.id} className={`tpl ${tpl === t.id ? "on" : ""}`} onClick={() => setTpl(t.id)}>
                     <strong>{t.label}</strong>
                     <small>{t.blurb}</small>
@@ -60,6 +68,11 @@ export default function PlaygroundList() {
               <button className="btn primary" onClick={create}>Create and open</button>
             </div>
           </section>
+        ) : full ? (
+          <div className="pg-limit" role="alert">
+            <strong>You have reached the limit</strong>
+            <p>You can keep up to {MAX_ENVS} environments, and you have {all.length}. Delete one to make room for a new one.</p>
+          </div>
         ) : (
           <button className="btn primary pg-add" onClick={() => setCreating(true)}>
             <Icon name="code" size={22} /> New environment
@@ -70,7 +83,7 @@ export default function PlaygroundList() {
         <div className="pg-list">
           {envs.map((e, i) => (
             <article key={e.id} className="pg-card" style={{ ["--i" as string]: i }}>
-              <a className="pg-open" href={href("playground", e.id)}>
+              <a className="pg-open" href={href("playground", lang, e.id)}>
                 <span className="pg-icon"><Icon name="code" size={26} /></span>
                 <span className="pg-text">
                   <strong>{e.name}</strong>
