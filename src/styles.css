@@ -769,3 +769,16 @@ body.has-tabs .intro-bar { bottom: var(--tabbar); }
   .tabbar { padding-block: 2px; }
   .tab { min-height: 42px; flex-direction: row; display: flex; justify-content: center; gap: 6px; }
 }
+
+/* ===== Part 28: side-by-side editor layout, caret fix ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.ide-tab { width: 72px; height: 10px; }
+.ide-code { min-width: 0; }
+.ide-split.side { flex-direction: row; }
+.ide-split.side .ide-grip { width: var(--grip); height: auto; border-block: 0; border-inline: 2px solid var(--line); cursor: col-resize; }
+.ide-split.side .ide-tab { width: 10px; height: 72px; }
+.ide-split.side .ide-out { min-width: 0; padding: 6px 8px 8px 6px; }
+.ide.side .ide-status { flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 10px; }
+.ide.side .ide-status .conny { width: 40px !important; height: 40px !important; }
+.ide.side .ide-status .pg-line { font-size: .8rem; }
+.ide.side .console { padding: 8px 10px; font-size: .9rem; }
