@@ -782,3 +782,4 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .ide.side .ide-status .conny { width: 40px !important; height: 40px !important; }
 .ide.side .ide-status .pg-line { font-size: .8rem; }
 .ide.side .console { padding: 8px 10px; font-size: .9rem; }
+.pg-add { display: flex; align-items: center; justify-content: center; gap: 10px; }
