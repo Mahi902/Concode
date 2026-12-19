@@ -52,24 +52,10 @@ export default function Home() {
       <TopBar />
       <main className="page">
         <section className="hero">
-          <Conny emotion={emotion} size={120} key={emotion} />
+          <Conny emotion={emotion} size={96} key={emotion} />
           <div className="hero-text">
             <div className="greet">{greeting()}{who}</div>
             <div className="bubble" key={say}>{say}</div>
-          </div>
-        </section>
-
-        <section className="today" aria-label="Today">
-          <GoalRing value={today} goal={dailyGoal} />
-          <div className="today-text">
-            <strong>{met ? "Goal reached" : "Daily goal"}</strong>
-            <span>{Math.min(today, dailyGoal)} / {dailyGoal} XP</span>
-            <span className="level-chip">Level {lvl.level}</span>
-          </div>
-          <div className={`streak-box ${streak > 0 ? (risk ? "risk" : "safe") : "none"}`}>
-            <span className="streak-flame"><Icon name="flame" size={34} /></span>
-            <strong>{streak}</strong>
-            <small>{streak === 0 ? "start one" : risk ? "do a lesson" : "safe today"}</small>
           </div>
         </section>
 
@@ -84,6 +70,20 @@ export default function Home() {
             <span className="continue-go"><Icon name="back" size={22} /></span>
           </a>
         )}
+
+        <section className="today" aria-label="Today">
+          <GoalRing value={today} goal={dailyGoal} />
+          <div className="today-text">
+            <strong>{met ? "Goal reached" : "Daily goal"}</strong>
+            <span>{Math.min(today, dailyGoal)} / {dailyGoal} XP</span>
+            <span className="level-chip">Level {lvl.level}</span>
+          </div>
+          <div className={`streak-box ${streak > 0 ? (risk ? "risk" : "safe") : "none"}`}>
+            <span className="streak-flame"><Icon name="flame" size={34} /></span>
+            <strong>{streak}</strong>
+            <small>{streak === 0 ? "start one" : risk ? "do a lesson" : "safe today"}</small>
+          </div>
+        </section>
 
         <a className="playground-card" href={href("playground")}>
           <span className="playground-icon"><Icon name="code" size={30} /></span>

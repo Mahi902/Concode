@@ -11,7 +11,9 @@ import { playgroundById } from "./engine/playgrounds";
 import PlaygroundEditor from "./pages/PlaygroundEditor";
 import Intro from "./pages/Intro";
 import Celebrations from "./components/Celebrations";
+import TabBar from "./components/TabBar";
 import { useSettings } from "./engine/settings";
+import { useEffect } from "react";
 
 function Routes() {
   const [a, b, c, d] = useRoute();
@@ -31,6 +33,14 @@ function Routes() {
 export default function App() {
   const route = useRoute();
   const { introDone } = useSettings();
+  const [a, b, c] = route;
+  // Lessons and the code editor use the whole screen; every other page gets the tab bar.
+  const full = (a === "course" && !!b && c === "lesson") || (a === "playground" && !!b && (!!c || !playgroundById(b)));
+  const tabs = introDone && !full;
+  useEffect(() => {
+    document.body.classList.toggle("has-tabs", tabs);
+    return () => document.body.classList.remove("has-tabs");
+  }, [tabs]);
   // First launch: show the welcome tour before anything else.
   if (!introDone) return <Intro />;
   return (
@@ -38,6 +48,7 @@ export default function App() {
       <div key={route.join("/")} className="route">
         <Routes />
       </div>
+      {tabs && <TabBar active={a === "playground" || a === "inventory" || a === "settings" ? a : "home"} />}
       <Celebrations />
     </>
   );
