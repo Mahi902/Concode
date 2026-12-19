@@ -183,7 +183,7 @@
     {
       "type": "info",
       "title": "Lesson complete",
-      "body": "Fantastic! You finished the first 5 lessons. You can print, use text and numbers, store things in variables, change them, and write notes."
+      "body": "Fantastic, you finished 5 lessons! You can now print, store, change and write notes in Python."
     }
   ]
 }

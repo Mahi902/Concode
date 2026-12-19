@@ -7,7 +7,7 @@
   "steps": [
     {
       "type": "info",
-      "body": "So far a variable holds one thing. But a toy box holds many toys. In Python, a list is a toy box. It holds many things together.",
+      "body": "So far a variable holds one thing. But a toy box holds many toys, and in Python that toy box is a list.",
       "title": "A toy box"
     },
     {
@@ -28,7 +28,7 @@
     },
     {
       "type": "info",
-      "body": "Every thing in a list has a spot number. It is called an index. Careful: counting starts at 0, not 1! The first thing is spot 0.",
+      "body": "Every thing in a list has a spot number called an index. Careful, counting starts at 0, not 1!",
       "title": "Spots",
       "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[0])"
     },
@@ -80,6 +80,15 @@
       "answers": [
         "0"
       ]
+    },
+    {
+      "type": "fill",
+      "prompt": "Show the last number, 6. Type the spot number.",
+      "code": "nums = [4, 5, 6]\nprint(nums[___])",
+      "answers": [
+        "2"
+      ],
+      "explanation": "Spots start at 0, so 4 is spot 0, 5 is spot 1 and 6 is spot 2."
     },
     {
       "type": "info",

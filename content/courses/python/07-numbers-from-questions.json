@@ -189,7 +189,7 @@
     },
     {
       "type": "info",
-      "body": "Amazing! Input gives text, and int( ) turns it into a number. Now your programs can do maths with answers.",
+      "body": "Amazing! Input gives text, and int( ) turns it into a number you can do maths with.",
       "title": "Lesson complete"
     }
   ]

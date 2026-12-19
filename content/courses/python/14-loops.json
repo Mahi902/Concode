@@ -6,7 +6,7 @@
   "steps": [
     {
       "type": "info",
-      "body": "Clap your hands 5 times. You would not say clap, clap, clap, clap, clap each time. You would say clap 5 times. Python has a way to repeat things. It is called a loop.",
+      "body": "Imagine you must clap your hands 5 times. Python can repeat things for you, and the tool for repeating is called a loop.",
       "title": "Again and again"
     },
     {
@@ -29,7 +29,7 @@
     },
     {
       "type": "info",
-      "body": "In for fruit in fruits, the word fruit is a name Python uses for the thing it is holding right now. First it is apple, then banana, then cherry. You choose the name.",
+      "body": "In for fruit in fruits, the word fruit is the name for the thing Python holds right now. First it is apple, then banana, then cherry, and you choose the name.",
       "title": "The helper name"
     },
     {
@@ -116,7 +116,7 @@
     },
     {
       "type": "info",
-      "body": "A loop is great for adding. Remember changing variables? Here total grows with each number.",
+      "body": "A loop is great for adding up, just like changing variables in lesson 5. Here total grows with each number.",
       "title": "Adding up",
       "code": "total = 0\nfor n in [1, 2, 3]:\n    total = total + n\nprint(total)"
     },

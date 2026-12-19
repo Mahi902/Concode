@@ -6,8 +6,13 @@
   "steps": [
     {
       "type": "info",
-      "body": "Sometimes one question is not enough. You can go out to play if your homework is done and it is not raining. That is two questions together. Python has small words for this: and, or, not.",
+      "body": "Sometimes one question is not enough. You can play outside if your homework is done and it is not raining.",
       "title": "Two questions"
+    },
+    {
+      "type": "info",
+      "title": "Three small words",
+      "body": "Python has three small words for this: and, or, not. We will meet them one at a time."
     },
     {
       "type": "info",
@@ -101,7 +106,7 @@
     },
     {
       "type": "info",
-      "body": "not flips the answer. not True becomes False. not False becomes True.",
+      "body": "The word not flips the answer. Not True becomes False, and not False becomes True.",
       "title": "not",
       "code": "happy = False\nif not happy:\n    print(\"Cheer up\")"
     },

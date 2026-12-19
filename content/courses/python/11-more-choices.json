@@ -6,12 +6,12 @@
   "steps": [
     {
       "type": "info",
-      "body": "A traffic light has three colors. Red means stop. Yellow means wait. Green means go. That is more than two choices. if and else only give us two, so we need a new friend.",
+      "body": "A traffic light has three colors: red means stop, yellow means wait, and green means go. That is more than two choices, so if and else are not enough.",
       "title": "Three choices"
     },
     {
       "type": "info",
-      "body": "elif means else if. It is a second question. Python asks it only when the first question was False.",
+      "body": "The word elif means else if, and it is a second question. Python asks it only when the first question was False.",
       "title": "elif",
       "code": "color = \"yellow\"\nif color == \"red\":\n    print(\"Stop\")\nelif color == \"yellow\":\n    print(\"Wait\")\nelse:\n    print(\"Go\")"
     },
@@ -56,7 +56,7 @@
     },
     {
       "type": "info",
-      "body": "Python reads from the top, one question at a time. The first True question wins. After that, Python skips all the others.",
+      "body": "Python reads from the top, one question at a time. The first True question wins, and Python skips all the others.",
       "title": "Top to bottom"
     },
     {
@@ -86,6 +86,14 @@
         "elif"
       ],
       "caseSensitive": true
+    },
+    {
+      "type": "fill",
+      "prompt": "Type the word that has no question of its own.",
+      "code": "x = 5\nif x == 1:\n    print(\"One\")\nelse:\n    print(\"Other\")",
+      "answers": [
+        "else"
+      ]
     },
     {
       "type": "info",
@@ -130,6 +138,32 @@
       "answer": 2,
       "code": "score = 30\nif score >= 90:\n    print(\"Gold\")\nelif score >= 60:\n    print(\"Silver\")\nelse:\n    print(\"Keep trying\")",
       "explanation": "30 fails both questions, so else runs."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The score is 60. What does this show?",
+      "code": "score = 60\nif score >= 90:\n    print(\"Gold\")\nelif score >= 60:\n    print(\"Silver\")\nelse:\n    print(\"Keep trying\")",
+      "options": [
+        "Gold",
+        "Silver",
+        "Keep trying",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "60 is bigger than or the same as 60, so the elif is True."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What does this show?",
+      "code": "age = 4\nif age < 3:\n    print(\"Baby\")\nelif age < 13:\n    print(\"Kid\")\nelse:\n    print(\"Teen\")",
+      "options": [
+        "Baby",
+        "Kid",
+        "Teen",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "4 is not smaller than 3, but it is smaller than 13."
     },
     {
       "type": "truefalse",
