@@ -14,6 +14,7 @@ export default function TopBar({ back }: { back?: { to: string; label: string } 
       <div className="stats">
         <span className="stat stat-streak" title="Day streak"><Icon name="flame" /> {liveStreak(p)}</span>
         <span className="stat stat-xp" title="Total XP"><Icon name="bolt" /> {p.xp}</span>
+        <a className="stat stat-gear" href={href("settings")} aria-label="Settings"><Icon name="gear" /></a>
       </div>
     </header>
   );

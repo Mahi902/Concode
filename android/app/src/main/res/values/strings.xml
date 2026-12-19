@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Concode</string>
+    <string name="title_activity_main">Concode</string>
+    <string name="package_name">com.mahi902.concode</string>
+    <string name="custom_url_scheme">com.mahi902.concode</string>
+</resources>

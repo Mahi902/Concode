@@ -73,6 +73,23 @@ export function unlockedCount(courseId: string, lessonIds: string[], p: Progress
   return Math.min(done + 1, lessonIds.length);
 }
 
+/** A short copy-able code holding all progress. */
+export function exportProgress(): string {
+  return btoa(JSON.stringify(state));
+}
+
+/** Restores progress from a code made by exportProgress. Returns false if the code is bad. */
+export function importProgress(code: string): boolean {
+  try {
+    const d = JSON.parse(atob(code.trim()));
+    if (typeof d.xp !== "number" || typeof d.completed !== "object" || d.completed === null) return false;
+    commit({ ...empty, ...d });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function resetProgress() {
   commit(empty);
 }

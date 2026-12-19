@@ -303,3 +303,23 @@ a.node-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 rgba(0,0,0,.
 .node-start::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 12px; height: 12px; background: var(--surface); border-right: 3px solid var(--accent); border-bottom: 3px solid var(--accent); transform: translateX(-50%) rotate(45deg); }
 .roadmap-end { position: absolute; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: var(--sun); background: color-mix(in srgb, var(--sun) 22%, var(--surface)); border: 3px dashed var(--sun); }
 @media (prefers-reduced-motion: reduce) { .node.current .node-btn, .node-start { animation: none; } }
+
+/* settings, app shell */
+:root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+.lesson-bar { padding-bottom: env(safe-area-inset-bottom); }
+.stat-gear { display: grid; place-items: center; padding: 4px 10px; }
+.panel { background: var(--surface); border: 3px solid var(--line); border-bottom-width: 6px; border-radius: var(--radius); padding: 16px 18px; margin: 16px 0; display: grid; gap: 10px; }
+.panel-title { font-family: var(--display); font-size: 1.3rem; margin: 0; }
+.panel-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.panel-row .btn, .panel .btn { padding: 10px 22px; font-size: 1.05rem; }
+.panel-note { margin: 0; font-weight: 700; }
+.panel-note.good { color: var(--good); }
+.panel-note.bad { color: var(--bad); }
+.btn.danger { background: var(--bad); border-color: #c4283a; color: #fff; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; }
+.switch-row input { width: 26px; height: 26px; accent-color: var(--good); }
+.backup { font-size: .9rem; resize: vertical; }
+.link { color: var(--grape); font-weight: 900; text-decoration: underline; }
+.small { font-size: .9rem; }
+.center { text-align: center; }
