@@ -7,6 +7,7 @@ import Icon from "../components/Icon";
 import { updateEnv, useEnv } from "../engine/playground";
 import { runCode, stopRun, usePy, warmUp, type ChunkKind } from "../engine/pyRunner";
 import { explain, type Friendly } from "../engine/pyFriendly";
+import { useSettings } from "../engine/settings";
 import { href } from "../router";
 
 interface Seg { kind: ChunkKind; text: string }
@@ -15,6 +16,7 @@ const MAX_OUT = 100_000;
 export default function PlaygroundEditor({ id }: { id: string }) {
   const env = useEnv(id);
   const py = usePy();
+  const { suggestions } = useSettings();
   const [out, setOut] = useState<Seg[]>([]);
   const [err, setErr] = useState<Friendly | null>(null);
   const [info, setInfo] = useState("");
@@ -88,7 +90,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
           </div>
         )}
 
-        <CodeEditor value={env.code} onChange={(v) => updateEnv(env.id, { code: v })} errorLine={err?.line ?? null} onRun={() => void run()} />
+        <CodeEditor value={env.code} onChange={(v) => updateEnv(env.id, { code: v })} errorLine={err?.line ?? null} onRun={() => void run()} suggestions={suggestions} />
 
         <section className="pg-input">
           <button className="pg-toggle" aria-expanded={showInput} onClick={() => setShowInput(!showInput)}>

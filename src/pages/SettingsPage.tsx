@@ -55,6 +55,17 @@ export default function SettingsPage() {
         </section>
 
         <section className="panel">
+          <h2 className="panel-title">Playground</h2>
+          <label className="switch-row">
+            <span>
+              Code suggestions
+              <small className="muted block">Shows words you can tap above the keyboard while you type Python.</small>
+            </span>
+            <input type="checkbox" checked={s.suggestions} onChange={(e) => setSetting("suggestions", e.target.checked)} />
+          </label>
+        </section>
+
+        <section className="panel">
           <h2 className="panel-title">Look and feel</h2>
           <label className="switch-row">
             <span>Bouncy animations and confetti</span>
