@@ -20,6 +20,10 @@ const PATHS: Record<string, ReactNode> = {
   bag: <path fillRule="evenodd" d="M9 2.500h6a1 1 0 0 1 1 1V5h.5A2.500 2.500 0 0 1 19 7.500v11a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-11A2.500 2.500 0 0 1 7.500 5H8V3.500a1 1 0 0 1 1-1zm1 2.500h4v-.5h-4zm-2 9v2.500h8V14z" />,
   bell: <path d="M12 2.500a1.500 1.500 0 0 1 1.500 1.500v.6A6.500 6.500 0 0 1 18.500 11v4l2 3h-17l2-3v-4a6.500 6.500 0 0 1 5-6.400V4A1.500 1.500 0 0 1 12 2.500zM9.500 20h5a2.500 2.500 0 0 1-5 0z" />,
   target: <><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2.600" /><circle cx="12" cy="12" r="4.500" /></>,
+  shield: <path d="M12 2 20 5v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z" />,
+  medal: <><path d="M6.500 2h4l1.500 6h-4zM13.500 2h4L16 8h-4z" /><circle cx="12" cy="15" r="6.500" /></>,
+  crown: <path d="m3 7 4.500 4L12 4l4.500 7L21 7l-2 12H5z" />,
+  gem: <path d="M6.500 3h11L22 9.200 12 21.500 2 9.200z" />,
   sparkle: <path d="m12 2 2.200 6.800L21 11l-6.800 2.200L12 20l-2.200-6.800L3 11l6.800-2.200z" />,
 };
 

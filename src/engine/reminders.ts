@@ -45,90 +45,112 @@ export async function enableReminders(): Promise<PermissionResult> {
   }
 }
 
+export interface SyncResult {
+  ok: boolean;
+  scheduled: number; // how many notifications Android now holds for us
+  message?: string; // what went wrong, in plain words
+}
+
 let running = false;
 let again = false;
+let lastResult: SyncResult = { ok: true, scheduled: 0 };
 
 /** Makes the scheduled notifications match the current settings and streak. */
-export async function syncReminders() {
-  if (!remindersSupported) return;
+export async function syncReminders(): Promise<SyncResult> {
+  if (!remindersSupported) return { ok: false, scheduled: 0, message: "Reminders need the Android app." };
   if (running) {
     again = true;
-    return;
+    return lastResult;
   }
   running = true;
+  let result: SyncResult;
   try {
     const n = await api();
     await n.cancel({ notifications: [...WEEKDAY_IDS, SAVER_ID].map((id) => ({ id })) });
 
     const s = getSettings().reminders;
-    if (!s.enabled) return;
-    if ((await n.checkPermissions()).display !== "granted") return;
+    if (!s.enabled) {
+      result = { ok: true, scheduled: 0 };
+    } else if ((await n.checkPermissions()).display !== "granted") {
+      result = { ok: false, scheduled: 0, message: "Notifications are blocked for Concode. Turn them on in your phone's settings." };
+    } else {
+      await n.createChannel({
+        id: CHANNEL,
+        name: "Practice reminders",
+        description: "Friendly nudges to keep your streak going",
+        importance: 4,
+        visibility: 1,
+        vibration: true,
+      });
 
-    await n.createChannel({
-      id: CHANNEL,
-      name: "Practice reminders",
-      description: "Friendly nudges to keep your streak going",
-      importance: 4,
-      visibility: 1,
-      vibration: true,
-    });
+      const list: LocalNotificationSchema[] = s.days.map((d) => ({
+        id: d + 1,
+        ...MESSAGES[d],
+        channelId: CHANNEL,
+        smallIcon: SMALL_ICON,
+        schedule: { on: { weekday: d + 1, hour: s.hour, minute: s.minute, second: 0 }, allowWhileIdle: true },
+      }));
 
-    const list: LocalNotificationSchema[] = s.days.map((d) => ({
-      id: d + 1,
-      ...MESSAGES[d],
-      channelId: CHANNEL,
-      smallIcon: SMALL_ICON,
-      schedule: { on: { weekday: d + 1, hour: s.hour, minute: s.minute }, allowWhileIdle: true },
-    }));
-
-    // Streak saver: one extra nudge at 8 pm on the next evening your streak could end.
-    const p = getProgress();
-    if (s.streakSaver && p.streak > 0) {
-      const hour = s.hour === 20 ? 21 : 20;
-      const at = new Date();
-      at.setHours(hour, 0, 0, 0);
-      if (p.lastDay === dayKey()) at.setDate(at.getDate() + 1); // already practised: guard tomorrow
-      if (at.getTime() > Date.now() + 60_000) {
-        list.push({
-          id: SAVER_ID,
-          title: "Don't lose your streak",
-          body: `Your ${p.streak}-day streak ends at midnight. One quick lesson keeps it alive.`,
-          channelId: CHANNEL,
-          smallIcon: SMALL_ICON,
-          schedule: { at, allowWhileIdle: true },
-        });
+      // Streak saver: one extra nudge at 8 pm on the next evening your streak could end.
+      const p = getProgress();
+      if (s.streakSaver && p.streak > 0) {
+        const hour = s.hour === 20 ? 21 : 20;
+        const at = new Date();
+        at.setHours(hour, 0, 0, 0);
+        if (p.lastDay === dayKey()) at.setDate(at.getDate() + 1); // already practised: guard tomorrow
+        if (at.getTime() > Date.now() + 60_000) {
+          list.push({
+            id: SAVER_ID,
+            title: "Don't lose your streak",
+            body: `Your ${p.streak}-day streak ends at midnight. One quick lesson keeps it alive.`,
+            channelId: CHANNEL,
+            smallIcon: SMALL_ICON,
+            schedule: { at, allowWhileIdle: true },
+          });
+        }
       }
+      await n.schedule({ notifications: list });
+      const pending = await n.getPending();
+      const mine = pending.notifications.filter((x) => x.id !== TEST_ID).length;
+      result = mine > 0 ? { ok: true, scheduled: mine } : { ok: false, scheduled: 0, message: "Android did not keep the reminders. Try again." };
     }
-    if (list.length) await n.schedule({ notifications: list });
   } catch (e) {
     console.warn("Could not schedule reminders", e);
+    result = { ok: false, scheduled: 0, message: e instanceof Error ? e.message : String(e) };
   } finally {
     running = false;
-    if (again) {
-      again = false;
-      void syncReminders();
-    }
   }
+  lastResult = result;
+  if (again) {
+    again = false;
+    void syncReminders();
+  }
+  return result;
 }
 
 /** Shows a notification in a few seconds so you can see what reminders look like. */
-export async function sendTestReminder(): Promise<boolean> {
-  if ((await enableReminders()) !== "granted") return false;
-  const n = await api();
-  await n.createChannel({ id: CHANNEL, name: "Practice reminders", description: "Friendly nudges to keep your streak going", importance: 4, visibility: 1, vibration: true });
-  await n.schedule({
-    notifications: [
-      {
-        id: TEST_ID,
-        title: "Conny says hi",
-        body: "This is what your practice reminder looks like.",
-        channelId: CHANNEL,
-        smallIcon: SMALL_ICON,
-        schedule: { at: new Date(Date.now() + 4000), allowWhileIdle: true },
-      },
-    ],
-  });
-  return true;
+export async function sendTestReminder(): Promise<{ ok: boolean; message: string }> {
+  try {
+    if ((await enableReminders()) !== "granted")
+      return { ok: false, message: "Notifications are blocked. Turn them on for Concode in your phone's settings." };
+    const n = await api();
+    await n.createChannel({ id: CHANNEL, name: "Practice reminders", description: "Friendly nudges to keep your streak going", importance: 4, visibility: 1, vibration: true });
+    await n.schedule({
+      notifications: [
+        {
+          id: TEST_ID,
+          title: "Conny says hi",
+          body: "This is what your practice reminder looks like.",
+          channelId: CHANNEL,
+          smallIcon: SMALL_ICON,
+          schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true },
+        },
+      ],
+    });
+    return { ok: true, message: "Test sent. Close the app and watch your notifications for a few seconds." };
+  } catch (e) {
+    return { ok: false, message: `Could not send: ${e instanceof Error ? e.message : String(e)}` };
+  }
 }
 
 /** Call once at start-up. Keeps notifications in step with settings, progress and app focus. */
