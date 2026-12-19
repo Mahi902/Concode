@@ -147,7 +147,7 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
               <span key={i} className={errorLine === i + 1 ? "err" : ""}>{i + 1}</span>
             ))}
           </div>
-          <div className="code-area" style={{ minHeight: lines.length * LINE + 24, minWidth: `${width}ch` }}>
+          <div className="code-area" style={{ minHeight: lines.length * LINE + 24, minWidth: `calc(${width}ch + 32px)` }}>
             <pre className="code-hl" aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />
             <textarea
               ref={ta}
@@ -158,6 +158,7 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
                 setCaret(e.target.selectionStart === e.target.selectionEnd ? e.target.selectionStart : -1);
               }}
               onKeyDown={onKeyDown}
+              onScroll={(e) => { e.currentTarget.scrollTop = 0; e.currentTarget.scrollLeft = 0; }}
               onKeyUp={track}
               onSelect={track}
               onClick={track}

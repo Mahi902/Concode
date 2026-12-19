@@ -12,6 +12,7 @@ import { href } from "../router";
 interface Seg { kind: ChunkKind; text: string }
 const MAX_OUT = 100_000;
 const SPLIT_KEY = "concode:pg:split";
+const SIDE_KEY = "concode:pg:side";
 const MIN = 0.1; // the code box and the output box can each shrink to 1 part in 10
 const MAX = 0.9;
 
@@ -54,6 +55,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
   const [waiting, setWaiting] = useState(false); // the program is waiting for you to type an answer
   const [typed, setTyped] = useState("");
   const [split, setSplit] = useState(loadSplit);
+  const [side, setSide] = useState(() => localStorage.getItem(SIDE_KEY) === "1"); // code on the left, output on the right
   const [dock, setDock] = useState<HTMLDivElement | null>(null);
 
   const shown = useRef(0); // characters of output already on screen
@@ -162,21 +164,32 @@ export default function PlaygroundEditor({ id }: { id: string }) {
     void attempt(env.code);
   };
 
+  /** Pull the tab to resize. Just tap it (no pulling) to turn the layout: stacked, or code left and output right. */
   const dragStart = (e: RPointerEvent<HTMLDivElement>) => {
     const wrap = splitBox.current;
     if (!wrap) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     const rect = wrap.getBoundingClientRect();
-    const grip = e.currentTarget.offsetHeight;
+    const grip = side ? e.currentTarget.offsetWidth : e.currentTarget.offsetHeight;
+    const x0 = e.clientX, y0 = e.clientY;
+    let moved = false;
     const move = (ev: PointerEvent) => {
-      const r = (ev.clientY - rect.top - grip / 2) / (rect.height - grip);
+      if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return;
+      moved = true;
+      const r = side
+        ? (ev.clientX - rect.left - grip / 2) / (rect.width - grip)
+        : (ev.clientY - rect.top - grip / 2) / (rect.height - grip);
       setSplit(Math.min(MAX, Math.max(MIN, r)));
     };
-    const end = () => {
+    const end = (ev: PointerEvent) => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", end);
       window.removeEventListener("pointercancel", end);
-      setSplit((s) => (localStorage.setItem(SPLIT_KEY, String(s)), s));
+      if (!moved && ev.type === "pointerup") {
+        setSide((v) => (localStorage.setItem(SIDE_KEY, v ? "0" : "1"), !v));
+      } else {
+        setSplit((v) => (localStorage.setItem(SPLIT_KEY, String(v)), v));
+      }
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", end);
@@ -187,7 +200,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
   const booting = py.boot === "loading" || py.boot === "idle";
 
   return (
-    <div className="ide" style={{ top: box.top, height: box.height }}>
+    <div className={`ide${side ? " side" : ""}`} style={{ top: box.top, height: box.height }}>
       <header className="ide-top">
         <a className="ide-back" href={href("playground", env.lang)} aria-label="Back to Playground"><Icon name="back" size={22} /></a>
         <input
@@ -207,7 +220,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
         )}
       </header>
 
-      <div className="ide-split" ref={splitBox}>
+      <div className={`ide-split${side ? " side" : ""}`} ref={splitBox}>
         <section className="ide-code" style={{ flexBasis: `calc((100% - var(--grip)) * ${split})` }}>
           <CodeEditor
             value={env.code}
@@ -222,10 +235,9 @@ export default function PlaygroundEditor({ id }: { id: string }) {
         <div
           className="ide-grip"
           role="separator"
-          aria-orientation="horizontal"
-          aria-label="Drag to resize the code and output areas"
+          aria-orientation={side ? "vertical" : "horizontal"}
+          aria-label="Drag to resize. Tap to switch between stacked and side by side."
           onPointerDown={dragStart}
-          onDoubleClick={() => (setSplit(0.55), localStorage.setItem(SPLIT_KEY, "0.55"))}
         >
           <span className="ide-tab" />
         </div>
