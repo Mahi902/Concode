@@ -2,6 +2,7 @@ import TopBar from "../components/TopBar";
 import BadgeArt from "../components/BadgeArt";
 import CountUp from "../components/CountUp";
 import Icon from "../components/Icon";
+import Store from "../components/Store";
 import { BADGES, GROUP_TITLES, levelInfo, type BadgeGroup, type Stats } from "../engine/badges";
 import { liveStreak, useProgress } from "../engine/progress";
 import { href } from "../router";
@@ -38,6 +39,8 @@ export default function Inventory() {
           <div><strong><CountUp to={liveStreak(p)} ms={600} /></strong><span>day streak</span></div>
           <div><strong><CountUp to={p.longestStreak} ms={600} /></strong><span>best streak</span></div>
         </div>
+
+        <Store />
 
         <p className="muted">{earned} of {BADGES.length} badges collected</p>
 

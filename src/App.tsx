@@ -10,6 +10,8 @@ import PlaygroundPicker from "./pages/PlaygroundPicker";
 import { playgroundById } from "./engine/playgrounds";
 import PlaygroundEditor from "./pages/PlaygroundEditor";
 import Intro from "./pages/Intro";
+import PlaygroundLocked from "./pages/PlaygroundLocked";
+import { useProgress } from "./engine/progress";
 import Celebrations from "./components/Celebrations";
 import TabBar from "./components/TabBar";
 import { useSettings } from "./engine/settings";
@@ -17,11 +19,13 @@ import { useEffect } from "react";
 
 function Routes() {
   const [a, b, c, d] = useRoute();
+  const unlocked = useProgress().playground;
   if (a === "course" && b && c === "lesson" && d) return <LessonPage courseId={b} lessonId={d} />;
   if (a === "course" && b) return <CoursePage courseId={b} />;
   if (a === "settings") return <SettingsPage />;
   if (a === "inventory") return <Inventory />;
   if (a === "playground") {
+    if (!unlocked) return <PlaygroundLocked />;
     if (!b) return <PlaygroundPicker />;
     if (playgroundById(b)) return c ? <PlaygroundEditor key={c} id={c} /> : <PlaygroundList lang={b} />;
     return <PlaygroundEditor key={b} id={b} />; // links made before there were several playgrounds
@@ -34,8 +38,9 @@ export default function App() {
   const route = useRoute();
   const { introDone } = useSettings();
   const [a, b, c] = route;
+  const unlockedPg = useProgress().playground;
   // Lessons and the code editor use the whole screen; every other page gets the tab bar.
-  const full = (a === "course" && !!b && c === "lesson") || (a === "playground" && !!b && (!!c || !playgroundById(b)));
+  const full = (a === "course" && !!b && c === "lesson") || (a === "playground" && unlockedPg && !!b && (!!c || !playgroundById(b)));
   const tabs = introDone && !full;
   useEffect(() => {
     document.body.classList.toggle("has-tabs", tabs);

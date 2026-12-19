@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { envAllowance, getProgress } from "./progress";
 
 /** An "environment" is one saved program: its code, and the answers fed to input(). */
 export interface Env {
@@ -49,8 +50,7 @@ export const templatesFor = (lang: string) => TEMPLATES.filter((t) => t.lang ===
 
 const KEY = "concode:playground:v1";
 
-/** The most environments you can have in total, to keep storage small. Delete one to make another. */
-export const MAX_ENVS = 100;
+/** How many you may have comes from the store (see envAllowance in progress.ts). */
 
 function load(): Env[] {
   try {
@@ -77,7 +77,7 @@ function commit(next: Env[]) {
 
 /** Makes a new environment and returns its id, or null when you are already at the limit. */
 export function createEnv(name: string, templateId: string, lang: string): string | null {
-  if (state.length >= MAX_ENVS) return null;
+  if (state.length >= envAllowance(getProgress())) return null;
   const t = templatesFor(lang).find((x) => x.id === templateId) ?? templatesFor(lang)[0];
   const now = Date.now();
   const id = `${now.toString(36)}${Math.random().toString(36).slice(2, 6)}`;

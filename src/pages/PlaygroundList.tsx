@@ -2,7 +2,9 @@ import { useState } from "react";
 import TopBar from "../components/TopBar";
 import Conny from "../mascot/Conny";
 import Icon from "../components/Icon";
-import { MAX_ENVS, createEnv, deleteEnv, templatesFor, useEnvs } from "../engine/playground";
+import { createEnv, deleteEnv, templatesFor, useEnvs } from "../engine/playground";
+import BuyButton from "../components/BuyButton";
+import { MAX_ENVS, PRICES, balance, buyEnv, envAllowance, useProgress } from "../engine/progress";
 import { playgroundById } from "../engine/playgrounds";
 import { go, href } from "../router";
 
@@ -20,7 +22,10 @@ export default function PlaygroundList({ lang }: { lang: string }) {
   const all = useEnvs();
   const info = playgroundById(lang);
   const envs = all.filter((e) => e.lang === lang);
-  const full = all.length >= MAX_ENVS;
+  const prog = useProgress();
+  const limit = envAllowance(prog);
+  const bal = balance(prog);
+  const full = all.length >= limit;
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState("");
   const [tpl, setTpl] = useState("hello");
@@ -70,8 +75,11 @@ export default function PlaygroundList({ lang }: { lang: string }) {
           </section>
         ) : full ? (
           <div className="pg-limit" role="alert">
-            <strong>You have reached the limit</strong>
-            <p>You can keep up to {MAX_ENVS} environments, and you have {all.length}. Delete one to make room for a new one.</p>
+            <strong>All {limit} environments are in use</strong>
+            <p>Delete one to make room, or buy another for {PRICES.env} XP. You have {bal} XP.</p>
+            {limit < MAX_ENVS && (
+              <BuyButton cost={PRICES.env} disabledText={bal < PRICES.env ? `Need ${PRICES.env} XP` : undefined} onBuy={() => buyEnv()} />
+            )}
           </div>
         ) : (
           <button className="btn primary pg-add" onClick={() => setCreating(true)}>
@@ -79,6 +87,7 @@ export default function PlaygroundList({ lang }: { lang: string }) {
           </button>
         )}
 
+        <p className="muted small pg-count">{all.length} of {limit} environments used</p>
         {envs.length > 0 && <h2 className="panel-title pg-title">Your environments</h2>}
         <div className="pg-list">
           {envs.map((e, i) => (

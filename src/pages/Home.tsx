@@ -1,6 +1,6 @@
 import { courses } from "../content/loader";
 import { href } from "../router";
-import { dayKey, dismissBroken, lessonKey, liveStreak, streakAtRisk, unlockedCount, useProgress, xpToday, type Progress } from "../engine/progress";
+import { PRICES, balance, dayKey, dismissBroken, dismissShielded, lessonKey, liveStreak, streakAtRisk, unlockedCount, useProgress, xpToday, type Progress } from "../engine/progress";
 import { levelInfo } from "../engine/badges";
 import { useSettings } from "../engine/settings";
 import { CourseIcon } from "../components/Icon";
@@ -81,15 +81,15 @@ export default function Home() {
           <div className={`streak-box ${streak > 0 ? (risk ? "risk" : "safe") : "none"}`}>
             <span className="streak-flame"><Icon name="flame" size={34} /></span>
             <strong>{streak}</strong>
-            <small>{streak === 0 ? "start one" : risk ? "do a lesson" : "safe today"}</small>
+            <small>{streak === 0 ? "start one" : risk ? (p.shields > 0 ? "shield ready" : "do a lesson") : "safe today"}</small>
           </div>
         </section>
 
         <a className="playground-card" href={href("playground")}>
-          <span className="playground-icon"><Icon name="code" size={30} /></span>
+          <span className="playground-icon"><Icon name={p.playground ? "code" : "lock"} size={30} /></span>
           <span className="playground-text">
             <strong>Playground</strong>
-            <span>Write and run your own code. Works offline.</span>
+            <span>{p.playground ? "Write and run your own code. Works offline." : `Locked. Unlock it forever for ${PRICES.playground} XP (you have ${balance(p)}).`}</span>
           </span>
         </a>
 
@@ -116,6 +116,18 @@ export default function Home() {
           </div>
         )}
       </main>
+
+      {p.shielded && !p.shielded.seen && (
+        <div className="modal-back" role="dialog" aria-modal="true" aria-label="Streak protected">
+          <div className="modal">
+            <div className="shield-win" aria-hidden="true"><Icon name="shield" size={72} /></div>
+            <Conny emotion="happy" size={110} />
+            <h2 className="modal-title">Your streak was protected</h2>
+            <p className="muted">{p.shielded.days === 1 ? "You missed a day, so a streak protection covered it." : `You missed ${p.shielded.days} days, so ${p.shielded.days} streak protections covered them.`} Finish a lesson today to keep your {p.streak}-day streak going.</p>
+            <div className="modal-actions"><button className="btn primary" onClick={dismissShielded}>Keep going</button></div>
+          </div>
+        </div>
+      )}
 
       {p.broken && !p.broken.seen && p.lastDay !== dayKey() && (
         <div className="modal-back" role="dialog" aria-modal="true" aria-label="Streak ended">

@@ -783,3 +783,35 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .ide.side .ide-status .pg-line { font-size: .8rem; }
 .ide.side .console { padding: 8px 10px; font-size: .9rem; }
 .pg-add { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+/* ===== Part 29: store ===== */
+.store { margin: 18px 0 6px; display: grid; gap: 10px; }
+.store-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.store-head .panel-title { margin: 0; }
+.store-bal { display: inline-flex; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; color: var(--sun); background: color-mix(in srgb, var(--sun) 16%, var(--surface)); border-radius: 99px; padding: 2px 14px 2px 10px; }
+.store .muted { margin: 0; }
+.store-item { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 3px solid var(--line); border-bottom-width: 6px; border-radius: 22px; padding: 12px 14px; }
+.store-icon { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; color: #fff; box-shadow: inset 0 -4px 0 rgba(0,0,0,.2); }
+.store-icon.shield { background: var(--sky); }
+.store-icon.play { background: var(--grape); }
+.store-icon.env { background: var(--good); }
+.store-text { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+.store-text strong { font-family: var(--display); font-size: 1.15rem; }
+.store-text span { color: var(--muted); font-size: .88rem; }
+.store-owned { flex: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 900; color: var(--good); }
+.btn.buy { flex: none; min-height: 44px; padding: 8px 14px; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.buy-confirm { flex: none; display: inline-flex; gap: 6px; }
+.stat-shield { color: var(--sky); }
+.stat-shield .icon { transform: translateY(1px); }
+.shield-win { color: var(--sky); animation: bump .7s var(--pop); }
+.locked-card .store-icon { width: 46px; height: 46px; }
+.locked-title { display: flex; align-items: center; gap: 12px; }
+.locked-title .panel-title { margin: 0; }
+.locked-card .btn { justify-self: start; }
+.pg-count { margin: 10px 0 0; }
+.pg-limit .buy { justify-self: start; margin-top: 6px; }
+@media (max-width: 480px) {
+  .store-item { flex-wrap: wrap; }
+  .store-text { flex-basis: calc(100% - 70px); }
+  .store-item > .btn, .store-item > .buy-confirm, .store-item > .store-owned { margin-left: auto; }
+}

@@ -19,13 +19,28 @@ export interface Progress {
   today: { day: string; xp: number }; // XP earned on that day, for the daily goal
   broken: { length: number; seen: boolean } | null; // set when a streak just ended
   last: { course: string; lesson: string } | null; // for the Continue card
+  // Store. `xp` is everything you ever earned (levels and badges use it, so they never go down).
+  // What you can spend is xp - spent.
+  spent: number;
+  shields: number; // streak protections you own
+  lastShieldBuy: string | null; // YYYY-MM-DD of the last streak protection purchase (one per week)
+  shielded: { days: number; seen: boolean } | null; // set when protections just saved your streak
+  playground: boolean; // Playground unlocked forever
+  extraEnvs: number; // environments bought on top of the free ones
 }
 
 const KEY = "concode:progress:v1";
 const empty: Progress = {
   xp: 0, streak: 0, longestStreak: 0, lastDay: null, completed: {},
   badges: {}, today: { day: "", xp: 0 }, broken: null, last: null,
+  spent: 0, shields: 0, lastShieldBuy: null, shielded: null, playground: false, extraEnvs: 0,
 };
+
+/** Store prices. */
+export const PRICES = { shield: 20, playground: 50, env: 10 } as const;
+export const FREE_ENVS = 5; // environments you get when you unlock the Playground
+export const MAX_ENVS = 100; // the most environments there can ever be
+export const SHIELD_EVERY_DAYS = 7;
 
 export const dayKey = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -35,16 +50,35 @@ const yesterdayKey = () => dayKey(new Date(Date.now() - 86_400_000));
 function normalise(raw: Partial<Progress>): Progress {
   const p = { ...empty, ...raw } as Progress;
   p.longestStreak = Math.max(p.longestStreak ?? 0, p.streak ?? 0);
+  const n = (v: unknown) => (typeof v === "number" && v > 0 ? Math.floor(v) : 0);
+  p.spent = Math.min(n(p.spent), p.xp);
+  p.shields = n(p.shields);
+  p.extraEnvs = n(p.extraEnvs);
+  p.playground = p.playground === true;
+  p.lastShieldBuy = typeof p.lastShieldBuy === "string" ? p.lastShieldBuy : null;
   return p;
+}
+
+/** Whole days from one YYYY-MM-DD to another. */
+function daysBetween(a: string, b: string) {
+  const t = (k: string) => { const [y, m, d] = k.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+  return Math.round((t(b) - t(a)) / 86_400_000);
 }
 
 /**
  * The streak rule: you must finish a lesson every day. If a whole day goes by with no lesson
  * (the last lesson was before yesterday), the streak is gone: it goes back to 0 and we remember
  * how long it was so Conny can say so.
+ * Streak protections change that: each one covers one missed day. If you own enough for every
+ * day you missed, they are used up and the streak carries on. If you do not own enough, the
+ * streak ends and your protections are kept.
  */
 function settle(p: Progress): Progress {
   if (p.streak > 0 && p.lastDay !== dayKey() && p.lastDay !== yesterdayKey()) {
+    const missed = p.lastDay ? daysBetween(p.lastDay, dayKey()) - 1 : Infinity;
+    if (missed > 0 && p.shields >= missed) {
+      return { ...p, shields: p.shields - missed, lastDay: yesterdayKey(), shielded: { days: missed, seen: false } };
+    }
     return { ...p, streak: 0, broken: { length: p.streak, seen: false } };
   }
   return p;
@@ -181,6 +215,47 @@ export function importProgress(code: string): boolean {
   } catch {
     return false;
   }
+}
+
+export function dismissShielded() {
+  if (state.shielded) commit({ ...state, shielded: { ...state.shielded, seen: true } });
+}
+
+/** XP you can spend right now. */
+export const balance = (p: Progress) => Math.max(0, p.xp - p.spent);
+
+/** How many environments you may have: the free ones once the Playground is unlocked, plus any you bought. */
+export const envAllowance = (p: Progress) => (p.playground ? Math.min(MAX_ENVS, FREE_ENVS + p.extraEnvs) : 0);
+
+/** Days until the next streak protection can be bought (0 means you can buy one now). */
+export function shieldWait(p: Progress): number {
+  if (!p.lastShieldBuy) return 0;
+  return Math.max(0, SHIELD_EVERY_DAYS - daysBetween(p.lastShieldBuy, dayKey()));
+}
+
+export type BuyResult = "ok" | "poor" | "wait" | "owned" | "locked" | "max";
+
+export function buyShield(): BuyResult {
+  const p = settle(state);
+  if (shieldWait(p) > 0) return "wait";
+  if (balance(p) < PRICES.shield) return "poor";
+  commit({ ...p, spent: p.spent + PRICES.shield, shields: p.shields + 1, lastShieldBuy: dayKey() });
+  return "ok";
+}
+
+export function buyPlayground(): BuyResult {
+  if (state.playground) return "owned";
+  if (balance(state) < PRICES.playground) return "poor";
+  commit({ ...state, spent: state.spent + PRICES.playground, playground: true });
+  return "ok";
+}
+
+export function buyEnv(): BuyResult {
+  if (!state.playground) return "locked";
+  if (envAllowance(state) >= MAX_ENVS) return "max";
+  if (balance(state) < PRICES.env) return "poor";
+  commit({ ...state, spent: state.spent + PRICES.env, extraEnvs: state.extraEnvs + 1 });
+  return "ok";
 }
 
 export function resetProgress() {
