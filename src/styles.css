@@ -570,3 +570,7 @@ a.stat:hover { transform: translateY(-2px); }
 .switch-row input[type="checkbox"]:checked::after { transform: translateX(22px); }
 .reminders { gap: 14px; }
 .remind-body .btn { justify-self: start; }
+
+/* ===== Part 27: badge icons dead centre ===== */
+.badge-art > .badge-icon { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; }
+.badge-art > .badge-icon > svg { position: static; inset: auto; display: block; width: 46%; height: 46%; }
