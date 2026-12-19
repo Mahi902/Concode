@@ -10,6 +10,8 @@ export interface PyError {
 export interface RunResult {
   error?: PyError;
   stopped?: boolean;
+  /** The program asked input() for a line that has not been typed yet. */
+  needInput?: boolean;
   ms: number;
 }
 export type ChunkKind = "out" | "err" | "in";
@@ -68,7 +70,7 @@ function spawn() {
       finish({ error: { type: "BootError", message: m.message, line: null, last: m.message } });
     } else if (m.type === "out") job?.onChunk(m.kind, m.text);
     else if (m.type === "done" && job && m.id === job.id) {
-      finish(m.error ? { error: parseError(m.error.type, m.error.message) } : {});
+      finish(m.needInput ? { needInput: true } : m.error ? { error: parseError(m.error.type, m.error.message) } : {});
     }
   };
   w.onerror = (e) => {
@@ -83,7 +85,8 @@ export function warmUp() {
   if (!worker || snap.boot === "failed") spawn();
 }
 
-export function runCode(code: string, stdin: string, onChunk: OnChunk): Promise<RunResult> {
+/** Runs the program with the answers typed so far. If it wants one more, the result has needInput set. */
+export function runCode(code: string, answers: string[], seed: number, onChunk: OnChunk): Promise<RunResult> {
   if (!worker || snap.boot === "failed") spawn();
   return new Promise((resolve) => {
     const id = ++seq;
@@ -95,7 +98,7 @@ export function runCode(code: string, stdin: string, onChunk: OnChunk): Promise<
     }, TIME_LIMIT_MS);
     job = { id, start: Date.now(), onChunk, resolve, timer };
     set({ busy: true });
-    worker!.postMessage({ type: "run", id, code, stdin });
+    worker!.postMessage({ type: "run", id, code, answers, seed });
   });
 }
 

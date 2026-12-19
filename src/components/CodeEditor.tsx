@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 import { highlightLines } from "../engine/highlight";
 import { suggest, type Suggestion } from "../engine/suggest";
 
@@ -8,6 +9,8 @@ interface Props {
   errorLine: number | null;
   onRun: () => void;
   suggestions: boolean; // off unless turned on in Settings
+  /** Where to put the key row and suggestions (the bottom of the screen). Without it they sit under the code box. */
+  dock?: HTMLElement | null;
 }
 
 /** Keys a phone keyboard makes awkward. `back` moves the caret left after inserting (to sit between a pair). */
@@ -38,7 +41,7 @@ const KEYS: { label: string; text: string; back?: number; wide?: boolean }[] = [
 const LINE = 24; // px, must match .code-area in styles.css
 
 /** A code box with line numbers, colours, auto-indent and a row of keys for symbols. */
-export default function CodeEditor({ value, onChange, errorLine, onRun, suggestions }: Props) {
+export default function CodeEditor({ value, onChange, errorLine, onRun, suggestions, dock }: Props) {
   const ta = useRef<HTMLTextAreaElement>(null);
   const [caret, setCaret] = useState(-1); // -1 while text is selected or the box is not focused
   const lines = value.split("\n");
@@ -107,6 +110,34 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
     }
   };
 
+  const tools = (
+    <>
+      {suggestions && (
+          <div className="suggest" role="toolbar" aria-label="Suggestions">
+            {sug.items.length === 0 && <span className="suggest-empty">Suggestions show up as you type</span>}
+            {sug.items.map((it) => (
+              <button key={`${it.kind}-${it.label}`} type="button" className={`sug sug-${it.kind}`} onPointerDown={(e) => e.preventDefault()} onClick={() => apply(it)}>
+                {it.label}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="keys" role="toolbar" aria-label="Code keys">
+          {KEYS.map((k) => (
+            <button
+              key={k.label}
+              type="button"
+              className={k.wide ? "key wide" : "key"}
+              onPointerDown={(e) => e.preventDefault()}
+              onClick={() => insert(k.text, k.back)}
+            >
+              {k.label}
+            </button>
+          ))}
+        </div>
+    </>
+  );
+
   return (
     <div className="editor">
       <div className="code-scroll">
@@ -116,7 +147,7 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
               <span key={i} className={errorLine === i + 1 ? "err" : ""}>{i + 1}</span>
             ))}
           </div>
-          <div className="code-area" style={{ height: lines.length * LINE + 24, minWidth: `${width}ch` }}>
+          <div className="code-area" style={{ minHeight: lines.length * LINE + 24, minWidth: `${width}ch` }}>
             <pre className="code-hl" aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />
             <textarea
               ref={ta}
@@ -142,29 +173,7 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
           </div>
         </div>
       </div>
-      {suggestions && (
-        <div className="suggest" role="toolbar" aria-label="Suggestions">
-          {sug.items.length === 0 && <span className="suggest-empty">Suggestions show up as you type</span>}
-          {sug.items.map((it) => (
-            <button key={`${it.kind}-${it.label}`} type="button" className={`sug sug-${it.kind}`} onPointerDown={(e) => e.preventDefault()} onClick={() => apply(it)}>
-              {it.label}
-            </button>
-          ))}
-        </div>
-      )}
-      <div className="keys" role="toolbar" aria-label="Code keys">
-        {KEYS.map((k) => (
-          <button
-            key={k.label}
-            type="button"
-            className={k.wide ? "key wide" : "key"}
-            onPointerDown={(e) => e.preventDefault()}
-            onClick={() => insert(k.text, k.back)}
-          >
-            {k.label}
-          </button>
-        ))}
-      </div>
+      {dock ? createPortal(tools, dock) : tools}
     </div>
   );
 }
