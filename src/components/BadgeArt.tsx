@@ -37,7 +37,7 @@ export default function BadgeArt({ icon, tier, size = 88, locked, fresh }: Props
         <path d="M50 18 77 33.500" stroke="rgba(255,255,255,.55)" strokeWidth="5" strokeLinecap="round" fill="none" />
       </svg>
       <span className="badge-icon" style={{ color: locked ? "inherit" : "#fff" }}>
-        <Icon name={locked ? "lock" : icon} size={Math.round(size * 0.42)} />
+        <Icon name={icon} size={Math.round(size * 0.46)} />
       </span>
       {fresh && <span className="badge-shine" />}
     </div>

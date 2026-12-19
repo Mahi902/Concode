@@ -24,33 +24,33 @@ export interface BadgeDef {
   value: (s: Stats) => number;
 }
 
-const xp = (target: number, name: string, tier: Tier): BadgeDef => ({
-  id: `xp-${target}`, name, how: `Earn ${target.toLocaleString()} XP`, tier, icon: "bolt", group: "xp", target, value: (s) => s.xp,
+const xp = (target: number, name: string, tier: Tier, icon: string): BadgeDef => ({
+  id: `xp-${target}`, name, how: `Earn ${target.toLocaleString()} XP`, tier, icon, group: "xp", target, value: (s) => s.xp,
 });
-const streak = (target: number, name: string, tier: Tier): BadgeDef => ({
-  id: `streak-${target}`, name, how: `Reach a ${target}-day streak`, tier, icon: "flame", group: "streak", target, value: (s) => s.longestStreak,
+const streak = (target: number, name: string, tier: Tier, icon: string): BadgeDef => ({
+  id: `streak-${target}`, name, how: `Reach a ${target}-day streak`, tier, icon, group: "streak", target, value: (s) => s.longestStreak,
 });
 
 export const BADGES: BadgeDef[] = [
-  xp(50, "Spark", "bronze"),
-  xp(150, "Charged Up", "bronze"),
-  xp(400, "Power Pack", "silver"),
-  xp(800, "High Voltage", "silver"),
-  xp(1500, "Lightning", "gold"),
-  xp(3000, "Code Reactor", "diamond"),
+  xp(50, "Spark", "bronze", "sparkle"),
+  xp(150, "Charged Up", "bronze", "bolt"),
+  xp(400, "Power Pack", "silver", "shield"),
+  xp(800, "High Voltage", "silver", "medal"),
+  xp(1500, "Lightning", "gold", "crown"),
+  xp(3000, "Code Reactor", "diamond", "gem"),
 
-  streak(3, "Warming Up", "bronze"),
-  streak(7, "Week Warrior", "silver"),
-  streak(14, "Fortnight Flame", "silver"),
-  streak(30, "Monthly Master", "gold"),
-  streak(60, "Unstoppable", "gold"),
-  streak(100, "Century Club", "diamond"),
+  streak(3, "Warming Up", "bronze", "flame"),
+  streak(7, "Week Warrior", "silver", "flame"),
+  streak(14, "Fortnight Flame", "silver", "shield"),
+  streak(30, "Monthly Master", "gold", "medal"),
+  streak(60, "Unstoppable", "gold", "crown"),
+  streak(100, "Century Club", "diamond", "gem"),
 
   { id: "lessons-1", name: "First Steps", how: "Finish your first lesson", tier: "bronze", icon: "rocket", group: "lessons", target: 1, value: (s) => s.lessons },
   { id: "lessons-10", name: "Bookworm", how: "Finish 10 lessons", tier: "silver", icon: "book", group: "lessons", target: 10, value: (s) => s.lessons },
   { id: "lessons-25", name: "Course Climber", how: "Finish 25 lessons", tier: "gold", icon: "trophy", group: "lessons", target: 25, value: (s) => s.lessons },
   { id: "perfect-1", name: "Flawless", how: "Finish a lesson with every answer right", tier: "bronze", icon: "star", group: "lessons", target: 1, value: (s) => s.perfect },
-  { id: "perfect-10", name: "Sharpshooter", how: "Get 10 lessons completely right", tier: "silver", icon: "star", group: "lessons", target: 10, value: (s) => s.perfect },
+  { id: "perfect-10", name: "Sharpshooter", how: "Get 10 lessons completely right", tier: "silver", icon: "target", group: "lessons", target: 10, value: (s) => s.perfect },
 ];
 
 export const GROUP_TITLES: Record<BadgeGroup, string> = {

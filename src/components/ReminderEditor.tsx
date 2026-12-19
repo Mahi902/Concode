@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { updateReminders, useSettings } from "../engine/settings";
-import { enableReminders, remindersSupported, sendTestReminder } from "../engine/reminders";
+import { enableReminders, remindersSupported, sendTestReminder, syncReminders } from "../engine/reminders";
 
 const DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -30,7 +30,8 @@ export default function ReminderEditor({ withSwitch }: { withSwitch?: boolean })
     const result = await enableReminders();
     if (result === "granted") {
       updateReminders({ enabled: true });
-      setNote("Reminders are on. They arrive even when the app is closed.");
+      const r2 = await syncReminders();
+      setNote(r2.ok ? "Reminders are on. They arrive even when the app is closed." : `Could not set reminders: ${r2.message}`);
     } else {
       updateReminders({ enabled: false });
       setNote("Notifications are blocked. Turn them on for Concode in your phone's settings, then try again.");
@@ -87,7 +88,7 @@ export default function ReminderEditor({ withSwitch }: { withSwitch?: boolean })
         <button
           type="button"
           className="btn"
-          onClick={async () => setNote((await sendTestReminder()) ? "Sending a test. Close the app and watch your notifications." : "Allow notifications first.")}
+          onClick={async () => setNote((await sendTestReminder()).message)}
         >
           Send a test
         </button>
@@ -104,7 +105,10 @@ export default function ReminderEditor({ withSwitch }: { withSwitch?: boolean })
         </label>
       )}
       {(!withSwitch || r.enabled) && body}
-      {note && <p className="panel-note">{note}</p>}
+      {note && <p className="panel-note" aria-live="polite">{note}</p>}
+      {(!withSwitch || r.enabled) && (
+        <p className="muted small">Not arriving? Some phones stop background apps. Set Concode's battery use to "Unrestricted" in your phone's app settings.</p>
+      )}
     </div>
   );
 }
