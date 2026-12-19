@@ -2,6 +2,7 @@
   "title": "Asking questions",
   "description": "Let the computer ask, and remember your answer.",
   "icon": "globe",
+  "unit": "Talking with the computer",
   "xp": 60,
   "steps": [
     {

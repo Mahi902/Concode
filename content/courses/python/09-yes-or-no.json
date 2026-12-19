@@ -2,6 +2,7 @@
   "title": "Yes or no",
   "description": "Python can answer yes-or-no questions.",
   "icon": "flame",
+  "unit": "Making choices",
   "xp": 70,
   "steps": [
     {

@@ -2,6 +2,7 @@
   "title": "What is Python?",
   "description": "Meet your new computer language.",
   "icon": "rocket",
+  "unit": "Meet Python",
   "xp": 30,
   "steps": [
     {
