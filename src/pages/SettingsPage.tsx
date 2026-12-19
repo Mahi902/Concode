@@ -3,6 +3,7 @@ import TopBar from "../components/TopBar";
 import { href } from "../router";
 import { resetProgress, exportProgress, importProgress } from "../engine/progress";
 import { setSetting, useSettings } from "../engine/settings";
+import ReminderEditor from "../components/ReminderEditor";
 import { APP_BUILD, APP_VERSION, RELEASES_PAGE, checkForUpdate, type UpdateResult } from "../engine/update";
 
 export default function SettingsPage() {
@@ -22,6 +23,27 @@ export default function SettingsPage() {
       <TopBar back={{ to: href(), label: "Home" }} />
       <main className="page">
         <h1 className="h1">Settings</h1>
+
+        <section className="panel">
+          <h2 className="panel-title">You</h2>
+          <label className="field">
+            <span>Your name</span>
+            <input className="fill-input" value={s.name} maxLength={20} placeholder="What should Conny call you?" onChange={(e) => setSetting("name", e.target.value)} />
+          </label>
+          <div className="field">
+            <span>Daily goal</span>
+            <div className="chips" role="radiogroup" aria-label="Daily goal">
+              {[30, 60, 120].map((g) => (
+                <button key={g} role="radio" aria-checked={s.dailyGoal === g} className={`chip ${s.dailyGoal === g ? "on" : ""}`} onClick={() => setSetting("dailyGoal", g)}>{g} XP</button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="panel">
+          <h2 className="panel-title">Reminders</h2>
+          <ReminderEditor withSwitch />
+        </section>
 
         <section className="panel">
           <h2 className="panel-title">App updates</h2>
@@ -50,6 +72,7 @@ export default function SettingsPage() {
             <span>Bouncy animations and confetti</span>
             <input type="checkbox" checked={s.motion} onChange={(e) => setSetting("motion", e.target.checked)} />
           </label>
+          <button className="btn" onClick={() => { setSetting("introDone", false); window.location.hash = href(); }}>Watch the welcome tour again</button>
         </section>
 
         <section className="panel">
@@ -78,7 +101,10 @@ export default function SettingsPage() {
           )}
         </section>
 
-        <p className="muted small center">Concode {APP_VERSION}. Made by Mahi902.</p>
+        <p className="muted small center">
+          Concode {APP_VERSION}. Made by{" "}
+          <a className="link" href="https://github.com/Mahi902" target="_blank" rel="noopener noreferrer">Mahi902</a>.
+        </p>
       </main>
     </>
   );

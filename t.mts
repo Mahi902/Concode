@@ -1,0 +1,16 @@
+const store: Record<string,string> = {};
+(globalThis as any).localStorage = { getItem:(k:string)=>store[k]??null, setItem:(k:string,v:string)=>{store[k]=v} };
+(globalThis as any).window = { addEventListener(){} };
+(globalThis as any).document = { addEventListener(){}, hidden:false };
+const d = (n:number)=>{const x=new Date(Date.now()-n*86400000);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`};
+store["concode:progress:v1"] = JSON.stringify({xp:40,streak:5,lastDay:d(2),completed:{}});
+const m = await import("/home/claude/Concode/src/engine/progress.ts");
+let p = m.getProgress();
+console.log("after 2 missed days -> streak", p.streak, "broken", JSON.stringify(p.broken), "longest", p.longestStreak);
+m.completeLesson("python","01",20,1);
+p = m.getProgress();
+console.log("new lesson -> streak", p.streak, "longest", p.longestStreak, "badges", Object.keys(p.badges));
+m.completeLesson("python","02",40,1);
+p = m.getProgress();
+console.log("2nd lesson same day -> streak", p.streak, "xpToday", m.xpToday(p), "badges", Object.keys(p.badges));
+store["concode:progress:v1"] = JSON.stringify({...p, lastDay:d(1), streak:6});

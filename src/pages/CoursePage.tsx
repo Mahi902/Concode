@@ -89,7 +89,7 @@ export default function CoursePage({ courseId }: { courseId: string }) {
 
             {spots.map((s) => {
               const l = course.lessons[s.index];
-              const style = { left: `${(s.x / W) * 100}%`, top: s.y };
+              const style = { left: `${(s.x / W) * 100}%`, top: s.y, ["--i" as string]: s.index };
               if (s.kind === "banner")
                 return (
                   <div key={`b${s.index}`} className="unit-banner" style={{ top: s.y }}>
