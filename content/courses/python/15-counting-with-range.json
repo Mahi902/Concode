@@ -6,7 +6,7 @@
   "steps": [
     {
       "type": "info",
-      "body": "What if you want to repeat something 5 times, but you do not have a list? Python can make numbers for you. The helper is called range.",
+      "body": "What if you want to repeat something 5 times, but you do not have a list? Python can make numbers for you with a helper called range.",
       "title": "No list?"
     },
     {
@@ -73,17 +73,6 @@
       "code": "for i in range(3):\n    print(\"Hello\")"
     },
     {
-      "type": "mcq",
-      "prompt": "How many times is Hello shown?",
-      "options": [
-        "3",
-        "4",
-        "5"
-      ],
-      "answer": 1,
-      "code": "for i in range(4):\n    print(\"Hello\")"
-    },
-    {
       "type": "fill",
       "prompt": "Say Hi 6 times. Type the number.",
       "code": "for i in range(___):\n    print(\"Hi\")",
@@ -93,7 +82,7 @@
     },
     {
       "type": "info",
-      "body": "You can give range two numbers. The first is where to start. The second is where to stop, and it stops before it.",
+      "body": "You can give range two numbers. The first is where to start, and the second is where to stop, but it stops before it.",
       "title": "Start and stop",
       "code": "for i in range(1, 4):\n    print(i)"
     },
@@ -188,7 +177,7 @@
     },
     {
       "type": "info",
-      "body": "You finished 15 lessons! Your programs can now choose, keep lists, and repeat. Keep going.",
+      "body": "You finished 15 lessons! Your programs can now choose, keep lists, and repeat.",
       "title": "Lesson complete"
     }
   ]

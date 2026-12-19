@@ -122,7 +122,7 @@
     },
     {
       "type": "info",
-      "body": "Now put it all together. Ask a question, then choose. The symbol >= means bigger than or the same as.",
+      "body": "Now put it together: ask a question, then choose. The symbol >= means bigger than or the same as.",
       "title": "Choices from questions",
       "code": "age = int(input(\"Age? \"))\nif age >= 7:\n    print(\"Welcome\")\nelse:\n    print(\"Too young\")"
     },

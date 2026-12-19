@@ -181,7 +181,7 @@
     },
     {
       "type": "info",
-      "body": "Brilliant! You can now ask Python yes-or-no questions. Next, Python will use the answers to make choices.",
+      "body": "Brilliant, you can ask yes-or-no questions! Next, Python will use the answers to make choices.",
       "title": "Lesson complete"
     }
   ]
