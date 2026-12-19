@@ -26,9 +26,9 @@
 }
 ```
 
-`icon` and `xp` are optional. A lesson is an ordered list of **steps**.
+`icon`, `unit` and `xp` are optional. `unit` puts a banner with that title above the lesson on the roadmap, starting a new section. A lesson is an ordered list of **steps**.
 
-Lessons unlock one by one in file-name order: a lesson only appears (and only opens) once every lesson above it is finished.
+Lessons unlock one by one in file-name order: the course screen is a roadmap that shows every lesson, and a lesson stays locked until every lesson above it is finished.
 
 ## Step types
 

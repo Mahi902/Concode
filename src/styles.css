@@ -270,3 +270,36 @@ body {
 .gallery-item { border-radius: var(--radius); border-width: 3px; border-bottom-width: 6px; }
 .empty { border-radius: var(--radius); border-width: 3px; }
 @media (prefers-reduced-motion: reduce) { .step, .choice, .lesson-bar { animation: none !important; } }
+
+/* course roadmap */
+.course-head-text { flex: 1; min-width: 0; }
+.course-meter { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.course-meter-bar { flex: 1; height: 14px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.course-meter-bar span { display: block; height: 100%; min-width: 0; border-radius: 99px; background: var(--good); transition: width .5s; }
+.course-meter-text { font-family: var(--display); font-weight: 800; color: var(--muted); }
+
+.roadmap { position: relative; max-width: 360px; margin: 26px auto 0; }
+.roadmap-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.trail { fill: none; stroke: var(--line); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 2 20; vector-effect: non-scaling-stroke; }
+.trail.done { stroke: var(--good); stroke-dasharray: none; stroke-width: 10; opacity: .85; }
+
+.unit-banner { position: absolute; left: 0; right: 0; transform: translateY(-50%); display: flex; align-items: center; gap: 12px; }
+.unit-banner::before, .unit-banner::after { content: ""; flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
+.unit-banner span { font-family: var(--display); font-weight: 800; font-size: 1.1rem; background: var(--grape); color: #fff; border-radius: 99px; padding: 6px 18px; box-shadow: 0 4px 0 rgba(0,0,0,.2); }
+
+.node { position: absolute; transform: translate(-50%, -40px); display: grid; justify-items: center; width: 150px; }
+.node-btn { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 1.8rem; font-weight: 800; color: #fff; background: var(--accent); border: 0; box-shadow: 0 8px 0 rgba(0,0,0,.22), inset 0 -6px 0 rgba(0,0,0,.14); transition: transform .1s, box-shadow .1s; }
+a.node-btn:hover { transform: translateY(-3px); }
+a.node-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 rgba(0,0,0,.22), inset 0 -6px 0 rgba(0,0,0,.14); }
+.node.done .node-btn { background: var(--good); }
+.node.locked .node-btn { background: color-mix(in srgb, var(--muted) 35%, var(--surface)); color: color-mix(in srgb, var(--muted) 80%, var(--surface)); box-shadow: 0 8px 0 var(--line); }
+.node.current .node-btn { animation: nodepulse 1.8s ease-in-out infinite; }
+@keyframes nodepulse { 50% { transform: scale(1.09); } }
+.node-label { background: var(--bg); border-radius: 12px; padding: 2px 10px; display: grid; justify-items: center; margin-top: 14px; text-align: center; line-height: 1.15; }
+.node-label strong { font-family: var(--display); font-size: 1.05rem; }
+.node-label em { font-style: normal; font-weight: 900; color: var(--good); font-size: .9rem; }
+.node.locked .node-label { color: var(--muted); }
+.node-start { position: absolute; top: -40px; left: 0; right: 0; margin: 0 auto; width: max-content; background: var(--surface); color: var(--accent); border: 3px solid var(--accent); border-radius: 14px; padding: 2px 12px; font-family: var(--display); font-weight: 800; white-space: nowrap; animation: bob 2s ease-in-out infinite; }
+.node-start::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 12px; height: 12px; background: var(--surface); border-right: 3px solid var(--accent); border-bottom: 3px solid var(--accent); transform: translateX(-50%) rotate(45deg); }
+.roadmap-end { position: absolute; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: var(--sun); background: color-mix(in srgb, var(--sun) 22%, var(--surface)); border: 3px dashed var(--sun); }
+@media (prefers-reduced-motion: reduce) { .node.current .node-btn, .node-start { animation: none; } }

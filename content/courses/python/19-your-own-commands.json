@@ -2,6 +2,7 @@
   "title": "Your own commands",
   "description": "Teach Python a new trick.",
   "icon": "rocket",
+  "unit": "Your own tools",
   "xp": 90,
   "steps": [
     {

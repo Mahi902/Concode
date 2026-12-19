@@ -21,6 +21,7 @@ export interface Lesson {
   title: string;
   description?: string;
   icon?: string;
+  unit?: string; // optional: starts a new roadmap section with this banner title
   xp?: number; // XP for finishing (default 10 + 2 per correct answer)
   steps: Step[];
 }

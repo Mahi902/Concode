@@ -2,6 +2,7 @@
   "title": "Variables",
   "description": "Boxes with names that remember things.",
   "icon": "puzzle",
+  "unit": "Boxes that remember",
   "xp": 50,
   "steps": [
     {

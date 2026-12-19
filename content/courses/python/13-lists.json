@@ -2,6 +2,7 @@
   "title": "Lists",
   "description": "One box that holds many things.",
   "icon": "book",
+  "unit": "Lists and loops",
   "xp": 70,
   "steps": [
     {
