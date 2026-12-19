@@ -24,6 +24,7 @@ const PATHS: Record<string, ReactNode> = {
   medal: <><path d="M6.500 2h4l1.500 6h-4zM13.500 2h4L16 8h-4z" /><circle cx="12" cy="15" r="6.500" /></>,
   crown: <path d="m3 7 4.500 4L12 4l4.500 7L21 7l-2 12H5z" />,
   gem: <path d="M6.500 3h11L22 9.200 12 21.500 2 9.200z" />,
+  home: <path d="M12 2.5 2.5 11H5v9.500a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V11h2.500z" />,
   sparkle: <path d="m12 2 2.200 6.800L21 11l-6.800 2.200L12 20l-2.200-6.800L3 11l6.800-2.200z" />,
 };
 
