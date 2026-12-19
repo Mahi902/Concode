@@ -6,12 +6,12 @@
   "steps": [
     {
       "type": "info",
-      "body": "Computers can choose! If it is raining, take an umbrella. Otherwise, wear sunglasses. Python can do this with the word if.",
+      "body": "Computers can choose, just like you do. If it is raining you take an umbrella, otherwise you wear sunglasses.",
       "title": "Choosing"
     },
     {
       "type": "info",
-      "body": "if asks a yes-or-no question. If the answer is True, Python runs the lines pushed in under it. If it is False, Python skips them.",
+      "body": "The word if asks a yes-or-no question. If it is True, Python runs the pushed-in lines below it, and if it is False, Python skips them.",
       "title": "The if command",
       "code": "age = 10\nif age > 7:\n    print(\"Big kid\")"
     },
@@ -42,8 +42,24 @@
     },
     {
       "type": "info",
-      "body": "Two small things matter a lot. First, a colon : goes at the end of the if line. Second, the lines inside are pushed to the right with a gap. That gap is called an indent.",
-      "title": "The colon and the gap"
+      "body": "A colon : goes at the end of the if line. Python needs it to know where the question stops.",
+      "title": "The colon"
+    },
+    {
+      "type": "info",
+      "title": "The indent",
+      "body": "The lines inside the if are pushed to the right with a gap. That gap is called an indent."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What is the gap at the start of a line called?",
+      "options": [
+        "An indent",
+        "A colon",
+        "A comma",
+        "A bracket"
+      ],
+      "answer": 0
     },
     {
       "type": "fill",
@@ -163,7 +179,7 @@
     },
     {
       "type": "info",
-      "body": "You did it! You finished the first 10 lessons. Your programs can ask, remember, count, compare and choose. That is real programming.",
+      "body": "You did it, you finished 10 lessons! Your programs can now ask, remember, compare and choose.",
       "title": "Lesson complete"
     }
   ]

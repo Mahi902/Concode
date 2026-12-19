@@ -150,7 +150,7 @@
     {
       "type": "info",
       "title": "Lesson complete",
-      "body": "Great start! You learned that a program is a list of instructions, that Python is a language for computers, and that Python reads from top to bottom. Next, you will write your very own line of code."
+      "body": "Great start! You learned that a program is a list of instructions, and that Python reads it from top to bottom. Next, you will write your very own line of code."
     }
   ]
 }

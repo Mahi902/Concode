@@ -35,6 +35,15 @@
       "code": "print(len(\"a b\"))"
     },
     {
+      "type": "fill",
+      "prompt": "Count the letters in cat. Type the missing word.",
+      "code": "print(___(\"cat\"))",
+      "answers": [
+        "len"
+      ],
+      "caseSensitive": true
+    },
+    {
       "type": "mcq",
       "prompt": "What does this show?",
       "options": [
