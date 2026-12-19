@@ -8,7 +8,7 @@ export default function Confetti() {
 
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "off") return;
     const ctx = canvas.getContext("2d")!;
     const dpr = window.devicePixelRatio || 1;
     const w = (canvas.width = window.innerWidth * dpr);
