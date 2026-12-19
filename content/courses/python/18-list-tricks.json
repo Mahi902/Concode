@@ -6,12 +6,12 @@
   "steps": [
     {
       "type": "info",
-      "body": "A list is like a toy box. You can swap a toy, check if a toy is inside, take a toy out, and put the toys in order. Let us learn each trick, one at a time.",
+      "body": "A list is like a toy box. You can swap a toy, check if a toy is inside, take a toy out, and put the toys in order.",
       "title": "Lists can change"
     },
     {
       "type": "info",
-      "body": "To swap, write the list name, the spot number in square brackets, an equals sign, and the new thing. The new thing goes into that spot. The old thing is gone.",
+      "body": "To swap, write the list name, the spot number in square brackets, an equals sign, and the new thing. The new thing goes into that spot and the old thing is gone.",
       "title": "Swapping a thing",
       "code": "pets = [\"cat\", \"dog\", \"fish\"]\npets[1] = \"bird\"\nprint(pets[1])"
     },
@@ -130,7 +130,7 @@
     },
     {
       "type": "info",
-      "body": "sort puts the things in order. Numbers go from small to big. Words go in ABC order. Careful: it changes the list itself.",
+      "body": "The sort command puts the things in order: numbers go from small to big, and words go in ABC order. Careful, it changes the list itself.",
       "title": "Putting in order",
       "code": "nums = [3, 1, 2]\nnums.sort()\nprint(nums[0])"
     },
