@@ -29,7 +29,7 @@ export const TEMPLATES: Template[] = [
   {
     id: "ask", lang: "python", label: "Ask a question", blurb: "Use input()",
     code: '# Ask questions and answer back\nname = input("What is your name? ")\nprint("Nice to meet you,", name)\nage = int(input("How old are you? "))\nprint("Next year you will be", age + 1)\n',
-    input: "Sam\n12",
+    input: "",
   },
   {
     id: "loops", lang: "python", label: "Loops and lists", blurb: "Repeat things",
@@ -41,7 +41,7 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "calc", lang: "python", label: "Tiny calculator", blurb: "Numbers and maths",
-    code: '# Tiny calculator\na = float(input("First number: "))\nb = float(input("Second number: "))\nprint("Sum:", a + b)\nprint("Product:", a * b)\n', input: "6\n7",
+    code: '# Tiny calculator\na = float(input("First number: "))\nb = float(input("Second number: "))\nprint("Sum:", a + b)\nprint("Product:", a * b)\n', input: "",
   },
 ];
 

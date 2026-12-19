@@ -48,7 +48,7 @@ export function explain(err: PyError, code: string): Friendly {
       else body = "Python cannot use these values together.";
       break;
     case "ValueError":
-      if (/invalid literal for int|could not convert string to float/.test(m)) body = "You tried to turn text into a number, but it is not a number.", tip = "Check what was typed. int(\"hello\") fails, int(\"12\") works. The Input box is one answer per line.";
+      if (/invalid literal for int|could not convert string to float/.test(m)) body = "You tried to turn text into a number, but it is not a number.", tip = "Check what was typed. int(\"hello\") fails, int(\"12\") works.";
       else body = "The value is the right kind, but not an allowed one.";
       break;
     case "ZeroDivisionError":
@@ -73,8 +73,8 @@ export function explain(err: PyError, code: string): Friendly {
       tip = "Python's built-in modules work offline, like math, random, datetime and json. Extra packages are not included.";
       break;
     case "EOFError":
-      body = "Your code asked for input(), but there was nothing left to read.";
-      tip = "Open the Input box and type your answers, one per line, in the order they are asked.";
+      body = "Your code tried to read more text than there was.";
+      tip = "This can happen when the program reads from sys.stdin. Use input() instead, and type your answer when the box appears.";
       break;
     case "RecursionError":
       body = "A function kept calling itself and never stopped.";
