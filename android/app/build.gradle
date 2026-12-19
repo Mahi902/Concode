@@ -1,5 +1,7 @@
 apply plugin: 'com.android.application'
 
+def appBuild = (project.findProperty("appBuild") ?: "1").toString().toInteger()
+
 android {
     namespace "com.mahi902.concode"
     compileSdk rootProject.ext.compileSdkVersion
@@ -7,8 +9,8 @@ android {
         applicationId "com.mahi902.concode"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode (project.findProperty("appBuild") ?: "1").toInteger()
-        versionName "1.0." + (project.findProperty("appBuild") ?: "1")
+        versionCode appBuild
+        versionName "1.0.${appBuild}"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
