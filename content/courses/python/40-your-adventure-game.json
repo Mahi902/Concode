@@ -1,0 +1,28 @@
+{
+  "title": "Your adventure game",
+  "description": "Build a mini dungeon adventure game with grids, dictionaries, and files.",
+  "icon": "crown",
+  "xp": 140,
+  "steps": [
+    { "type": "info", "title": "Project: Dungeon quest", "body": "Welcome to lesson 40! Let's build a mini dungeon adventure using grids, dictionaries, random, time, functions, and file saving!" },
+    { "type": "info", "body": "First, we build a 2x2 map grid from lesson 38. Each room holds a word: \"empty\", \"gold\", \"trap\", or \"exit\".", "code": "rooms = [\n    [\"empty\", \"gold\"],\n    [\"trap\", \"exit\"]\n]" },
+    { "type": "mcq", "prompt": "In the rooms grid above, what is at row 1, column 1 (rooms[1][1])?", "code": "rooms = [\n    [\"empty\", \"gold\"],\n    [\"trap\", \"exit\"]\n]", "options": ["empty", "gold", "trap", "exit"], "answer": 3 },
+    { "type": "info", "title": "Step 2: Tracking the player", "body": "We use a dictionary from lesson 26 to hold the player's row, column, and coins in one neat box!", "code": "player = {\"row\": 0, \"col\": 0, \"coins\": 0}" },
+    { "type": "mcq", "prompt": "What room does the player start in at row 0, col 0?", "options": ["empty", "gold", "trap", "exit"], "answer": 0 },
+    { "type": "fill", "prompt": "Add 10 coins to the player dictionary. Type the missing key.", "code": "player[\"___\"] += 10", "answers": ["coins"], "caseSensitive": true },
+    { "type": "info", "title": "Step 3: A room event function", "body": "Let's write a function using random.randint (lesson 21) and time.sleep (lesson 35) to handle what happens when you enter a room!", "code": "import random, time\n\ndef check_room(kind, player):\n    time.sleep(1)\n    if kind == \"gold\":\n        found = random.randint(5, 15)\n        player[\"coins\"] += found" },
+    { "type": "mcq", "prompt": "When kind is \"gold\", what is the smallest number of coins found?", "code": "found = random.randint(5, 15)", "options": ["1", "5", "15", "0"], "answer": 1 },
+    { "type": "truefalse", "prompt": "Passing player into check_room lets the function update player[\"coins\"].", "answer": true },
+    { "type": "info", "title": "Step 4: Safe player moves", "body": "Inside a while True loop, we ask for a direction and use .strip().lower() (lesson 24) so \" RIGHT \" works cleanly.", "code": "move = input(\"right or down? \").strip().lower()\nif move == \"right\" and player[\"col\"] < 1:\n    player[\"col\"] += 1\nelif move == \"down\" and player[\"row\"] < 1:\n    player[\"row\"] += 1" },
+    { "type": "mcq", "prompt": "Why do we check player[\"col\"] < 1 before moving right?", "code": "if move == \"right\" and player[\"col\"] < 1:\n    player[\"col\"] += 1", "options": ["To pick up gold", "To save the game", "To stay inside the 2x2 grid", "To exit the loop"], "answer": 2, "explanation": "A 2x2 grid only has columns 0 and 1, so < 1 stops the player from walking off the edge." },
+    { "type": "order", "prompt": "Build the line that moves the player down one row.", "tokens": ["player[\"row\"]", "+=", "1"], "distractors": ["=="] },
+    { "type": "info", "title": "Step 5: Saving high scores", "body": "When the player reaches \"exit\", we break out of the loop and save their coins to \"best.txt\" using with open (lesson 39)!", "code": "with open(\"best.txt\", \"w\") as f:\n    f.write(str(player[\"coins\"]))" },
+    { "type": "mcq", "prompt": "Why do we wrap player[\"coins\"] in str() inside f.write()?", "code": "f.write(str(player[\"coins\"]))", "options": ["f.write() needs text, not an integer", "str() adds 10 coins", "str() opens the file", "To sort the score"], "answer": 0 },
+    { "type": "truefalse", "prompt": "f.write() can write a plain integer without converting it to text first.", "answer": false },
+    { "type": "fill", "prompt": "Open best.txt in write mode to save the score. Type the missing letter.", "code": "with open(\"best.txt\", \"___\") as f:\n    f.write(\"20\")", "answers": ["w"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does this snippet print if player is at row 1, col 0?", "code": "rooms = [[\"empty\", \"gold\"], [\"trap\", \"exit\"]]\nr = 1\nc = 0\nprint(f\"You found: {rooms[r][c]}\")", "options": ["You found: gold", "You found: trap", "You found: empty", "You found: exit"], "answer": 1 },
+    { "type": "mcq", "prompt": "Which tool from lesson 27 prevents a crash if \"best.txt\" does not exist yet when reading?", "options": ["sorted()", "enumerate()", "try and except", "list comprehension"], "answer": 2 },
+    { "type": "mcq", "prompt": "What happens when the player enters the \"exit\" room?", "options": ["The grid resets", "The file is deleted", "Coins become 0", "break ends the game loop"], "answer": 3 },
+    { "type": "info", "title": "Lesson complete", "body": "You finished 40 lessons! You built a full adventure game with grids, dictionaries, functions, and files. Next, we will learn classes and objects!" }
+  ]
+}
