@@ -1,0 +1,28 @@
+{
+  "title": "Clean code and docs",
+  "description": "Write multi line notes, docstrings, and delete items with del.",
+  "icon": "book",
+  "xp": 150,
+  "steps": [
+    { "type": "info", "title": "Multi line text", "body": "In lesson 2, you put single line text inside double quotes. What if you want a poem, a menu, or notes that span several lines?" },
+    { "type": "info", "body": "Use triple quotes \"\"\" around multi line text! Python keeps every line break exactly as you typed it.", "code": "menu = \"\"\"1. Play\n2. Quit\"\"\"\nprint(menu)" },
+    { "type": "info", "body": "You can also put \\n inside normal quotes to force a new line, or \\\" to put quote marks inside quote marks!", "code": "print(\"Line 1\\nLine 2\")\nprint(\"She said \\\"Hi!\\\"\")" },
+    { "type": "mcq", "prompt": "What does print(\"A\\nB\") show on the screen?", "options": ["A\\nB", "A B", "A then B on two lines", "Error"], "answer": 2, "explanation": "\\n is a special newline character that jumps to the next line." },
+    { "type": "mcq", "prompt": "Which quotes let you write text across multiple lines?", "options": ["Single quotes '", "Round brackets ()", "Hash marks #", "Triple quotes \"\"\""], "answer": 3 },
+    { "type": "truefalse", "prompt": "The escape code \\n starts a new line inside a string.", "answer": true },
+    { "type": "fill", "prompt": "Jump to a new line between Hi and Mia. Type the missing symbol after the backslash.", "code": "print(\"Hi\\___Mia\")", "answers": ["n"], "caseSensitive": true },
+    { "type": "info", "title": "Documenting functions", "body": "When you share functions with other coders, put a triple quoted note right under def! This helpful description is called a docstring.", "code": "def add(a, b):\n    \"\"\"Return the sum of a and b.\"\"\"\n    return a + b" },
+    { "type": "mcq", "prompt": "Where does a docstring go inside a function?", "options": ["On the first indented line right under def", "Above the def line", "After the return line", "Outside the file"], "answer": 0 },
+    { "type": "truefalse", "prompt": "A docstring helps explain what a function does to humans reading your code.", "answer": true },
+    { "type": "info", "title": "Deleting with del", "body": "In lesson 18, you used .remove() on lists. Python also has the keyword del to delete a list spot, a dictionary key, or even a variable!", "code": "ages = {\"Mia\": 9, \"Ann\": 11}\ndel ages[\"Mia\"]\nprint(\"Mia\" in ages)" },
+    { "type": "mcq", "prompt": "What does print(\"Mia\" in ages) show in the code above?", "code": "ages = {\"Mia\": 9, \"Ann\": 11}\ndel ages[\"Mia\"]\nprint(\"Mia\" in ages)", "options": ["True", "False", "9", "Error"], "answer": 1 },
+    { "type": "order", "prompt": "Build the line that deletes spot 0 from nums.", "tokens": ["del", "nums[0]"], "distractors": ["remove"] },
+    { "type": "fill", "prompt": "Remove the key \"cat\" from pets using del. Type the missing word.", "code": "pets = {\"cat\": 1, \"dog\": 2}\n___ pets[\"cat\"]", "answers": ["del"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "nums = [10, 20, 30]\ndel nums[1]\nprint(nums)", "options": ["[20, 30]", "[10, 20]", "[10, 30]", "Error"], "answer": 2, "explanation": "Spot 1 is 20, so del nums[1] leaves [10, 30]." },
+    { "type": "mcq", "prompt": "How do you put a double quote \" inside a double quoted string?", "options": ["\"\"", "/\"", "#\"", "\\\""], "answer": 3 },
+    { "type": "mcq", "prompt": "What is a triple quoted description inside a function called?", "options": ["A docstring", "A lambda", "A tuple", "An import"], "answer": 0 },
+    { "type": "mcq", "prompt": "What does len(\"A\\nB\") return?", "options": ["4", "3", "2", "1"], "answer": 1, "explanation": "A is 1, \\n counts as 1 newline character, and B is 1, making 3." },
+    { "type": "mcq", "prompt": "Which keyword removes a key from a dictionary by its key name?", "options": ["pop", "cut", "del", "drop"], "answer": 2 },
+    { "type": "info", "title": "Lesson complete", "body": "Great work! You learned multi line strings, \\n, docstrings, and del. Next, we will build classes with methods and lists before our grand finale!" }
+  ]
+}
