@@ -1,0 +1,28 @@
+{
+  "title": "Neat sentences",
+  "description": "Format and clean up text easily.",
+  "icon": "code",
+  "xp": 110,
+  "steps": [
+    { "type": "info", "title": "Cleaner text", "body": "In lessons 6 and 8, you joined text with + and used .upper(). Joining lots of pieces with + and str() gets messy fast!" },
+    { "type": "info", "body": "Python has a neat shortcut called an f-string. Put the letter f right before the quotes, and put variable names inside curly brackets { }.", "code": "name = \"Mia\"\nage = 9\nprint(f\"{name} is {age}\")" },
+    { "type": "info", "body": "Python swaps {name} and {age} with their values, even numbers! When it runs, the screen shows: Mia is 9" },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "pet = \"cat\"\nprint(f\"I have a {pet}\")", "options": ["I have a {pet}", "fI have a cat", "I have a cat", "Error"], "answer": 2 },
+    { "type": "mcq", "prompt": "What happens if you forget the f before the quotes in print(\"Hi {name}\")?", "options": ["It prints Hi {name}", "It still puts the name in", "Error", "It prints nothing"], "answer": 0, "explanation": "Without the f, Python treats {name} as plain letters." },
+    { "type": "truefalse", "prompt": "An f-string can put a number variable inside text without using str().", "answer": true },
+    { "type": "fill", "prompt": "Make this an f-string so score shows up. Type the missing letter.", "code": "score = 10\nprint(___\"Score: {score}\")", "answers": ["f"], "caseSensitive": true },
+    { "type": "info", "title": "Trimming extra spaces", "body": "When someone types an answer with input(), they might add extra spaces by accident. Use .strip() to clean spaces off both ends.", "code": "word = \"  cat  \"\nprint(word.strip())" },
+    { "type": "mcq", "prompt": "What does \"  hi  \".strip() give?", "options": ["\"  hi  \"", "\"hi\"", "\"hi  \"", "Error"], "answer": 1, "explanation": ".strip() removes spaces from the start and the end." },
+    { "type": "truefalse", "prompt": ".strip() removes spaces in the middle of two words like \"my cat\".", "answer": false },
+    { "type": "info", "title": "Swapping words", "body": "Want to fix a word inside text? Use .replace(old, new) to swap every match with new text.", "code": "msg = \"I like dogs\"\nprint(msg.replace(\"dogs\", \"cats\"))" },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "text = \"ha ha\"\nprint(text.replace(\"ha\", \"ho\"))", "options": ["ha ha", "ho ha", "Error", "ho ho"], "answer": 3, "explanation": ".replace() swaps every match it finds." },
+    { "type": "info", "body": "Be careful! Just like .upper(), .strip() and .replace() give back new text. They do not change the box unless you save it with =." },
+    { "type": "fill", "prompt": "Swap apple for pear. Type the missing word.", "code": "line = \"one apple\"\nprint(line.___(\"apple\", \"pear\"))", "answers": ["replace"], "caseSensitive": true },
+    { "type": "order", "prompt": "Build the f-string print line.", "tokens": ["print(", "f\"Hi {name}\"", ")"], "distractors": ["str(name)"] },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "raw = \"  Ann  \"\nname = raw.strip()\nprint(f\"Hello {name}!\")", "options": ["Hello   Ann  !", "Hello Ann!", "Hello {name}!", "Hello raw!"], "answer": 1 },
+    { "type": "mcq", "prompt": "Which code removes spaces from the ends of answer?", "options": ["strip(answer)", "answer.clean()", "answer.strip()", "answer.replace()"], "answer": 2 },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "x = 4\ny = 5\nprint(f\"{x} + {y} = {x + y}\")", "options": ["4 + 5 = 9", "{x} + {y} = 9", "4 + 5 = {x + y}", "Error"], "answer": 0, "explanation": "You can even put small maths inside curly brackets in an f-string!" },
+    { "type": "mcq", "prompt": "Which symbol goes around a variable name inside an f-string?", "options": ["[ ]", "( )", "< >", "{ }"], "answer": 3 },
+    { "type": "info", "title": "Lesson complete", "body": "Nice work! You can now write neat f-strings and clean text with .strip() and .replace(). Next, we will split sentences into lists!" }
+  ]
+}
