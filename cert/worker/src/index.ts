@@ -51,6 +51,16 @@ export default {
 
     if (path === "/api/health") return json({ ok: true });
 
+    // Rules the exam page shows before an attempt starts.
+    if (path === "/api/config") {
+      return json({
+        paperSize: Math.max(1, intVar(env.PAPER_SIZE, 200)),
+        passAbovePercent: intVar(env.PASS_ABOVE_PERCENT, 80),
+        tabGraceMs: intVar(env.TAB_GRACE_MS, 4000),
+        disconnectGraceMs: intVar(env.DISCONNECT_GRACE_MS, 12000),
+      });
+    }
+
     // Start an attempt: draw the paper, hand it to a new exam room, return the attempt id.
     if (path === "/api/attempts" && request.method === "POST") {
       const paper = await buildPaper(env);

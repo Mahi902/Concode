@@ -52,6 +52,11 @@ async function play(pick) {
   }
 }
 
+// 0. rules endpoint
+{
+  const cfg = await (await fetch(`${base}/api/config`)).json();
+  check("config endpoint gives the rules", cfg.passAbovePercent === 80 && cfg.paperSize > 0 && cfg.tabGraceMs > 0, JSON.stringify(cfg));
+}
 // 1. perfect run
 {
   const { a, c, result } = await play((ok) => ok);
