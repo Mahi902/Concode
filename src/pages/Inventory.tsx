@@ -5,7 +5,7 @@ import CountUp from "../components/CountUp";
 import Icon from "../components/Icon";
 import Store from "../components/Store";
 import { BADGES, GROUP_TITLES, levelInfo, type BadgeGroup, type Stats } from "../engine/badges";
-import { balance, liveStreak, useProgress } from "../engine/progress";
+import { liveStreak, useProgress } from "../engine/progress";
 
 const GROUPS: BadgeGroup[] = ["xp", "streak", "lessons"];
 
@@ -42,7 +42,7 @@ export default function Inventory() {
 
         <div className="seg" role="tablist" aria-label="Inventory">
           <button role="tab" aria-selected={tab === "badges"} className={tab === "badges" ? "on" : ""} onClick={() => setTab("badges")}>Badges <small>{earned}/{BADGES.length}</small></button>
-          <button role="tab" aria-selected={tab === "store"} className={tab === "store" ? "on" : ""} onClick={() => setTab("store")}>Store <small><Icon name="bolt" size={12} /> {balance(p)}</small></button>
+          <button role="tab" aria-selected={tab === "store"} className={tab === "store" ? "on" : ""} onClick={() => setTab("store")}>Store</button>
         </div>
 
         {tab === "store" && <Store />}

@@ -1,16 +1,14 @@
-import { useState } from "react";
 import TopBar from "../components/TopBar";
 import Conny from "../mascot/Conny";
 import Icon from "../components/Icon";
-import BuyButton from "../components/BuyButton";
-import { FREE_ENVS, PRICES, balance, buyPlayground, useProgress } from "../engine/progress";
+import { askPlayground } from "../engine/shop";
+import { FREE_ENVS, PRICES, balance, useProgress } from "../engine/progress";
 import { href } from "../router";
 
 /** Shown instead of the Playground until it is bought with XP. */
 export default function PlaygroundLocked() {
   const p = useProgress();
   const bal = balance(p);
-  const [bad, setBad] = useState(false);
   const pct = Math.min(100, Math.round((bal / PRICES.playground) * 100));
   const can = bal >= PRICES.playground;
 
@@ -33,13 +31,8 @@ export default function PlaygroundLocked() {
             <div className="course-meter-bar"><span style={{ width: `${pct}%` }} /></div>
             <span className="course-meter-text">{Math.min(bal, PRICES.playground)} / {PRICES.playground} XP</span>
           </div>
-          <BuyButton
-            cost={PRICES.playground}
-            disabledText={can ? undefined : `Need ${PRICES.playground - bal} more XP`}
-            onBuy={() => setBad(buyPlayground() !== "ok")}
-          />
-          {bad && <p className="panel-note bad">That did not work. Check your XP and try again.</p>}
-          {!can && <a className="btn primary" href={href()}>Go earn XP</a>}
+          <button className="btn primary" onClick={askPlayground}><Icon name="bolt" size={18} /> Unlock for {PRICES.playground} XP</button>
+          {!can && <a className="btn" href={href()}>Go earn XP</a>}
         </section>
       </main>
     </>

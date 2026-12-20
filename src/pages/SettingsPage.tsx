@@ -2,8 +2,9 @@ import { useState } from "react";
 import TopBar from "../components/TopBar";
 import ReminderEditor from "../components/ReminderEditor";
 import { href } from "../router";
-import { resetProgress, exportProgress, importProgress } from "../engine/progress";
+import { exportProgress, importProgress } from "../engine/progress";
 import { setSetting, useSettings } from "../engine/settings";
+import { confirmDialog } from "../engine/dialog";
 import { APP_BUILD, APP_VERSION, RELEASES_PAGE, checkForUpdate, type UpdateResult } from "../engine/update";
 
 const GOALS = [
@@ -18,7 +19,6 @@ export default function SettingsPage() {
   const [update, setUpdate] = useState<UpdateResult | "checking" | null>(null);
   const [backup, setBackup] = useState("");
   const [note, setNote] = useState("");
-  const [confirmReset, setConfirmReset] = useState(false);
 
   const check = async () => {
     setUpdate("checking");
@@ -59,9 +59,18 @@ export default function SettingsPage() {
           <label className="switch-row">
             <span>
               Code suggestions
-              <small className="muted block">Shows words you can tap above the keyboard while you type. Recommended to keep this off while you are learning, so you remember the words yourself.</small>
             </span>
-            <input type="checkbox" checked={s.suggestions} onChange={(e) => setSetting("suggestions", e.target.checked)} />
+            <input type="checkbox" checked={s.suggestions} onChange={(e) => {
+                if (!e.target.checked) return setSetting("suggestions", false);
+                confirmDialog({
+                  title: "Turn on code suggestions?",
+                  body: "Words you can tap will show above the keyboard while you type. It is best to keep this off while you are learning, so you remember the words yourself.",
+                  confirmLabel: "Turn on",
+                  cancelLabel: "Keep it off",
+                  emotion: "curious",
+                  onConfirm: () => setSetting("suggestions", true),
+                });
+              }} />
           </label>
         </section>
 
@@ -83,18 +92,6 @@ export default function SettingsPage() {
             <button className="btn" onClick={() => setNote(importProgress(backup) ? "Progress restored." : "That code does not look right.")}>Restore</button>
           </div>
           {note && <p className="panel-note">{note}</p>}
-          <hr className="rule" />
-          {confirmReset ? (
-            <>
-              <p className="panel-note bad">This erases all XP, streaks, badges and finished lessons.</p>
-              <div className="panel-row">
-                <button className="btn" onClick={() => setConfirmReset(false)}>Keep it</button>
-                <button className="btn danger" onClick={() => { resetProgress(); setConfirmReset(false); setNote("Progress erased."); }}>Erase</button>
-              </div>
-            </>
-          ) : (
-            <button className="btn" onClick={() => setConfirmReset(true)}>Reset progress</button>
-          )}
         </section>
 
         <section className="panel">

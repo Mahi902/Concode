@@ -14,6 +14,7 @@ import PlaygroundLocked from "./pages/PlaygroundLocked";
 import { useProgress } from "./engine/progress";
 import Celebrations from "./components/Celebrations";
 import TabBar from "./components/TabBar";
+import DialogHost from "./components/DialogHost";
 import { useSettings } from "./engine/settings";
 import { useEffect } from "react";
 
@@ -60,6 +61,7 @@ export default function App() {
       </div>
       {tabs && <TabBar active={a === "playground" || a === "inventory" || a === "settings" ? a : "home"} />}
       <Celebrations />
+      <DialogHost />
     </div>
   );
 }

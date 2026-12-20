@@ -7,6 +7,7 @@ import { CourseIcon } from "../components/Icon";
 import Icon from "../components/Icon";
 import GoalRing from "../components/GoalRing";
 import TopBar from "../components/TopBar";
+import CourseLogo from "../components/CourseLogo";
 import Conny from "../mascot/Conny";
 import type { Emotion } from "../mascot/emotions";
 import { lineFor } from "../mascot/lines";
@@ -85,17 +86,16 @@ export default function Home() {
             No courses yet. Add a folder in <code>content/courses/</code> with a <code>course.json</code> and it shows up here.
           </p>
         ) : (
-          <div className="course-list">
+          <div className="box-grid">
             {courses.map((c, i) => {
               const done = c.lessons.filter((l) => p.completed[lessonKey(c.id, l.id)]).length;
+              const pct = c.lessons.length ? Math.round((done / c.lessons.length) * 100) : 0;
               return (
-                <a key={c.id} className="course" href={href("course", c.id)} style={{ ["--accent" as string]: c.color, ["--i" as string]: i }}>
-                  <span className="course-icon"><CourseIcon icon={c.icon} /></span>
-                  <span className="course-text">
-                    <strong>{c.title}</strong>
-                    <span>{c.description}</span>
-                  </span>
-                  <span className="course-count">{done}/{c.lessons.length}</span>
+                <a key={c.id} className="box" href={href("course", c.id)} style={{ ["--accent" as string]: c.color, ["--i" as string]: i }}>
+                  <CourseLogo course={c} size={96} />
+                  <strong>{c.title}</strong>
+                  <small>{done} of {c.lessons.length} lessons</small>
+                  <span className="box-bar" aria-hidden="true"><span style={{ width: `${pct}%` }} /></span>
                 </a>
               );
             })}

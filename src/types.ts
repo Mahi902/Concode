@@ -10,6 +10,7 @@ export interface Course {
   description: string;
   icon: string; // built-in icon name (see src/components/Icon.tsx) or 1-2 letters. No emoji.
   color: string; // hex, used as the course accent
+  logo?: string; // optional picture for the course: a built-in dotted logo name ("python") or an image path in public/ ("logos/mine.png"). Without it, icon is used.
   order?: number; // sort position on the home screen (lower first)
   lessons: Lesson[]; // filled in by the loader from the lesson files
 }

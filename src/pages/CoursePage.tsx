@@ -1,3 +1,4 @@
+import CourseLogo from "../components/CourseLogo";
 import { getCourse } from "../content/loader";
 import { href } from "../router";
 import { lessonKey, unlockedCount, useProgress } from "../engine/progress";
@@ -62,7 +63,7 @@ export default function CoursePage({ courseId }: { courseId: string }) {
       <TopBar back={{ to: href(), label: "Courses" }} />
       <main className="page" style={{ ["--accent" as string]: course.color }}>
         <div className="course-head">
-          <span className="course-icon big"><CourseIcon icon={course.icon} size={40} /></span>
+          <CourseLogo course={course} size={84} />
           <div className="course-head-text">
             <h1 className="h1">{course.title}</h1>
             <p className="muted">{course.description}</p>

@@ -3,8 +3,9 @@ import TopBar from "../components/TopBar";
 import Conny from "../mascot/Conny";
 import Icon from "../components/Icon";
 import { createEnv, deleteEnv, templatesFor, useEnvs } from "../engine/playground";
-import BuyButton from "../components/BuyButton";
-import { MAX_ENVS, PRICES, balance, buyEnv, envAllowance, useProgress } from "../engine/progress";
+import { confirmDialog } from "../engine/dialog";
+import { askEnv } from "../engine/shop";
+import { envAllowance, useProgress } from "../engine/progress";
 import { playgroundById } from "../engine/playgrounds";
 import { go, href } from "../router";
 
@@ -22,34 +23,39 @@ export default function PlaygroundList({ lang }: { lang: string }) {
   const all = useEnvs();
   const info = playgroundById(lang);
   const envs = all.filter((e) => e.lang === lang);
-  const prog = useProgress();
-  const limit = envAllowance(prog);
-  const bal = balance(prog);
-  const full = all.length >= limit;
+  const limit = envAllowance(useProgress());
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState("");
   const [tpl, setTpl] = useState("hello");
-  const [confirm, setConfirm] = useState<string | null>(null);
-  const showForm = !full && (creating || envs.length === 0);
+  const showForm = creating || envs.length === 0;
+
+  // The button is always there. If every slot is used, Conny explains instead of the form opening.
+  const wantNew = () => {
+    if (all.length >= limit) askEnv({ full: true, onBought: () => setCreating(true) });
+    else setCreating(true);
+  };
 
   const create = () => {
     const id = createEnv(name, tpl, lang);
     if (id) go("playground", lang, id);
-    // null means the limit was reached; the page then shows the limit message instead of the form.
+    else askEnv({ full: true });
   };
+
+  const remove = (id: string, label: string) =>
+    confirmDialog({
+      title: `Delete "${label}"?`,
+      body: "The code in it will be gone for good. This cannot be undone.",
+      confirmLabel: "Delete",
+      danger: true,
+      emotion: "oops",
+      cancelLabel: "Keep it",
+      onConfirm: () => deleteEnv(id),
+    });
 
   return (
     <>
       <TopBar back={{ to: href("playground"), label: "Playground" }} />
       <main className="page">
-        <section className="hero pg-hero">
-          <Conny emotion="excited" size={96} />
-          <div className="hero-text">
-            <div className="greet">{info?.name ?? "Playground"} playground</div>
-            <div className="bubble">Write real {info?.name ?? "code"} and run it right here. No setup, and it works offline.</div>
-          </div>
-        </section>
-
         {showForm ? (
           <section className="panel pg-new">
             <h2 className="panel-title">New environment</h2>
@@ -73,44 +79,38 @@ export default function PlaygroundList({ lang }: { lang: string }) {
               <button className="btn primary" onClick={create}>Create and open</button>
             </div>
           </section>
-        ) : full ? (
-          <div className="pg-limit" role="alert">
-            <strong>All {limit} environments are in use</strong>
-            <p>Delete one to make room, or buy another for {PRICES.env} XP. You have {bal} XP.</p>
-            {limit < MAX_ENVS && (
-              <BuyButton cost={PRICES.env} disabledText={bal < PRICES.env ? `Need ${PRICES.env} XP` : undefined} onBuy={() => buyEnv()} />
-            )}
-          </div>
         ) : (
-          <button className="btn primary pg-add" onClick={() => setCreating(true)}>
-            <Icon name="code" size={22} /> New environment
-          </button>
-        )}
+          <>
+            <section className="hero pg-hero">
+              <Conny emotion="excited" size={96} />
+              <div className="hero-text">
+                <div className="bubble">Write real {info?.name ?? "code"} and run it right here. No setup, and it works offline.</div>
+              </div>
+            </section>
 
-        <p className="muted small pg-count">{all.length} of {limit} environments used</p>
-        {envs.length > 0 && <h2 className="panel-title pg-title">Your environments</h2>}
-        <div className="pg-list">
-          {envs.map((e, i) => (
-            <article key={e.id} className="pg-card" style={{ ["--i" as string]: i }}>
-              <a className="pg-open" href={href("playground", lang, e.id)}>
-                <span className="pg-icon"><Icon name="code" size={26} /></span>
-                <span className="pg-text">
-                  <strong>{e.name}</strong>
-                  <code>{e.code.split("\n").find((l) => l.trim() && !l.trim().startsWith("#")) ?? "Empty"}</code>
-                  <small>Edited {ago(e.updated)}</small>
-                </span>
-              </a>
-              {confirm === e.id ? (
-                <span className="pg-confirm">
-                  <button className="btn" onClick={() => setConfirm(null)}>Keep</button>
-                  <button className="btn danger" onClick={() => (deleteEnv(e.id), setConfirm(null))}>Delete</button>
-                </span>
-              ) : (
-                <button className="pg-del" aria-label={`Delete ${e.name}`} onClick={() => setConfirm(e.id)}><Icon name="close" size={18} /></button>
-              )}
-            </article>
-          ))}
-        </div>
+            <button className="btn primary pg-add" onClick={wantNew}>
+              <Icon name="code" size={22} /> New environment
+            </button>
+
+            <p className="muted small pg-count">{all.length} of {limit} environments used</p>
+            <h2 className="panel-title pg-title">Your environments</h2>
+            <div className="pg-list">
+              {envs.map((e, i) => (
+                <article key={e.id} className="pg-card" style={{ ["--i" as string]: i }}>
+                  <a className="pg-open" href={href("playground", lang, e.id)}>
+                    <span className="pg-icon"><Icon name="code" size={26} /></span>
+                    <span className="pg-text">
+                      <strong>{e.name}</strong>
+                      <code>{e.code.split("\n").find((l) => l.trim() && !l.trim().startsWith("#")) ?? "Empty"}</code>
+                      <small>Edited {ago(e.updated)}</small>
+                    </span>
+                  </a>
+                  <button className="pg-del" aria-label={`Delete ${e.name}`} onClick={() => remove(e.id, e.name)}><Icon name="close" size={18} /></button>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
       </main>
     </>
   );

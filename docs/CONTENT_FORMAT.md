@@ -48,4 +48,6 @@ The canonical definitions are in `src/types.ts`. A full working example is `cont
 
 `icon` is a built-in icon name or 1-2 letters of plain text (for example `"Py"`). **Emoji are not allowed** and `npm run validate` fails on them.
 
+A course can also have an optional `"logo"`, the picture shown on its box and page. Use the name of a built-in dotted logo (for example `"python"`), or the path of an image inside `public/` (for example `"logos/my-course.png"`). To add a new built-in logo, add a row in `src/components/CourseLogo.tsx`. With no `logo`, the `icon` on a coloured tile is used.
+
 Built-in names: flame, bolt, check, close, back, star, code, puzzle, flask, book, rocket, trophy, globe. Add more in `src/components/Icon.tsx`.

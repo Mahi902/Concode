@@ -1,41 +1,18 @@
-import { useState } from "react";
 import Icon from "./Icon";
-import BuyButton from "./BuyButton";
-import {
-  FREE_ENVS, MAX_ENVS, PRICES, balance, buyEnv, buyPlayground, buyShield, envAllowance, shieldWait, useProgress,
-  type BuyResult,
-} from "../engine/progress";
+import { FREE_ENVS, PRICES, envAllowance, useProgress } from "../engine/progress";
 import { useEnvs } from "../engine/playground";
-
-const WORDS: Record<BuyResult, string> = {
-  ok: "",
-  poor: "Not enough XP yet. Finish a lesson to earn more.",
-  wait: "You can only buy one streak protection a week.",
-  owned: "You already have that.",
-  locked: "Unlock the Playground first.",
-  max: "You have the most environments there can be.",
-};
+import { askEnv, askPlayground, askShield } from "../engine/shop";
 
 /** The shop in the Inventory: streak protection, the Playground, and extra environments. */
 export default function Store() {
   const p = useProgress();
   const envs = useEnvs();
-  const [note, setNote] = useState<{ good: boolean; text: string } | null>(null);
-  const bal = balance(p);
-  const wait = shieldWait(p);
   const limit = envAllowance(p);
 
-  const run = (buy: () => BuyResult, thanks: string) => {
-    const r = buy();
-    setNote(r === "ok" ? { good: true, text: thanks } : { good: false, text: WORDS[r] });
-  };
+  const price = (xp: number) => <><Icon name="bolt" size={16} /> {xp} XP</>;
 
   return (
     <section className="store" aria-label="Store">
-      <div className="store-head">
-        <h2 className="panel-title">Spend your XP</h2>
-        <span className="store-bal"><Icon name="bolt" size={18} /> {bal} XP to spend</span>
-      </div>
       <p className="muted small">Spending XP never lowers your level, and badges you have earned stay yours.</p>
 
       <article className="store-item">
@@ -44,11 +21,7 @@ export default function Store() {
           <strong>Streak protection</strong>
           <span>Covers one missed day so your streak survives. You have {p.shields}. One purchase a week.</span>
         </div>
-        <BuyButton
-          cost={PRICES.shield}
-          disabledText={wait > 0 ? `In ${wait} ${wait === 1 ? "day" : "days"}` : bal < PRICES.shield ? `Need ${PRICES.shield} XP` : undefined}
-          onBuy={() => run(buyShield, "Streak protection added. It shows next to your streak.")}
-        />
+        <button className="btn primary buy" onClick={askShield}>{price(PRICES.shield)}</button>
       </article>
 
       <article className="store-item">
@@ -60,11 +33,7 @@ export default function Store() {
         {p.playground ? (
           <span className="store-owned"><Icon name="check" size={16} /> Owned</span>
         ) : (
-          <BuyButton
-            cost={PRICES.playground}
-            disabledText={bal < PRICES.playground ? `Need ${PRICES.playground} XP` : undefined}
-            onBuy={() => run(buyPlayground, `Playground unlocked with ${FREE_ENVS} environments.`)}
-          />
+          <button className="btn primary buy" onClick={askPlayground}>{price(PRICES.playground)}</button>
         )}
       </article>
 
@@ -74,14 +43,8 @@ export default function Store() {
           <strong>Extra environment</strong>
           <span>{p.playground ? `One more place for your programs. You have room for ${limit}.` : "Unlock the Playground first."}</span>
         </div>
-        <BuyButton
-          cost={PRICES.env}
-          disabledText={!p.playground ? "Locked" : limit >= MAX_ENVS ? "Maximum" : bal < PRICES.env ? `Need ${PRICES.env} XP` : undefined}
-          onBuy={() => run(buyEnv, "Extra environment added.")}
-        />
+        <button className="btn primary buy" onClick={() => askEnv()}>{price(PRICES.env)}</button>
       </article>
-
-      {note && <p className={`panel-note ${note.good ? "good" : "bad"}`} role="status">{note.text}</p>}
     </section>
   );
 }

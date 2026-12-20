@@ -2,6 +2,7 @@
   "title": "Python",
   "description": "Start from zero. No experience needed.",
   "icon": "Py",
+  "logo": "python",
   "color": "#3776AB",
   "order": 1
 }

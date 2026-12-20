@@ -906,3 +906,28 @@ body { background-image: none; }
   .choice:not(.picked):not(.right):not(.wrong):hover { border-color: var(--line); background: var(--surface); }
   .course:hover, .lesson:hover { border-color: var(--line); }
 }
+
+/* ===== Part 32: dots back, boxes, dialogs ===== */
+body { background-image: none; }
+.app-scroll { background: radial-gradient(color-mix(in srgb, var(--fox) 15%, transparent) 2px, transparent 2.5px) 0 0 / 28px 28px; background-attachment: local; }
+
+.box-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.box { aspect-ratio: 1 / 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; background: var(--surface); border: 1.5px solid var(--line); border-radius: 26px; box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--ink) 45%, transparent); transition: transform .1s; animation: cardin .4s var(--pop) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+.box:active { transform: scale(.97); }
+.box .course-icon, .box .course-logo { margin-bottom: 6px; }
+.box strong { font: 800 1.25rem/1.15 var(--display); }
+.box small { color: var(--muted); font-weight: 700; font-size: .85rem; }
+.box-bar { width: 70%; height: 8px; margin-top: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.box-bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent, var(--fox)); }
+.course-logo { display: inline-grid; place-items: center; flex: none; }
+.course-logo img { object-fit: contain; border-radius: 18px; }
+.course-head .course-logo { margin-right: 4px; }
+
+.dialog { padding-top: 16px; }
+.dialog-body { margin: 0; line-height: 1.4; }
+.dialog .modal-actions { width: 100%; margin-top: 10px; }
+.dialog .modal-actions .btn { flex: 1 1 130px; }
+.pg-add { width: 100%; margin-top: 14px; }
+.dialog .modal-actions { flex-direction: column-reverse; gap: 8px; }
+.dialog .modal-actions .btn { flex: none; width: 100%; padding: 12px 18px; }
+.dialog .modal-title { font-size: 1.6rem; }
