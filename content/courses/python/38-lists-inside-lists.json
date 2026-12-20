@@ -1,0 +1,28 @@
+{
+  "title": "Lists inside lists",
+  "description": "Store grids and game boards using lists inside lists.",
+  "icon": "puzzle",
+  "xp": 130,
+  "steps": [
+    { "type": "info", "title": "Building a grid", "body": "In lesson 13, you stored items in a single list. What if you want rows and columns, like a tic tac toe board or a treasure map?" },
+    { "type": "info", "body": "You can put smaller lists inside one big list! Think of an egg carton with rows of spots.", "code": "grid = [\n    [1, 2, 3],\n    [4, 5, 6]\n]\nprint(grid[0])" },
+    { "type": "info", "body": "grid[0] grabs the first whole row: [1, 2, 3]. To pick one spot inside that row, add a second index: grid[0][1] gives 2!" },
+    { "type": "mcq", "prompt": "In grid = [[1, 2, 3], [4, 5, 6]], what does grid[1][0] show?", "code": "grid = [\n    [1, 2, 3],\n    [4, 5, 6]\n]\nprint(grid[1][0])", "options": ["1", "2", "4", "5"], "answer": 2, "explanation": "grid[1] is the second row [4, 5, 6], and spot 0 in that row is 4." },
+    { "type": "mcq", "prompt": "What does grid[0][2] show for the same grid?", "options": ["3", "2", "6", "1"], "answer": 0 },
+    { "type": "truefalse", "prompt": "In grid[row][col], the first number picks the row and the second picks the column.", "answer": true },
+    { "type": "fill", "prompt": "Pick the number 6 from grid (row 1, spot 2). Type the missing number.", "code": "grid = [[1, 2, 3], [4, 5, 6]]\nprint(grid[1][___])", "answers": ["2"] },
+    { "type": "info", "title": "Changing one spot", "body": "Just like in lesson 18, you can change any spot in a grid using both index numbers and =.", "code": "board = [[\"X\", \"O\"], [\"O\", \"X\"]]\nboard[0][1] = \"X\"\nprint(board[0])" },
+    { "type": "mcq", "prompt": "What does print(board[0]) show at the end of that code?", "code": "board = [[\"X\", \"O\"], [\"O\", \"X\"]]\nboard[0][1] = \"X\"\nprint(board[0])", "options": ["['X', 'O']", "['X', 'X']", "['O', 'X']", "Error"], "answer": 1 },
+    { "type": "truefalse", "prompt": "len(grid) tells you how many rows are in grid.", "answer": true },
+    { "type": "order", "prompt": "Build the expression that gets row 0, spot 2 of map_grid.", "tokens": ["map_grid", "[0]", "[2]"], "distractors": ["(0)"] },
+    { "type": "info", "title": "Looping through a grid", "body": "Remember loops inside loops from lesson 29? An outer loop goes through each row, and an inner loop goes through each item in that row!", "code": "grid = [[1, 2], [3, 4]]\nfor row in grid:\n    for item in row:\n        print(item)" },
+    { "type": "mcq", "prompt": "How many numbers does the nested loop above print?", "code": "grid = [[1, 2], [3, 4]]\nfor row in grid:\n    for item in row:\n        print(item)", "options": ["2", "1", "3", "4"], "answer": 3 },
+    { "type": "fill", "prompt": "Loop over each item inside row. Type the missing word.", "code": "for row in grid:\n    for cell in ___:\n        print(cell)", "answers": ["row"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "matrix = [[10, 20], [30, 40]]\nprint(matrix[1][1] + matrix[0][0])", "options": ["50", "40", "30", "60"], "answer": 0, "explanation": "matrix[1][1] is 40 and matrix[0][0] is 10, so 40 + 10 = 50." },
+    { "type": "mcq", "prompt": "What does len([[1, 2, 3], [4, 5, 6]]) give?", "options": ["6", "3", "2", "1"], "answer": 2, "explanation": "The outer list has 2 inner lists (2 rows)." },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "grid = [[\"a\", \"b\"], [\"c\", \"d\"]]\nprint(grid[-1][-1])", "options": ["a", "d", "b", "c"], "answer": 1, "explanation": "-1 picks the last row [\"c\", \"d\"], and -1 picks its last item \"d\"." },
+    { "type": "mcq", "prompt": "How do we get the first item of the second row in grid?", "options": ["grid[0][1]", "grid[2][1]", "grid[1][1]", "grid[1][0]"], "answer": 3 },
+    { "type": "mcq", "prompt": "What does sum(grid[0]) show for grid = [[2, 3], [5, 5]]?", "options": ["5", "10", "15", "Error"], "answer": 0 },
+    { "type": "info", "title": "Lesson complete", "body": "Fantastic! You can now build, read, and loop through 2D grids. Next, we start a new unit on saving and reading files!" }
+  ]
+}
