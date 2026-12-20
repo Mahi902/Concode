@@ -18,7 +18,7 @@ class_name = "ExamRoom"
 tag = "v1"
 new_sqlite_classes = ["ExamRoom"]
 
-# DATABASE_ID_PLACEHOLDER is replaced by scripts/bootstrap-d1.mjs when the workflow deploys.
+# The id below is a stand-in. scripts/bootstrap-d1.mjs writes the real id here when the workflow deploys.
 [[d1_databases]]
 binding = "DB"
 database_name = "concode-cert"

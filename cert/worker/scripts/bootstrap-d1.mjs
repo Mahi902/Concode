@@ -25,6 +25,9 @@ if (!id) {
 if (!id) { console.error("Could not find or create the D1 database."); process.exit(1); }
 
 const toml = readFileSync("wrangler.toml", "utf8");
-if (!toml.includes("DATABASE_ID_PLACEHOLDER")) { console.log("wrangler.toml already has a database id."); process.exit(0); }
-writeFileSync("wrangler.toml", toml.replace("DATABASE_ID_PLACEHOLDER", id));
+const line = /database_id\s*=\s*"[^"]*"/;
+if (!line.test(toml)) { console.error("wrangler.toml has no database_id line."); process.exit(1); }
+const updated = toml.replace(line, `database_id = "${id}"`);
+if (!updated.includes(`database_id = "${id}"`)) { console.error("Could not write the database id."); process.exit(1); }
+writeFileSync("wrangler.toml", updated);
 console.log(`D1 database ${NAME} is ${id}`);
