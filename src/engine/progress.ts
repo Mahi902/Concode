@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { earnedIds, type Stats } from "./badges";
+import { earnedIds, MASTER_LESSON, type Stats } from "./badges";
 
 export interface LessonRecord {
   bestAccuracy: number; // 0..1
@@ -135,6 +135,7 @@ const statsOf = (p: Progress): Stats => ({
   longestStreak: p.longestStreak,
   lessons: Object.keys(p.completed).length,
   perfect: Object.values(p.completed).filter((r) => r.bestAccuracy >= 1).length,
+  pythonMaster: p.completed[MASTER_LESSON] ? 1 : 0,
 });
 
 export function completeLesson(courseId: string, lessonId: string, xp: number, accuracy: number) {

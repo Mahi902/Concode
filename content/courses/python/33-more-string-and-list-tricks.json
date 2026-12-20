@@ -17,7 +17,7 @@
     { "type": "mcq", "prompt": "What does print(last) show in the code above?", "code": "nums = [10, 20, 30]\nlast = nums.pop()\nprint(last)", "options": ["10", "20", "[10, 20]", "30"], "answer": 3 },
     { "type": "truefalse", "prompt": "pets.pop(0) removes and returns the first item in pets.", "answer": true },
     { "type": "fill", "prompt": "Put \"red\" at spot 0 of colors. Type the missing word.", "code": "colors = [\"blue\"]\ncolors.___(0, \"red\")", "answers": ["insert"], "caseSensitive": true },
-    { "type": "order", "prompt": "Build the line that removes the last item of bag.", "tokens": ["bag.pop()"], "distractors": ["bag.insert()", "bag.remove()"] },
+    { "type": "order", "prompt": "Build the line that removes the last item of bag and keeps it in item.", "tokens": ["item", "=", "bag.pop()"], "distractors": ["bag.insert()", "bag.remove()"] },
     { "type": "info", "title": "Finding a spot", "body": "Want to know which spot number an item sits at? Use .index(item) on a list, or .find(text) on a string!", "code": "pets = [\"cat\", \"dog\", \"fish\"]\nprint(pets.index(\"dog\"))" },
     { "type": "mcq", "prompt": "What does pets.index(\"dog\") show for [\"cat\", \"dog\", \"fish\"]?", "options": ["2", "1", "0", "dog"], "answer": 1 },
     { "type": "mcq", "prompt": "What does \"hello\".find(\"e\") show?", "options": ["2", "0", "1", "-1"], "answer": 2, "explanation": "h is at spot 0, so e is at spot 1." },

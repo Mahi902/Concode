@@ -4,10 +4,10 @@ import BadgeArt from "../components/BadgeArt";
 import CountUp from "../components/CountUp";
 import Icon from "../components/Icon";
 import Store from "../components/Store";
-import { BADGES, GROUP_TITLES, levelInfo, type BadgeGroup, type Stats } from "../engine/badges";
+import { BADGES, GROUP_TITLES, MASTER_LESSON, levelInfo, type BadgeGroup, type Stats } from "../engine/badges";
 import { liveStreak, useProgress } from "../engine/progress";
 
-const GROUPS: BadgeGroup[] = ["xp", "streak", "lessons"];
+const GROUPS: BadgeGroup[] = ["xp", "streak", "lessons", "master"];
 
 export default function Inventory() {
   const p = useProgress();
@@ -18,6 +18,7 @@ export default function Inventory() {
     longestStreak: p.longestStreak,
     lessons: Object.keys(p.completed).length,
     perfect: Object.values(p.completed).filter((r) => r.bestAccuracy >= 1).length,
+    pythonMaster: p.completed[MASTER_LESSON] ? 1 : 0,
   };
   const earned = BADGES.filter((b) => p.badges[b.id]).length;
 

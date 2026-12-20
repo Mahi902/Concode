@@ -1,7 +1,7 @@
 {
   "title": "Python grand finale",
   "description": "Review everything from lessons 1 to 49 and build the ultimate Star Quest RPG.",
-  "icon": "trophy",
+  "icon": "crown",
   "unit": "The Grand Finale",
   "xp": 500,
   "steps": [
@@ -132,7 +132,7 @@
     { "type": "order", "prompt": "Roll random monster damage between 4 and 8.", "tokens": ["dmg", "=", "randint(4, 8)"], "distractors": ["range(4, 8)"] },
     { "type": "order", "prompt": "Call hero.take_hit with dmg.", "tokens": ["hero.take_hit(", "dmg", ")"], "distractors": ["self,"] },
     { "type": "order", "prompt": "Check if hero is no longer alive using not.", "tokens": ["if", "not hero.is_alive()", ":"], "distractors": ["!"] },
-    { "type": "order", "prompt": "Break out of the loop when defeated or at portal.", "tokens": ["break"], "distractors": ["continue"] },
+    { "type": "order", "prompt": "Break out of the loop when the hero reaches the portal.", "tokens": ["if room == \"portal\":", "break"], "distractors": ["continue"] },
     { "type": "order", "prompt": "Read and clean the player's move input.", "tokens": ["cmd", "=", "input(\"Move: \").strip().lower()"], "distractors": [".upper()"] },
     { "type": "order", "prompt": "Check if cmd is in the dirs tuple.", "tokens": ["if", "cmd in dirs", ":"], "distractors": ["dirs in cmd"] },
     { "type": "order", "prompt": "Move right if cmd is \"right\" and pos[\"col\"] < 1.", "tokens": ["if", "cmd == \"right\" and pos[\"col\"] < 1:", "pos[\"col\"] += 1"], "distractors": ["or"] },
@@ -206,6 +206,6 @@
     { "type": "order", "prompt": "Assemble the room event check that awards a star or deals monster damage.", "tokens": ["if room == \"star\":", "hero.stars += 1", "elif room == \"monster\":", "hero.take_hit(randint(4, 8))"], "distractors": ["else:"] },
     { "type": "info", "title": "Part 4: Saving and final report", "body": "When the quest ends, we write f\"{hero.name}:{hero.stars}\" to star_save.txt inside try / except and print the final summary!", "code": "try:\n    with open(\"star_save.txt\", \"w\") as f:\n        f.write(f\"{hero.name}:{hero.stars}\")\nexcept:\n    print(\"Could not save\")" },
     { "type": "fill", "prompt": "Complete the final victory print line for Star Quest. Type the missing word.", "code": "print(f\"{hero.name} finished with {hero.stars} ___!\")", "answers": ["stars"], "caseSensitive": true },
-    { "type": "info", "title": "Lesson complete", "body": "CONGRATULATIONS! You finished all 50 lessons and built Star Quest from scratch! You are now a real Python coder ready to build anything you imagine!" }
+    { "type": "info", "title": "Lesson complete", "body": "CONGRATULATIONS! You finished all 50 lessons and built Star Quest from scratch! You have earned the Python Master badge, the highest badge in Concode. You are now a real Python coder ready to build anything you imagine!" }
   ]
 }

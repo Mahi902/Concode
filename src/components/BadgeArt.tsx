@@ -7,6 +7,7 @@ const TIERS: Record<Tier, [string, string, string]> = {
   silver: ["#f1f4fb", "#9aa6c2", "#6f7b98"],
   gold: ["#ffe27a", "#f0a000", "#b97300"],
   diamond: ["#a6f0ff", "#6a7bff", "#4a3fd0"],
+  master: ["#ffe27a", "#d63bd0", "#5b1fa8"], // royal: gold into violet, the top tier
 };
 
 interface Props {

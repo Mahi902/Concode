@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getCourse, getLesson } from "../content/loader";
 import { go, href } from "../router";
+import { MASTER_LESSON } from "../engine/badges";
 import { completeLesson, liveStreak, unlockedCount, useProgress, xpToday } from "../engine/progress";
 import { useSettings } from "../engine/settings";
 import CountUp from "../components/CountUp";
@@ -108,6 +109,12 @@ function Player({ courseId, lessonId }: { courseId: string; lessonId: string }) 
           <div className="win-card goal-win" style={{ ["--d" as string]: "250ms" }}>
             <span className="win-icon"><Icon name="target" size={30} /></span>
             <span><strong>Daily goal reached</strong><small>{dailyGoal} XP done for today.</small></span>
+          </div>
+        )}
+        {saved.current && `${courseId}/${lessonId}` === MASTER_LESSON && (
+          <div className="win-card goal-win" style={{ ["--d" as string]: "400ms" }}>
+            <span className="win-icon"><Icon name="crown" size={30} /></span>
+            <span><strong>Python Master</strong><small>You finished the whole Python course. The highest badge is yours.</small></span>
           </div>
         )}
         <button className="btn primary" onClick={exit}>Continue</button>

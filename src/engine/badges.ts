@@ -2,8 +2,8 @@
  * Badge catalogue. Add a row to BADGES and it shows up in the inventory and is
  * awarded automatically. No emoji: `icon` is a built-in icon name from components/Icon.tsx.
  */
-export type Tier = "bronze" | "silver" | "gold" | "diamond";
-export type BadgeGroup = "xp" | "streak" | "lessons";
+export type Tier = "bronze" | "silver" | "gold" | "diamond" | "master";
+export type BadgeGroup = "xp" | "streak" | "lessons" | "master";
 
 /** Everything a badge can be measured against. */
 export interface Stats {
@@ -11,7 +11,11 @@ export interface Stats {
   longestStreak: number;
   lessons: number; // lessons finished at least once
   perfect: number; // lessons finished with every answer right
+  pythonMaster: number; // 1 once the final Python lesson (the crown) is finished
 }
+
+/** The last lesson of the Python course. Finishing it earns the Python Master badge. */
+export const MASTER_LESSON = "python/50-python-grand-finale";
 
 export interface BadgeDef {
   id: string;
@@ -51,12 +55,16 @@ export const BADGES: BadgeDef[] = [
   { id: "lessons-25", name: "Course Climber", how: "Finish 25 lessons", tier: "gold", icon: "trophy", group: "lessons", target: 25, value: (s) => s.lessons },
   { id: "perfect-1", name: "Flawless", how: "Finish a lesson with every answer right", tier: "bronze", icon: "star", group: "lessons", target: 1, value: (s) => s.perfect },
   { id: "perfect-10", name: "Sharpshooter", how: "Get 10 lessons completely right", tier: "silver", icon: "target", group: "lessons", target: 10, value: (s) => s.perfect },
+
+  // The highest badge in the app. Tier "master" sits above diamond.
+  { id: "python-master", name: "Python Master", how: "Finish the crown lesson, the last lesson of the Python course", tier: "master", icon: "crown", group: "master", target: 1, value: (s) => s.pythonMaster },
 ];
 
 export const GROUP_TITLES: Record<BadgeGroup, string> = {
   xp: "XP badges",
   streak: "Streak badges",
   lessons: "Learning badges",
+  master: "Master badge",
 };
 
 export const badgeById = (id: string) => BADGES.find((b) => b.id === id);
