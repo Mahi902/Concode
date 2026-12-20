@@ -1,0 +1,28 @@
+{
+  "title": "Neat formatting and chains",
+  "description": "Control print separators, line endings, title case, and chained tests.",
+  "icon": "code",
+  "xp": 150,
+  "steps": [
+    { "type": "info", "title": "Controlling print", "body": "In lesson 5, print(\"a\", \"b\") put a space between items, and every print started a new line. You can customize both!" },
+    { "type": "info", "body": "Add sep=\"-\" inside print() to change the separator between items, or end=\" \" to stay on the same line instead of jumping down!", "code": "print(\"2026\", \"12\", \"20\", sep=\"-\")\nprint(\"Loading\", end=\"...\")\nprint(\"Done!\")" },
+    { "type": "info", "body": "When it runs, line 1 shows 2026-12-20, and line 2 shows Loading...Done! all on one line!" },
+    { "type": "mcq", "prompt": "What does print(\"a\", \"b\", \"c\", sep=\":\") show?", "options": ["a b c", "a:b:c", "abc:", "Error"], "answer": 1 },
+    { "type": "mcq", "prompt": "What does print(\"Hi\", end=\"!\"); print(\"Bye\") show?", "code": "print(\"Hi\", end=\"!\")\nprint(\"Bye\")", "options": ["Hi then Bye on two lines", "Hi Bye", "Hi!Bye", "Error"], "answer": 2, "explanation": "end=\"!\" replaces the normal newline with ! so Bye prints right next to it." },
+    { "type": "truefalse", "prompt": "By default, print() puts a space between comma separated items.", "answer": true },
+    { "type": "fill", "prompt": "Join the printed words with a star * between them. Type the missing word.", "code": "print(\"go\", \"team\", ___=\"*\")", "answers": ["sep"], "caseSensitive": true },
+    { "type": "info", "title": "Title case and text += ", "body": "In lesson 8, you used .upper() and .lower(). Use .title() to capitalize the first letter of EVERY word, and += to add text onto a string!", "code": "msg = \"hello\"\nmsg += \" world\"\nprint(msg.title())" },
+    { "type": "mcq", "prompt": "What does print(msg.title()) show in the code above?", "code": "msg = \"hello\"\nmsg += \" world\"\nprint(msg.title())", "options": ["HELLO WORLD", "hello world", "Hello world", "Hello World"], "answer": 3 },
+    { "type": "truefalse", "prompt": "word += \"!\" adds \"!\" onto the end of word.", "answer": true },
+    { "type": "info", "title": "Chained comparisons and <=", "body": "In lesson 12, you wrote age >= 7 and age <= 12. Remember <= means smaller than or equal to! Python lets you chain both into one clean test: 7 <= age <= 12!", "code": "age = 10\nprint(7 <= age <= 12)" },
+    { "type": "mcq", "prompt": "What does 1 < 5 < 10 give?", "options": ["True", "False", "5", "Error"], "answer": 0 },
+    { "type": "mcq", "prompt": "What does 5 <= 5 give?", "options": ["False", "True", "Error", "5"], "answer": 1, "explanation": "<= means smaller than OR equal to, so 5 <= 5 is True." },
+    { "type": "order", "prompt": "Build the chained test checking if x is between 1 and 10.", "tokens": ["1", "<=", "x", "<=", "10"], "distractors": ["and"] },
+    { "type": "fill", "prompt": "Keep the next print on the same line with no space. Type the missing word.", "code": "print(\"A\", ___=\"\")\nprint(\"B\")", "answers": ["end"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does \"python is fun\".title() give?", "options": ["PYTHON IS FUN", "python is fun", "Python Is Fun", "Python is fun"], "answer": 2 },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "s = \"ha\"\ns += \"ha\"\nprint(s, len(s), sep=\"-\")", "options": ["ha-2", "haha 4", "Error", "haha-4"], "answer": 3 },
+    { "type": "mcq", "prompt": "What does 10 <= 8 <= 20 give?", "options": ["False", "True", "8", "Error"], "answer": 0 },
+    { "type": "mcq", "prompt": "Which print setting changes what is printed at the very end instead of a new line?", "options": ["sep", "end", "stop", "last"], "answer": 1 },
+    { "type": "info", "title": "Lesson complete", "body": "Great job! You learned sep, end, .title(), += on text, <=, and chained comparisons. Next, we will explore functions calling themselves (recursion)!" }
+  ]
+}
