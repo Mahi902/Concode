@@ -1,0 +1,28 @@
+{
+  "title": "Split and join",
+  "description": "Turn sentences into lists of words and back again.",
+  "icon": "puzzle",
+  "xp": 110,
+  "steps": [
+    { "type": "info", "title": "Words in a sentence", "body": "In lesson 17, you looped through a string letter by letter. What if you want to look at a sentence word by word instead?" },
+    { "type": "info", "body": "Think of a sentence like beads on a string with spaces between them. The .split() trick cuts the string at every space and makes a list of words!", "code": "line = \"I like cats\"\nwords = line.split()\nprint(words)" },
+    { "type": "info", "body": "When it runs, the screen shows: ['I', 'like', 'cats']. Now words is a real list, just like in lesson 13!" },
+    { "type": "mcq", "prompt": "What does \"red blue green\".split() give?", "options": ["['red', 'blue', 'green']", "'redbluegreen'", "['r', 'e', 'd']", "3"], "answer": 0 },
+    { "type": "mcq", "prompt": "How many items are in \"one two three four\".split()?", "options": ["19", "1", "4", "3"], "answer": 2, "explanation": "There are 4 words separated by spaces, so the list has 4 items." },
+    { "type": "truefalse", "prompt": ".split() turns a string into a list.", "answer": true },
+    { "type": "info", "title": "Splitting on a comma", "body": "You can also pass a character inside .split(\",\") to cut at commas instead of spaces.", "code": "data = \"cat,dog,fish\"\npets = data.split(\",\")\nprint(pets[1])" },
+    { "type": "mcq", "prompt": "What does the code above print?", "code": "data = \"cat,dog,fish\"\npets = data.split(\",\")\nprint(pets[1])", "options": ["cat", "dog", "fish", "cat,dog,fish"], "answer": 1, "explanation": "Remember counting starts at 0, so pets[1] is dog." },
+    { "type": "fill", "prompt": "Cut the sentence into a list of words. Type the missing word.", "code": "msg = \"go team go\"\nparts = msg.___()", "answers": ["split"], "caseSensitive": true },
+    { "type": "info", "title": "Gluing a list back together", "body": "What if you have a list of words and want one string again? Use \" \".join(list). The text before .join is the glue placed between items!", "code": "words = [\"I\", \"like\", \"cats\"]\nsentence = \" \".join(words)\nprint(sentence)" },
+    { "type": "info", "body": "With \" \" as the glue, the screen shows: I like cats. If you use \"-\" as the glue, \"-\".join(words) gives: I-like-cats" },
+    { "type": "mcq", "prompt": "What does \"-\".join([\"a\", \"b\", \"c\"]) give?", "options": ["['a-b-c']", "a b c", "abc", "a-b-c"], "answer": 3 },
+    { "type": "truefalse", "prompt": "In \" \".join(words), the list goes inside the round brackets.", "answer": true },
+    { "type": "order", "prompt": "Build the line that joins words with a space.", "tokens": ["line", "=", "\" \".join(words)"], "distractors": ["words.join()"] },
+    { "type": "info", "title": "Looping over words", "body": "Because .split() makes a list, you can use a for loop to check each word one by one!", "code": "msg = \"big red dog\"\nfor word in msg.split():\n    print(word.upper())" },
+    { "type": "mcq", "prompt": "What is the last line printed by the code above?", "code": "msg = \"big red dog\"\nfor word in msg.split():\n    print(word.upper())", "options": ["DOG", "dog", "BIG RED DOG", "g"], "answer": 0 },
+    { "type": "fill", "prompt": "Glue the list together with a comma. Type the missing word.", "code": "items = [\"pen\", \"book\"]\nprint(\",\".___(items))", "answers": ["join"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does \"\".join([\"c\", \"a\", \"t\"]) give?", "options": ["c a t", "cat", "['cat']", "Error"], "answer": 1, "explanation": "Empty quotes \"\" mean no space between the letters, so they join into cat." },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "text = \"apple banana apple\"\ncount = 0\nfor w in text.split():\n    if w == \"apple\":\n        count += 1\nprint(count)", "options": ["1", "3", "2", "0"], "answer": 2 },
+    { "type": "info", "title": "Lesson complete", "body": "You finished 25 lessons! You learned .split() and .join() to switch between text and lists. Next, we will learn a new way to store labeled data!" }
+  ]
+}
