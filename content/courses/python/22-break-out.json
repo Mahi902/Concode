@@ -1,0 +1,28 @@
+{
+  "title": "Break out",
+  "description": "Stop a loop early or skip a round.",
+  "icon": "bolt",
+  "xp": 100,
+  "steps": [
+    { "type": "info", "title": "Leaving early", "body": "In lessons 14 and 16, loops kept running until the list ended or the question turned False. What if you find what you want right away?" },
+    { "type": "info", "body": "Imagine searching a toy box for your red ball. Once you find it on top, you stop digging! In Python, the word break stops a loop right away." },
+    { "type": "info", "body": "When Python hits break, it jumps straight out of the loop. When this runs, it shows: cat", "code": "pets = [\"cat\", \"dog\", \"fish\"]\nfor pet in pets:\n    print(pet)\n    if pet == \"cat\":\n        break" },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "for n in [1, 2, 3, 4]:\n    if n == 3:\n        break\n    print(n)", "options": ["1 then 2", "1, 2, 3", "1, 2, 3, 4", "3"], "answer": 0, "explanation": "In round 3, n is 3, so break runs before print(n)." },
+    { "type": "truefalse", "prompt": "The word break stops the whole loop immediately.", "answer": true },
+    { "type": "info", "title": "Skipping one round", "body": "Sometimes you do not want to stop the whole loop. You just want to skip one item, like skipping a broken crayon." },
+    { "type": "info", "body": "The word continue skips the rest of the current round and jumps to the next round. Here, it skips 2 and shows: 1 then 3", "code": "for n in [1, 2, 3]:\n    if n == 2:\n        continue\n    print(n)" },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "for pet in [\"cat\", \"dog\", \"fish\"]:\n    if pet == \"dog\":\n        continue\n    print(pet)", "options": ["dog", "cat then dog", "cat then fish", "cat, dog, fish"], "answer": 2, "explanation": "continue skips dog and moves on to fish." },
+    { "type": "mcq", "prompt": "What is the difference between break and continue?", "options": ["break skips one round, continue ends the loop", "break ends the loop, continue skips one round", "They do the exact same thing", "continue only works with numbers"], "answer": 1 },
+    { "type": "info", "body": "Be careful! Both break and continue only work inside a for or while loop. Putting them outside a loop causes an error." },
+    { "type": "fill", "prompt": "Stop the loop as soon as n equals 5. Type the missing word.", "code": "for n in range(10):\n    if n == 5:\n        ___\n    print(n)", "answers": ["break"], "caseSensitive": true },
+    { "type": "info", "title": "Using break with while", "body": "break works inside while loops too! Many games use while True: to loop forever until break stops the game.", "code": "while True:\n    word = input(\"Say stop: \")\n    if word == \"stop\":\n        break" },
+    { "type": "mcq", "prompt": "In the code above, what happens if the person types hello?", "code": "while True:\n    word = input(\"Say stop: \")\n    if word == \"stop\":\n        break", "options": ["The loop ends", "Error", "It prints stop", "The loop asks again"], "answer": 3 },
+    { "type": "truefalse", "prompt": "A while True loop can never stop, even if it has break inside.", "answer": false },
+    { "type": "order", "prompt": "Build the code that skips printing 0.", "tokens": ["if", "n == 0:", "continue"], "distractors": ["break"] },
+    { "type": "mcq", "prompt": "How many lines does this code print?", "code": "for i in range(5):\n    if i == 3:\n        continue\n    print(i)", "options": ["4", "5", "3", "2"], "answer": 0, "explanation": "range(5) has 5 numbers (0 to 4), and 3 is skipped, leaving 4 prints." },
+    { "type": "fill", "prompt": "Skip the rest of this round when x is 0. Type the missing word.", "code": "for x in [1, 0, 2]:\n    if x == 0:\n        ___\n    print(x)", "answers": ["continue"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "total = 0\nfor n in [2, 4, 10, 5]:\n    if n == 10:\n        break\n    total = total + n\nprint(total)", "options": ["21", "16", "6", "10"], "answer": 2, "explanation": "It adds 2 and 4 to get 6, then stops at 10." },
+    { "type": "mcq", "prompt": "Which word jumps straight out of a loop before it finishes?", "options": ["stop", "exit", "pass", "break"], "answer": 3 },
+    { "type": "info", "title": "Lesson complete", "body": "Great job! You now control loops with break and continue. Next, we start a new unit to explore more number tricks!" }
+  ]
+}
