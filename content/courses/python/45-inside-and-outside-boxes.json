@@ -1,0 +1,29 @@
+{
+  "title": "Inside and outside boxes",
+  "description": "Understand local vs global variables inside functions.",
+  "icon": "shield",
+  "unit": "How Python thinks",
+  "xp": 150,
+  "steps": [
+    { "type": "info", "title": "Two kinds of boxes", "body": "In lesson 19, you created variables inside functions. Have you ever wondered why a variable made inside a function cannot be seen outside it?" },
+    { "type": "info", "body": "Think of a house with tinted windows. People inside a room (a function) can look out at the yard, but people in the yard cannot see inside the room!" },
+    { "type": "info", "body": "A variable made inside a function is called local. It lives only while that function runs, then disappears!", "code": "def make_num():\n    secret = 42\n\nmake_num()\nprint(secret)" },
+    { "type": "mcq", "prompt": "What happens when you run print(secret) outside make_num() above?", "code": "def make_num():\n    secret = 42\n\nmake_num()\nprint(secret)", "options": ["It prints 42", "It prints None", "Error", "It prints 0"], "answer": 2, "explanation": "secret is a local box inside make_num(), so outside code cannot see it." },
+    { "type": "truefalse", "prompt": "A local variable created inside a function exists outside that function.", "answer": false },
+    { "type": "info", "title": "Reading outside boxes", "body": "A variable created at the main top level of your file is called global. Any function can READ a global variable!", "code": "bonus = 10\n\ndef show():\n    print(bonus + 5)\n\nshow()" },
+    { "type": "mcq", "prompt": "What does show() print in the code above?", "code": "bonus = 10\n\ndef show():\n    print(bonus + 5)\n\nshow()", "options": ["10", "15", "5", "Error"], "answer": 1 },
+    { "type": "fill", "prompt": "What is a variable made at the top level outside all functions called? Type the missing word.", "code": "# A ___ variable can be read everywhere", "answers": ["global"] },
+    { "type": "info", "title": "Changing a global box", "body": "Be careful! If you try to change a global variable inside a function with score += 1, Python gets confused unless you write global score first!", "code": "score = 0\n\ndef win():\n    global score\n    score += 10\n\nwin()\nprint(score)" },
+    { "type": "mcq", "prompt": "What does print(score) show at the end of that code?", "code": "score = 0\n\ndef win():\n    global score\n    score += 10\n\nwin()\nprint(score)", "options": ["0", "Error", "None", "10"], "answer": 3 },
+    { "type": "truefalse", "prompt": "You need the global keyword inside a function if you want to reassign a global variable.", "answer": true },
+    { "type": "order", "prompt": "Build the line that lets a function modify the global lives box.", "tokens": ["global", "lives"], "distractors": ["local"] },
+    { "type": "info", "body": "Tip: Passing values in as parameters and using return (lesson 19) is usually cleaner than global, so save global for special cases!" },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "x = 5\n\ndef test():\n    x = 99\n    print(x)\n\ntest()\nprint(x)", "options": ["99 then 5", "99 then 99", "5 then 5", "Error"], "answer": 0, "explanation": "Without global, x = 99 makes a separate local box inside test(), leaving the outer x as 5." },
+    { "type": "fill", "prompt": "Allow add_point() to update the outside points box. Type the missing word.", "code": "points = 0\ndef add_point():\n    ___ points\n    points += 1", "answers": ["global"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "Where does a local variable live?", "options": ["In every file", "Only inside the function where it was made", "Inside a text file", "Forever after the program stops"], "answer": 1 },
+    { "type": "mcq", "prompt": "What happens if a function tries to do count += 1 on a global count without the global keyword?", "options": ["count goes up by 1", "count becomes 0", "Error", "It prints count"], "answer": 2 },
+    { "type": "mcq", "prompt": "Can a function read a global variable without using the global keyword?", "options": ["No, never", "Only if it is a string", "Only inside a loop", "Yes, reading works automatically"], "answer": 3 },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "pets = 2\ndef add():\n    global pets\n    pets += 1\nadd()\nadd()\nprint(pets)", "options": ["4", "2", "3", "Error"], "answer": 0 },
+    { "type": "info", "title": "Lesson complete", "body": "You finished 45 lessons! You mastered local vs global scope and the global keyword. Next, we will learn neat formatting tricks and chained comparisons!" }
+  ]
+}
