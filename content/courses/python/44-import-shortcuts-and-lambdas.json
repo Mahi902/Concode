@@ -1,0 +1,28 @@
+{
+  "title": "Import shortcuts and lambdas",
+  "description": "Import single tools directly and write tiny one line functions.",
+  "icon": "sparkle",
+  "xp": 140,
+  "steps": [
+    { "type": "info", "title": "Grabbing just one tool", "body": "In lessons 21 and 35, you imported a whole toolbox like import math and wrote math.sqrt(16). What if you only need ONE tool from that box?" },
+    { "type": "info", "body": "Use from toolbox import tool! Then you can call the tool by its short name without typing the toolbox name every time.", "code": "from math import sqrt\nprint(sqrt(25))" },
+    { "type": "info", "body": "You can also give a toolbox a short nickname with as, like import random as rnd!", "code": "import random as rnd\nprint(rnd.randint(1, 6))" },
+    { "type": "mcq", "prompt": "After writing from random import choice, how do you pick from pets?", "code": "from random import choice\npets = [\"cat\", \"dog\"]", "options": ["random.choice(pets)", "choice(pets)", "from.choice(pets)", "pets.choice()"], "answer": 1 },
+    { "type": "mcq", "prompt": "What does import time as t let you write to pause 1 second?", "options": ["time.t(1)", "sleep(1)", "t.sleep(1)", "as.sleep(1)"], "answer": 2 },
+    { "type": "truefalse", "prompt": "from math import sqrt lets you call sqrt(9) without writing math. first.", "answer": true },
+    { "type": "fill", "prompt": "Import only randint from random. Type the missing word.", "code": "___ random import randint\nprint(randint(1, 10))", "answers": ["from"], "caseSensitive": true },
+    { "type": "info", "title": "Tiny one line functions", "body": "In lesson 19, you used def to build full functions. When you only need a tiny one line maths rule, Python has a shortcut called lambda!" },
+    { "type": "info", "body": "Write lambda input: answer. Think of it as a mini pocket calculator with no def block needed.", "code": "double = lambda x: x * 2\nprint(double(6))" },
+    { "type": "mcq", "prompt": "What does double(6) show in the code above?", "code": "double = lambda x: x * 2\nprint(double(6))", "options": ["6", "x * 2", "Error", "12"], "answer": 3 },
+    { "type": "truefalse", "prompt": "A lambda function needs the word return inside it.", "answer": false },
+    { "type": "order", "prompt": "Build the lambda that adds 5 to n.", "tokens": ["add5", "=", "lambda n:", "n + 5"], "distractors": ["return"] },
+    { "type": "info", "title": "Using lambda with sorted", "body": "Why are lambdas so handy? You can pass them into sorted(list, key=...) to tell Python HOW to sort tricky items!", "code": "words = [\"banana\", \"cat\", \"apple\"]\nprint(sorted(words, key=lambda w: len(w)))" },
+    { "type": "mcq", "prompt": "What does the code above print?", "code": "words = [\"banana\", \"cat\", \"apple\"]\nprint(sorted(words, key=lambda w: len(w)))", "options": ["['cat', 'apple', 'banana']", "['apple', 'banana', 'cat']", "['banana', 'apple', 'cat']", "Error"], "answer": 0, "explanation": "It sorts by length: cat (3), apple (5), banana (6)." },
+    { "type": "fill", "prompt": "Create a tiny function that squares x. Type the missing word.", "code": "sq = ___ x: x ** 2\nprint(sq(4))", "answers": ["lambda"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does (lambda a, b: a + b)(3, 4) give?", "options": ["12", "7", "34", "Error"], "answer": 1 },
+    { "type": "mcq", "prompt": "Which keyword gives an imported module a short nickname?", "options": ["from", "def", "as", "is"], "answer": 2 },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "from math import pi\nprint(round(pi, 1))", "options": ["3", "3.14", "Error", "3.1"], "answer": 3 },
+    { "type": "mcq", "prompt": "Which keyword starts a tiny one line function in Python?", "options": ["lambda", "mini", "func", "short"], "answer": 0 },
+    { "type": "info", "title": "Lesson complete", "body": "You finished 44 lessons! You learned from/as imports and lambda functions. Next, we will learn variable scope and the global keyword!" }
+  ]
+}
