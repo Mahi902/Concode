@@ -1,0 +1,28 @@
+{
+  "title": "Dictionary helpers",
+  "description": "Safely look up values and loop through keys and values.",
+  "icon": "book",
+  "xp": 130,
+  "steps": [
+    { "type": "info", "title": "Safe lookups with get", "body": "In lesson 26, asking for a missing key like ages[\"Leo\"] caused an error! Python has a safer way to look up keys: .get(key)." },
+    { "type": "info", "body": "If the key is missing, .get(key) returns None instead of crashing. You can even pass a backup value like .get(key, 0)!", "code": "ages = {\"Mia\": 9, \"Ann\": 11}\nprint(ages.get(\"Leo\"))\nprint(ages.get(\"Leo\", 0))" },
+    { "type": "info", "body": "When it runs, the screen shows None on line 1, and 0 on line 2. No error at all!" },
+    { "type": "mcq", "prompt": "What does ages.get(\"Mia\", 0) show for ages = {\"Mia\": 9}?", "options": ["0", "9", "None", "Error"], "answer": 1, "explanation": "Because \"Mia\" is in ages, .get() returns her real value 9." },
+    { "type": "mcq", "prompt": "What does ages.get(\"Sam\", \"Unknown\") show when \"Sam\" is missing?", "options": ["None", "Sam", "Unknown", "Error"], "answer": 2 },
+    { "type": "truefalse", "prompt": "Using .get() on a missing key crashes the program with an error.", "answer": false },
+    { "type": "fill", "prompt": "Safely look up \"cat\" in pets without crashing. Type the missing word.", "code": "pets = {\"dog\": 2}\nprint(pets.___(\"cat\", 0))", "answers": ["get"], "caseSensitive": true },
+    { "type": "info", "title": "Keys, values, and items", "body": "A dictionary has three built in views: .keys() for all labels, .values() for all values, and .items() for both together!", "code": "scores = {\"Mia\": 10, \"Ann\": 8}\nprint(sum(scores.values()))" },
+    { "type": "mcq", "prompt": "What does sum(scores.values()) show for scores = {\"Mia\": 10, \"Ann\": 8}?", "options": ["18", "10", "2", "Error"], "answer": 0, "explanation": "scores.values() gives 10 and 8, and sum() adds them to 18." },
+    { "type": "mcq", "prompt": "What does \"Mia\" in scores.keys() give?", "options": ["False", "10", "Mia", "True"], "answer": 3 },
+    { "type": "info", "title": "Looping with items", "body": "In lesson 36, enumerate gave two variables in a for loop. With .items(), you get BOTH the key and value at once!", "code": "scores = {\"Mia\": 10, \"Ann\": 8}\nfor name, pts in scores.items():\n    print(f\"{name}: {pts}\")" },
+    { "type": "mcq", "prompt": "What is the first line printed by the loop above?", "code": "scores = {\"Mia\": 10, \"Ann\": 8}\nfor name, pts in scores.items():\n    print(f\"{name}: {pts}\")", "options": ["Mia 10", "Mia: 10", "Ann: 8", "10: Mia"], "answer": 1 },
+    { "type": "truefalse", "prompt": "scores.items() gives both the key and its value on every round.", "answer": true },
+    { "type": "order", "prompt": "Build the loop line that gets key k and value v from bag.", "tokens": ["for", "k, v", "in", "bag.items():"], "distractors": ["bag.keys():"] },
+    { "type": "info", "body": "Be careful! Do not forget the round brackets () after .keys(), .values(), and .items()." },
+    { "type": "fill", "prompt": "Loop over both keys and values in prices. Type the missing word.", "code": "prices = {\"pen\": 2, \"book\": 5}\nfor item, cost in prices.___():\n    print(item, cost)", "answers": ["items"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does max(scores.values()) show for scores = {\"Mia\": 10, \"Ann\": 8}?", "options": ["10", "Mia", "8", "Ann"], "answer": 0 },
+    { "type": "mcq", "prompt": "Which method returns only the values inside a dictionary?", "options": [".keys()", ".items()", ".get()", ".values()"], "answer": 3 },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "d = {\"a\": 1, \"b\": 2}\nprint(d.get(\"c\", 99) + d.get(\"a\", 0))", "options": ["99", "100", "3", "Error"], "answer": 1, "explanation": "d.get(\"c\", 99) returns 99 and d.get(\"a\", 0) returns 1, so 99 + 1 = 100." },
+    { "type": "info", "title": "Lesson complete", "body": "Great job! You mastered .get(), .keys(), .values(), and .items() for dictionaries. Next, we will put lists inside other lists to build grids!" }
+  ]
+}
