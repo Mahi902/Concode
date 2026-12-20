@@ -1,5 +1,8 @@
 import type { Env, PaperQuestion } from "./types";
 import { floatVar, intVar, json, shuffle } from "./util";
+import { handleAdmin, publicCertificate } from "./admin";
+import { claimStatus, purgeExpired, submitIdentity, vaultKey } from "./identity";
+import { publicKeyOf } from "./certs";
 
 export { ExamRoom } from "./exam";
 
@@ -58,8 +61,24 @@ export default {
         passAbovePercent: intVar(env.PASS_ABOVE_PERCENT, 80),
         tabGraceMs: intVar(env.TAB_GRACE_MS, 4000),
         disconnectGraceMs: intVar(env.DISCONNECT_GRACE_MS, 12000),
+        minAge: intVar(env.MIN_AGE, 18),
+        retentionDays: intVar(env.RETENTION_DAYS, 30),
+        identityEnabled: vaultKey(env) !== null,
+        certificatesEnabled: publicKeyOf(env) !== null,
       });
     }
+
+    // The public key browsers use to seal identity files. Only the owner holds the matching private key.
+    if (path === "/api/vault-key") {
+      const k = vaultKey(env);
+      return k ? json(k) : json({ error: "identity_not_configured" }, 503);
+    }
+
+    // Public certificate lookup.
+    const cert = path.match(/^\/api\/certificates\/([A-Za-z0-9-]+)$/);
+    if (cert && request.method === "GET") return publicCertificate(env, cert[1]);
+
+    if (path.startsWith("/api/admin/")) return handleAdmin(request, env, path);
 
     // Start an attempt: draw the paper, hand it to a new exam room, return the attempt id.
     if (path === "/api/attempts" && request.method === "POST") {
@@ -79,7 +98,7 @@ export default {
       });
     }
 
-    const m = path.match(/^\/api\/attempts\/([0-9a-f-]{36})\/(ws|result)$/);
+    const m = path.match(/^\/api\/attempts\/([0-9a-f-]{36})\/(ws|result|claim)$/);
     if (m && ATTEMPT_ID.test(m[1])) {
       const [, id, what] = m;
 
@@ -87,6 +106,11 @@ export default {
         if (request.headers.get("Upgrade") !== "websocket") return json({ error: "websocket_required" }, 426);
         if (!originAllowed(request, env)) return json({ error: "origin_not_allowed" }, 403);
         return room(env, id).fetch(new Request("https://room/ws", request));
+      }
+
+      if (what === "claim") {
+        if (request.method === "POST") return submitIdentity(env, id, request);
+        return claimStatus(env, id);
       }
 
       // Finished attempts are in D1; running ones are asked from the room.
@@ -107,5 +131,9 @@ export default {
 
     if (path.startsWith("/api/")) return json({ error: "not_found" }, 404);
     return new Response("Not found", { status: 404 });
+  },
+
+  async scheduled(_controller: ScheduledController, env: Env): Promise<void> {
+    await purgeExpired(env);
   },
 } satisfies ExportedHandler<Env>;

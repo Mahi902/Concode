@@ -6,3 +6,7 @@ public/pyodide/
 
 cert/worker/.wrangler/
 cert/worker/.seed.sql
+
+cert/worker/.dev.vars
+cert/worker/vault-private*.json
+cert/worker/.admin-token

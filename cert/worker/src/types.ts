@@ -7,6 +7,12 @@ export interface Env {
   DISCONNECT_GRACE_MS: string;
   TIMER_SCALE: string;
   ALLOWED_ORIGINS: string;
+  MIN_AGE: string;
+  RETENTION_DAYS: string;
+  // Secrets. Optional so the exam still works before they are set.
+  ADMIN_TOKEN?: string;
+  SIGNING_KEY?: string;      // Ed25519 private key as JWK JSON (signs certificates)
+  VAULT_PUBLIC_KEY?: string; // RSA-OAEP public key as JWK JSON (browsers encrypt identity files to it)
 }
 
 /** One question as stored inside an exam room. The answer key (correctIndex) never leaves the server. */

@@ -27,3 +27,37 @@ CREATE TABLE IF NOT EXISTS attempts (
   answers       TEXT NOT NULL DEFAULT '[]',       -- JSON: question id, chosen text, correct, ms taken
   review_status TEXT NOT NULL DEFAULT 'clean'     -- clean | flagged | cleared | upheld
 );
+
+-- Identity check. The server only ever stores ENCRYPTED blobs (encrypted in the learner's browser with a public key;
+-- only the owner's private key can open them). These tables hold opaque text plus review status.
+CREATE TABLE IF NOT EXISTS identity_records (
+  attempt_id     TEXT PRIMARY KEY,
+  status         TEXT NOT NULL DEFAULT 'pending',   -- pending | approved | rejected
+  submitted_at   INTEGER NOT NULL,
+  reviewed_at    INTEGER,
+  reject_reason  TEXT,
+  certificate_id TEXT,
+  purged_at      INTEGER                            -- set when the encrypted files were deleted
+);
+-- Encrypted files are split in chunks so every database write stays small.
+CREATE TABLE IF NOT EXISTS identity_chunks (
+  attempt_id TEXT NOT NULL,
+  kind       TEXT NOT NULL,                         -- pii | id | selfie
+  seq        INTEGER NOT NULL,
+  data       TEXT NOT NULL,
+  PRIMARY KEY (attempt_id, kind, seq)
+);
+
+-- Issued certificates. The payload is the exact text that was signed.
+CREATE TABLE IF NOT EXISTS certificates (
+  id             TEXT PRIMARY KEY,
+  attempt_id     TEXT NOT NULL UNIQUE,
+  course         TEXT NOT NULL,
+  holder_name    TEXT NOT NULL,
+  issued_at      INTEGER NOT NULL,
+  payload        TEXT NOT NULL,
+  signature      TEXT NOT NULL,
+  status         TEXT NOT NULL DEFAULT 'valid',     -- valid | revoked
+  revoked_at     INTEGER,
+  revoked_reason TEXT
+);

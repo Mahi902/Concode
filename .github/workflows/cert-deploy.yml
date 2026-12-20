@@ -61,3 +61,16 @@ jobs:
       - name: Deploy
         if: steps.chk.outputs.ready == 'true'
         run: bash scripts/ci-run.sh npx wrangler deploy
+      - name: Set Worker secrets (identity checks and certificates)
+        if: steps.chk.outputs.ready == 'true'
+        env:
+          S_ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          S_SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          S_VAULT_PUBLIC_KEY: ${{ secrets.VAULT_PUBLIC_KEY }}
+        run: |
+          node scripts/build-secrets.mjs > /tmp/secrets.json
+          if [ "$(cat /tmp/secrets.json)" = "{}" ]; then
+            echo "::notice title=Identity and certificates are off::Add ADMIN_TOKEN, SIGNING_KEY and VAULT_PUBLIC_KEY as GitHub secrets to switch them on. See cert/SETUP.md."
+          else
+            bash scripts/ci-run.sh npx wrangler secret bulk /tmp/secrets.json
+          fi

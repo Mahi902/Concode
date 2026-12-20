@@ -30,4 +30,10 @@ PASS_ABOVE_PERCENT = "80"   # must score strictly above this
 TAB_GRACE_MS = "4000"       # a tab switch shorter than this is forgiven once
 DISCONNECT_GRACE_MS = "12000"
 TIMER_SCALE = "1"           # multiplies every question timer. Only ever changed for tests.
+MIN_AGE = "18"               # certification is for adults until you decide otherwise
+RETENTION_DAYS = "30"       # encrypted identity files are deleted this many days after review
 ALLOWED_ORIGINS = ""        # comma-separated extra origins; the Worker's own origin is always allowed
+
+# Daily clean-up: deletes encrypted identity files once their retention period is over.
+[triggers]
+crons = ["17 3 * * *"]
