@@ -1,0 +1,29 @@
+{
+  "title": "Tuples and sets",
+  "description": "Use locked lists and collections with no duplicates.",
+  "icon": "gem",
+  "unit": "More collections",
+  "xp": 120,
+  "steps": [
+    { "type": "info", "title": "Locked lists", "body": "In lessons 13 and 18, you changed lists with .append() and .remove(). Sometimes you want a list that nobody can change by mistake!" },
+    { "type": "info", "body": "Think of a museum display case. You can look inside, but you cannot swap items. In Python, this locked list is called a tuple, and it uses round brackets ( ).", "code": "colors = (\"red\", \"blue\", \"green\")\nprint(colors[0])" },
+    { "type": "mcq", "prompt": "What does print(colors[0]) show for colors = (\"red\", \"blue\", \"green\")?", "options": ["red", "blue", "(\"red\",)", "Error"], "answer": 0, "explanation": "Just like lists, tuples count from 0, so colors[0] is red." },
+    { "type": "mcq", "prompt": "What happens if you try to run colors[0] = \"pink\" on a tuple?", "code": "colors = (\"red\", \"blue\")\ncolors[0] = \"pink\"", "options": ["It changes red to pink", "Error", "It adds pink to the end", "It prints pink"], "answer": 1, "explanation": "Tuples are locked, so changing an item causes an error." },
+    { "type": "truefalse", "prompt": "You can use len() and a for loop on a tuple.", "answer": true },
+    { "type": "info", "title": "No duplicates allowed", "body": "Now meet another collection: a set. Think of a sticker album where you only keep one of each sticker, never doubles!" },
+    { "type": "info", "body": "A set uses curly brackets { } with single items (no colons) and automatically removes duplicates.", "code": "nums = {1, 2, 2, 3, 3}\nprint(nums)\nprint(len(nums))" },
+    { "type": "mcq", "prompt": "What does print(len(nums)) show for nums = {1, 2, 2, 3, 3}?", "code": "nums = {1, 2, 2, 3, 3}\nprint(len(nums))", "options": ["5", "2", "3", "Error"], "answer": 2, "explanation": "The duplicate 2 and 3 are removed, leaving {1, 2, 3} which has 3 items." },
+    { "type": "fill", "prompt": "Create a tuple with round brackets. Type the missing symbol.", "code": "point = ___(10, 20)", "answers": [""] },
+    { "type": "info", "body": "Be careful! A set has no order, so you CANNOT use index numbers like nums[0]. You can check items with in, and add items with .add()." },
+    { "type": "mcq", "prompt": "Which code adds \"dog\" to a set called pets?", "options": ["pets.append(\"dog\")", "pets[0] = \"dog\"", "pets.insert(\"dog\")", "pets.add(\"dog\")"], "answer": 3 },
+    { "type": "truefalse", "prompt": "A set keeps items in strict spot numbers like set[0].", "answer": false },
+    { "type": "order", "prompt": "Build the line that makes a tuple of two numbers.", "tokens": ["pair", "=", "(3, 4)"], "distractors": ["[3, 4]"] },
+    { "type": "mcq", "prompt": "Which brackets are used to create a tuple?", "options": ["( )", "[ ]", "{ }", "< >"], "answer": 0 },
+    { "type": "mcq", "prompt": "What does len({\"cat\", \"cat\", \"dog\"}) give?", "options": ["3", "2", "1", "Error"], "answer": 1 },
+    { "type": "fill", "prompt": "Add 5 to the set nums. Type the missing word.", "code": "nums = {1, 2}\nnums.___(5)", "answers": ["add"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What happens if you run s = {1, 2}; print(s[0])?", "code": "s = {1, 2}\nprint(s[0])", "options": ["1", "2", "Error", "0"], "answer": 2, "explanation": "Sets do not have index spots, so s[0] causes an error." },
+    { "type": "mcq", "prompt": "Why would you pick a tuple instead of a list?", "options": ["To remove duplicates", "To sort items faster", "To store keys and values", "To keep data locked so it cannot change"], "answer": 3 },
+    { "type": "mcq", "prompt": "What does 2 in {1, 2, 3} give?", "options": ["True", "False", "2", "Error"], "answer": 0 },
+    { "type": "info", "title": "Lesson complete", "body": "Nice job! You learned how tuples lock items and how sets remove duplicates. Next, we will learn slicing to grab pieces of lists and strings!" }
+  ]
+}
