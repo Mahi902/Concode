@@ -1,0 +1,29 @@
+{
+  "title": "Smart functions",
+  "description": "Give functions default values, named inputs, and None.",
+  "icon": "rocket",
+  "unit": "Functions leveled up",
+  "xp": 120,
+  "steps": [
+    { "type": "info", "title": "Default values", "body": "In lesson 19, you made functions with blanks like def greet(name):. What if you want a backup value ready when the caller leaves a blank empty?" },
+    { "type": "info", "body": "Put = and a default value right inside the function header! If no value is passed, Python uses the backup.", "code": "def greet(name=\"friend\"):\n    print(f\"Hello {name}!\")\n\ngreet(\"Mia\")\ngreet()" },
+    { "type": "info", "body": "When it runs, greet(\"Mia\") prints Hello Mia!, and greet() uses the backup to print Hello friend!" },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "def power(n, p=2):\n    return n ** p\n\nprint(power(5))", "options": ["10", "25", "5", "Error"], "answer": 1, "explanation": "p uses its default value 2, so 5 ** 2 is 25." },
+    { "type": "mcq", "prompt": "In the same function, what does power(2, 3) return?", "code": "def power(n, p=2):\n    return n ** p\n\nprint(power(2, 3))", "options": ["6", "4", "8", "9"], "answer": 2, "explanation": "Passing 3 replaces the default 2, giving 2 ** 3 = 8." },
+    { "type": "truefalse", "prompt": "When a parameter has a default value, you can call the function without passing that value.", "answer": true },
+    { "type": "fill", "prompt": "Give points a default value of 10. Type the missing number.", "code": "def add_bonus(points=___):\n    return points + 5", "answers": ["10"] },
+    { "type": "info", "title": "Named inputs", "body": "When a function has two or more blanks, you can name each blank when calling it so the order cannot confuse you!", "code": "def show(pet, age):\n    print(f\"{pet} is {age}\")\n\nshow(age=3, pet=\"cat\")" },
+    { "type": "mcq", "prompt": "What does show(age=3, pet=\"cat\") print?", "code": "def show(pet, age):\n    print(f\"{pet} is {age}\")\n\nshow(age=3, pet=\"cat\")", "options": ["cat is 3", "3 is cat", "pet is age", "Error"], "answer": 0 },
+    { "type": "truefalse", "prompt": "Using named arguments like age=3 lets you pass inputs in any order.", "answer": true },
+    { "type": "info", "title": "Meeting None", "body": "What does a function give back if it has NO return line? Python gives back a special empty value called None (with a capital N)." },
+    { "type": "info", "body": "Think of None as an empty box with nothing inside, not even 0 or \"\". Check for it with is None or is not None.", "code": "def say_hi():\n    print(\"Hi\")\n\nresult = say_hi()\nprint(result is None)" },
+    { "type": "mcq", "prompt": "What does print(result is None) show in the code above?", "code": "def say_hi():\n    print(\"Hi\")\n\nresult = say_hi()\nprint(result is None)", "options": ["False", "Hi", "0", "True"], "answer": 3 },
+    { "type": "fill", "prompt": "Check if answer is empty using None. Type the missing word.", "code": "answer = None\nif answer is ___:\n    print(\"Empty\")", "answers": ["None"], "caseSensitive": true },
+    { "type": "order", "prompt": "Build the function header with default x=1.", "tokens": ["def", "step(x=1)", ":"], "distractors": ["return"] },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "def tag(word, sign=\"!\"):\n    return word + sign\n\nprint(tag(\"Go\"))", "options": ["Go!", "Go", "word!", "Error"], "answer": 0 },
+    { "type": "mcq", "prompt": "What does print(tag(\"Go\", \"?\")) show using the same function?", "options": ["Go!", "Go?", "Go!?", "Error"], "answer": 1 },
+    { "type": "mcq", "prompt": "Which value represents nothing or empty in Python?", "options": ["\"\"", "0", "None", "False"], "answer": 2 },
+    { "type": "mcq", "prompt": "How is None written in Python?", "options": ["none", "NONE", "\"None\"", "None"], "answer": 3 },
+    { "type": "info", "title": "Lesson complete", "body": "You finished 35? Almost! One more to 35! You learned default values, named arguments, and None. Next, we will explore math and time tools!" }
+  ]
+}
