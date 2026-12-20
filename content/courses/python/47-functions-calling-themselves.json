@@ -1,0 +1,28 @@
+{
+  "title": "Functions calling themselves",
+  "description": "Solve repeating problems by letting a function call itself.",
+  "icon": "flask",
+  "xp": 150,
+  "steps": [
+    { "type": "info", "title": "Mirrors facing mirrors", "body": "In lesson 19, one function called another function. Did you know a function can actually call ITSELF? This clever trick is called recursion!" },
+    { "type": "info", "body": "Think of Russian nesting dolls: you open a big doll to find a smaller doll inside, until you reach the tiniest doll that does not open." },
+    { "type": "info", "body": "Every recursive function needs TWO parts: a base case (when to stop!) and a smaller step toward that stop.", "code": "def countdown(n):\n    if n == 0:\n        print(\"Blast off!\")\n    else:\n        print(n)\n        countdown(n - 1)" },
+    { "type": "info", "body": "Trace countdown(2): prints 2, calls countdown(1), prints 1, calls countdown(0), which hits the base case and prints Blast off!" },
+    { "type": "mcq", "prompt": "In countdown(n) above, what is the base case that stops the calls?", "code": "def countdown(n):\n    if n == 0:\n        print(\"Blast off!\")\n    else:\n        print(n)\n        countdown(n - 1)", "options": ["print(n)", "countdown(n - 1)", "if n == 0:", "else:"], "answer": 2 },
+    { "type": "mcq", "prompt": "How many lines does countdown(3) print in total?", "code": "def countdown(n):\n    if n == 0:\n        print(\"Blast off!\")\n    else:\n        print(n)\n        countdown(n - 1)", "options": ["3", "2", "5", "4"], "answer": 3, "explanation": "It prints 3, then 2, then 1, then Blast off! (4 lines)." },
+    { "type": "truefalse", "prompt": "A recursive function without a base case will keep calling itself until Python stops with an error.", "answer": true },
+    { "type": "fill", "prompt": "Make countdown call itself with a smaller number. Type the missing word.", "code": "def countdown(n):\n    if n > 0:\n        print(n)\n        ___(n - 1)", "answers": ["countdown"], "caseSensitive": true },
+    { "type": "info", "title": "Adding up with recursion", "body": "Recursion can also return answers! Here, total(3) returns 3 + total(2), which becomes 3 + 2 + 1 = 6.", "code": "def total(n):\n    if n == 1:\n        return 1\n    return n + total(n - 1)" },
+    { "type": "mcq", "prompt": "What does total(4) return using the function above?", "code": "def total(n):\n    if n == 1:\n        return 1\n    return n + total(n - 1)", "options": ["10", "4", "6", "24"], "answer": 0, "explanation": "4 + 3 + 2 + 1 = 10." },
+    { "type": "truefalse", "prompt": "Recursion means a function calls itself on a smaller piece of the problem.", "answer": true },
+    { "type": "order", "prompt": "Build the base case line that returns 1 when n equals 1.", "tokens": ["if", "n == 1:", "return 1"], "distractors": ["total(n)"] },
+    { "type": "info", "body": "Be careful! Always make sure the input moves closer to the base case (like n - 1), otherwise the function repeats forever!" },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "def stars(n):\n    if n == 0:\n        return\n    print(\"*\" * n)\n    stars(n - 1)\n\nstars(2)", "options": ["* then **", "** then *", "** only", "Error"], "answer": 1 },
+    { "type": "fill", "prompt": "Stop the function when n reaches 0. Type the missing number.", "code": "def walk(n):\n    if n == ___:\n        return\n    walk(n - 1)", "answers": ["0"] },
+    { "type": "mcq", "prompt": "What does fact(3) return here?", "code": "def fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n - 1)", "options": ["3", "4", "6", "9"], "answer": 2, "explanation": "3 * 2 * 1 = 6." },
+    { "type": "mcq", "prompt": "What is the stopping rule inside a recursive function called?", "options": ["A loop header", "A global box", "A lambda", "A base case"], "answer": 3 },
+    { "type": "mcq", "prompt": "What does echo(2) print?", "code": "def echo(n):\n    if n > 0:\n        print(\"hi\")\n        echo(n - 1)", "options": ["hi twice", "hi once", "hi three times", "Nothing"], "answer": 0 },
+    { "type": "mcq", "prompt": "Why do we pass n - 1 instead of n into the recursive call?", "options": ["To make the number bigger", "To move closer to the base case", "To create a list", "Because + is not allowed"], "answer": 1 },
+    { "type": "info", "title": "Lesson complete", "body": "Awesome! You learned how recursion lets a function call itself safely with a base case. Next, we will learn docstrings and clean code tools!" }
+  ]
+}
