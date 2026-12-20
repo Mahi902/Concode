@@ -1,0 +1,29 @@
+{
+  "title": "Dictionaries",
+  "description": "Store values with name labels instead of numbers.",
+  "icon": "book",
+  "unit": "Boxes with labels",
+  "xp": 110,
+  "steps": [
+    { "type": "info", "title": "Labels instead of numbers", "body": "In lesson 13, you used lists where items sit at number spots like 0 and 1. What if you want to look things up by a name label instead?" },
+    { "type": "info", "body": "Imagine a real dictionary or a contact book. You look up a name, like Mia, and find her age right next to it." },
+    { "type": "info", "body": "In Python, this is called a dictionary. We use curly brackets { } with a key, a colon, and a value.", "code": "ages = {\"Mia\": 9, \"Ann\": 11}\nprint(ages[\"Mia\"])" },
+    { "type": "mcq", "prompt": "What does the code above show on the screen?", "code": "ages = {\"Mia\": 9, \"Ann\": 11}\nprint(ages[\"Mia\"])", "options": ["Mia", "11", "9", "Error"], "answer": 2, "explanation": "Using the key \"Mia\" inside square brackets gives back her value, 9." },
+    { "type": "truefalse", "prompt": "A dictionary uses square brackets [ ] around the whole group.", "answer": false },
+    { "type": "info", "title": "Adding and changing", "body": "Just like changing a list spot in lesson 18, you can add a new label or update an old one using square brackets and =.", "code": "pets = {\"Mia\": \"cat\"}\npets[\"Ann\"] = \"dog\"\npets[\"Mia\"] = \"fish\"\nprint(pets[\"Mia\"])" },
+    { "type": "mcq", "prompt": "What does print(pets[\"Mia\"]) show at the end of that code?", "options": ["cat", "fish", "dog", "Mia"], "answer": 1, "explanation": "The second update replaced \"cat\" with \"fish\"." },
+    { "type": "fill", "prompt": "Look up the score for Sam. Type the missing key.", "code": "scores = {\"Sam\": 50, \"Leo\": 80}\nprint(scores[\"___\"])", "answers": ["Sam"], "caseSensitive": true },
+    { "type": "info", "title": "Checking keys with in", "body": "Be careful! Asking for a key that is not in the dictionary causes an error. Check first with the word in, just like in lesson 18!", "code": "ages = {\"Mia\": 9, \"Ann\": 11}\nprint(\"Mia\" in ages)\nprint(\"Leo\" in ages)" },
+    { "type": "mcq", "prompt": "What does \"Leo\" in ages give?", "code": "ages = {\"Mia\": 9, \"Ann\": 11}\nprint(\"Leo\" in ages)", "options": ["False", "True", "0", "Error"], "answer": 0 },
+    { "type": "truefalse", "prompt": "Checking \"Mia\" in ages looks for the key \"Mia\".", "answer": true },
+    { "type": "order", "prompt": "Build the line that sets the value for \"cat\" to 4.", "tokens": ["legs[\"cat\"]", "=", "4"], "distractors": [":"] },
+    { "type": "info", "title": "Looping over a dictionary", "body": "When you use a for loop on a dictionary, Python gives you each key one by one. You can use that key to get its value!", "code": "ages = {\"Mia\": 9, \"Ann\": 11}\nfor name in ages:\n    print(name, ages[name])" },
+    { "type": "mcq", "prompt": "What is the first line printed by the loop above?", "code": "ages = {\"Mia\": 9, \"Ann\": 11}\nfor name in ages:\n    print(name, ages[name])", "options": ["Mia", "9", "Ann 11", "Mia 9"], "answer": 3 },
+    { "type": "mcq", "prompt": "How many keys are in {\"a\": 1, \"b\": 2, \"c\": 3}?", "options": ["6", "3", "2", "1"], "answer": 1 },
+    { "type": "fill", "prompt": "Check if \"dog\" is a key in sounds. Type the missing word.", "code": "sounds = {\"cat\": \"meow\"}\nif \"dog\" ___ sounds:\n    print(\"Found\")", "answers": ["in"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "Which symbol separates a key from its value inside { }?", "options": [":", "=", ",", ";"], "answer": 0 },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "bag = {\"pen\": 2, \"book\": 1}\nbag[\"pen\"] = bag[\"pen\"] + 3\nprint(bag[\"pen\"])", "options": ["2", "3", "5", "Error"], "answer": 2 },
+    { "type": "mcq", "prompt": "What happens if you run print(ages[\"Sam\"]) when \"Sam\" is not in ages?", "options": ["It prints 0", "It prints False", "It prints Sam", "Error"], "answer": 3, "explanation": "Asking for a missing key causes an error, so check with in first." },
+    { "type": "info", "title": "Lesson complete", "body": "Awesome! You learned how to build and use dictionaries with keys and values. Next, we will learn how to stop user typos from crashing your program!" }
+  ]
+}
