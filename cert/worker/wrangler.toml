@@ -25,8 +25,9 @@ database_name = "concode-cert"
 database_id = "DATABASE_ID_PLACEHOLDER"
 
 [vars]
-PAPER_SIZE = "200"          # questions per exam (200 marks)
+PAPER_SIZE = "10"           # questions per exam. Set to "200" once the real 4,000-question bank is loaded.
 PASS_ABOVE_PERCENT = "80"   # must score strictly above this
 TAB_GRACE_MS = "4000"       # a tab switch shorter than this is forgiven once
 DISCONNECT_GRACE_MS = "12000"
+TIMER_SCALE = "1"           # multiplies every question timer. Only ever changed for tests.
 ALLOWED_ORIGINS = ""        # comma-separated extra origins; the Worker's own origin is always allowed
