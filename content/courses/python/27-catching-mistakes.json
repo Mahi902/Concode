@@ -1,0 +1,28 @@
+{
+  "title": "Catching mistakes",
+  "description": "Keep your program running when an error happens.",
+  "icon": "shield",
+  "xp": 110,
+  "steps": [
+    { "type": "info", "title": "When users type words", "body": "In lessons 7 and 10, you used int(input()) to read a number. What happens if the person types \"cat\" instead of 5?" },
+    { "type": "info", "body": "Python cannot turn \"cat\" into a whole number, so the whole program stops with an error! We need a safety net." },
+    { "type": "info", "body": "Think of a safety net under a tightrope walker. In Python, try and except act as that safety net!", "code": "try:\n    num = int(input(\"Age: \"))\n    print(num)\nexcept:\n    print(\"Please type a number!\")" },
+    { "type": "info", "body": "Python runs the pushed in lines under try first. If an error happens, it jumps straight to except instead of crashing." },
+    { "type": "mcq", "prompt": "In the code above, what happens if the person types hello?", "code": "try:\n    num = int(input(\"Age: \"))\n    print(num)\nexcept:\n    print(\"Please type a number!\")", "options": ["It prints hello", "It prints Please type a number!", "The program crashes", "It prints 0"], "answer": 1 },
+    { "type": "mcq", "prompt": "In the same code, what happens if the person types 12?", "code": "try:\n    num = int(input(\"Age: \"))\n    print(num)\nexcept:\n    print(\"Please type a number!\")", "options": ["It prints 12 and Please type a number!", "It prints Please type a number!", "It prints 12", "Error"], "answer": 2, "explanation": "Because 12 works with int(), no error happens and except is skipped." },
+    { "type": "truefalse", "prompt": "The except block runs only when an error happens inside try.", "answer": true },
+    { "type": "info", "body": "Be careful! Both try and except need a colon : at the end, and the lines inside each one must be pushed in with an indent." },
+    { "type": "fill", "prompt": "Start the safety net block. Type the missing word.", "code": "___:\n    x = int(\"hi\")\nexcept:\n    print(\"Oops\")", "answers": ["try"], "caseSensitive": true },
+    { "type": "fill", "prompt": "Catch the error if int() fails. Type the missing word.", "code": "try:\n    x = int(\"hi\")\n___:\n    print(\"Oops\")", "answers": ["except"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "try:\n    print(\"A\")\n    x = int(\"cat\")\n    print(\"B\")\nexcept:\n    print(\"C\")", "options": ["A then C", "A, B, C", "C only", "A then B"], "answer": 0, "explanation": "Python prints A, hits the error on int(\"cat\"), skips B, and jumps to C." },
+    { "type": "truefalse", "prompt": "If line 1 inside try has an error, Python still runs line 2 inside try.", "answer": false },
+    { "type": "info", "title": "Looping until it works", "body": "We can mix while True, try, except, and break from lesson 22 to keep asking until the person types a real number!", "code": "while True:\n    try:\n        age = int(input(\"Age: \"))\n        break\n    except:\n        print(\"Numbers only!\")" },
+    { "type": "mcq", "prompt": "In that loop, when does break run?", "code": "while True:\n    try:\n        age = int(input(\"Age: \"))\n        break\n    except:\n        print(\"Numbers only!\")", "options": ["Always on round 1", "When the person types text", "Never", "Only when int(input()) works"], "answer": 3 },
+    { "type": "order", "prompt": "Build the except header line.", "tokens": ["except", ":"], "distractors": ["try", "else"] },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "try:\n    print(10 / 0)\nexcept:\n    print(\"Cannot divide by zero\")", "options": ["0", "Cannot divide by zero", "10", "Error"], "answer": 1, "explanation": "Dividing by zero causes an error, so except catches it cleanly." },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "try:\n    n = int(\"8\")\n    print(n + 2)\nexcept:\n    print(\"Bad number\")", "options": ["Bad number", "82", "10", "Error"], "answer": 2 },
+    { "type": "mcq", "prompt": "Which symbol must go at the end of try and except?", "options": [";", "()", "{}", ":"], "answer": 3 },
+    { "type": "mcq", "prompt": "Why do we use try and except?", "options": ["To handle errors without crashing", "To make loops run faster", "To sort a list", "To pick random numbers"], "answer": 0 },
+    { "type": "info", "title": "Lesson complete", "body": "Great work! Your programs now have a safety net using try and except. Next, we start a new unit on list helpers like min, max, and sum!" }
+  ]
+}
