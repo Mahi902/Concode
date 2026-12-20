@@ -1,0 +1,28 @@
+{
+  "title": "Loops inside loops",
+  "description": "Put a loop inside another loop to make grids and tables.",
+  "icon": "star",
+  "xp": 120,
+  "steps": [
+    { "type": "info", "title": "A loop inside a loop", "body": "In lessons 14 and 15, you used a for loop to repeat lines. Did you know you can put a for loop inside another for loop?" },
+    { "type": "info", "body": "Think of a clock. For every 1 hour the big hand moves, the minute hand goes all the way around 60 times!" },
+    { "type": "info", "body": "The outer loop runs one round, and the inner loop finishes ALL its rounds before the outer loop moves on.", "code": "for a in [1, 2]:\n    for b in [\"x\", \"y\"]:\n        print(a, b)" },
+    { "type": "info", "body": "Notice the two indents! When it runs, it shows: 1 x, then 1 y, then 2 x, then 2 y." },
+    { "type": "mcq", "prompt": "How many lines does the code above print in total?", "code": "for a in [1, 2]:\n    for b in [\"x\", \"y\"]:\n        print(a, b)", "options": ["2", "4", "3", "6"], "answer": 1, "explanation": "2 outer rounds times 2 inner rounds makes 4 lines." },
+    { "type": "mcq", "prompt": "What is the very first line printed by this code?", "code": "for i in range(2):\n    for j in range(3):\n        print(i, j)", "options": ["1 1", "0 1", "0 0", "2 3"], "answer": 2, "explanation": "range starts at 0, so i is 0 and j is 0 on the first step." },
+    { "type": "truefalse", "prompt": "The inner loop finishes all its rounds before the outer loop goes to its next round.", "answer": true },
+    { "type": "info", "body": "Be careful! Give the outer loop and inner loop different helper names, like i and j, so they do not overwrite each other." },
+    { "type": "fill", "prompt": "Make this code print 6 lines total. Type the missing number.", "code": "for i in range(2):\n    for j in range(___):\n        print(i, j)", "answers": ["3"] },
+    { "type": "info", "title": "Building a times table", "body": "Loops inside loops are great for maths tables! Here we multiply i and j for numbers 1 to 3.", "code": "for i in range(1, 4):\n    for j in range(1, 4):\n        print(f\"{i} x {j} = {i * j}\")" },
+    { "type": "mcq", "prompt": "What is the last line printed by the times table above?", "code": "for i in range(1, 4):\n    for j in range(1, 4):\n        print(f\"{i} x {j} = {i * j}\")", "options": ["3 x 3 = 9", "4 x 4 = 16", "3 x 4 = 12", "2 x 3 = 6"], "answer": 0, "explanation": "range(1, 4) stops at 3, so the final round is 3 times 3." },
+    { "type": "mcq", "prompt": "How many times does print(\"hi\") run?", "code": "for a in range(3):\n    for b in range(4):\n        print(\"hi\")", "options": ["7", "3", "4", "12"], "answer": 3, "explanation": "3 rounds of 4 makes 3 * 4 = 12 prints." },
+    { "type": "truefalse", "prompt": "Code inside the inner loop needs two gaps of indent (8 spaces).", "answer": true },
+    { "type": "order", "prompt": "Build the inner loop header using j and range(3).", "tokens": ["for", "j", "in", "range(3):"], "distractors": ["i"] },
+    { "type": "info", "title": "Drawing a star box", "body": "Remember repeating text with * from lesson 8? One loop can print 3 rows of 4 stars like this!", "code": "for row in range(3):\n    print(\"*\" * 4)" },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "count = 0\nfor x in [1, 2]:\n    for y in [10, 20, 30]:\n        count += 1\nprint(count)", "options": ["5", "6", "3", "2"], "answer": 1 },
+    { "type": "fill", "prompt": "Use the helper name j in the inner loop. Type the missing letter.", "code": "for i in range(2):\n    for ___ in range(2):\n        print(i + j)", "answers": ["j"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "for a in [\"big\", \"red\"]:\n    for b in [\"cat\", \"dog\"]:\n        print(a, b)", "options": ["big cat, big dog, red cat, red dog", "big red, cat dog", "big cat, red dog", "Error"], "answer": 0 },
+    { "type": "mcq", "prompt": "If an outer loop runs 5 times and an inner loop runs 2 times, how many total inner steps run?", "options": ["7", "5", "2", "10"], "answer": 3 },
+    { "type": "info", "title": "Lesson complete", "body": "Awesome! You mastered loops inside loops. Next, we will put everything together to build your own quiz game!" }
+  ]
+}
