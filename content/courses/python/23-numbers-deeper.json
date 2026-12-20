@@ -1,0 +1,29 @@
+{
+  "title": "Numbers deeper",
+  "description": "Use decimals, rounding, remainders, and powers.",
+  "icon": "flask",
+  "unit": "More about numbers",
+  "xp": 100,
+  "steps": [
+    { "type": "info", "title": "More than whole numbers", "body": "In lessons 3 and 7, you used + - * / and int() for whole numbers. Now let's look at decimals and special maths symbols!" },
+    { "type": "info", "body": "Numbers with a decimal point, like 3.5 or 2.0, are called floats. To turn text or a whole number into a decimal, use float().", "code": "price = float(\"4.5\")\nprint(price + 1)" },
+    { "type": "mcq", "prompt": "What does float(7) give?", "options": ["7", "7.0", "\"7\"", "Error"], "answer": 1, "explanation": "float() adds .0 to make a whole number into a decimal number." },
+    { "type": "info", "title": "Rounding numbers", "body": "Long decimals can look messy. Use round(number) to round a decimal to the nearest whole number.", "code": "print(round(3.7))\nprint(round(3.2))" },
+    { "type": "mcq", "prompt": "What does round(4.8) show?", "options": ["4", "4.8", "5", "4.0"], "answer": 2 },
+    { "type": "truefalse", "prompt": "float(\"2.5\") turns the text into a decimal number.", "answer": true },
+    { "type": "info", "title": "Floor division and remainder", "body": "Imagine sharing 7 apples fairly between 2 friends. Each friend gets 3 whole apples, and 1 apple is left over." },
+    { "type": "info", "body": "In Python, // gives the whole part (3), and % gives the leftover remainder (1). The % sign is called modulo.", "code": "print(7 // 2)\nprint(7 % 2)" },
+    { "type": "mcq", "prompt": "What does 10 // 3 show?", "options": ["3", "1", "3.33", "30"], "answer": 0, "explanation": "3 fits into 10 three whole times, with 1 left over." },
+    { "type": "mcq", "prompt": "What does 10 % 3 show?", "options": ["3", "0", "10", "1"], "answer": 3, "explanation": "After taking three 3s from 10, the leftover remainder is 1." },
+    { "type": "info", "body": "A neat trick: n % 2 is 0 for every even number (like 4 or 8), and 1 for every odd number (like 5 or 7)!" },
+    { "type": "fill", "prompt": "Find the leftover remainder when 9 is divided by 2. Type the missing symbol.", "code": "print(9 ___ 2)", "answers": ["%"] },
+    { "type": "info", "title": "Powers", "body": "To multiply a number by itself several times, use two stars: **. For example, 2 ** 3 means 2 * 2 * 2, which is 8.", "code": "print(2 ** 3)\nprint(5 ** 2)" },
+    { "type": "mcq", "prompt": "What does 3 ** 2 show on the screen?", "options": ["6", "9", "5", "8"], "answer": 1, "explanation": "3 ** 2 means 3 * 3, which equals 9." },
+    { "type": "truefalse", "prompt": "In Python, 4 ** 2 means 4 times 2.", "answer": false },
+    { "type": "order", "prompt": "Build the line that checks if num is even.", "tokens": ["if", "num % 2", "==", "0:"], "distractors": ["//"] },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "x = 11 // 4\ny = 11 % 4\nprint(x, y)", "options": ["2 3", "3 2", "2.75 3", "2 1"], "answer": 0, "explanation": "4 goes into 11 two times (8), leaving 3." },
+    { "type": "fill", "prompt": "Round 6.9 to the nearest whole number. Type the missing word.", "code": "print(___(6.9))", "answers": ["round"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "Which expression gives 16?", "options": ["4 * 2", "16 % 2", "2 ** 4", "32 // 4"], "answer": 2, "explanation": "2 ** 4 is 2 * 2 * 2 * 2, which is 16." },
+    { "type": "info", "title": "Lesson complete", "body": "Fantastic! You learned float(), round(), //, %, and **. Next, we will learn cleaner, faster ways to build text!" }
+  ]
+}
