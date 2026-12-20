@@ -1,0 +1,29 @@
+{
+  "title": "List shortcuts",
+  "description": "Build lists in one line and number items automatically.",
+  "icon": "bolt",
+  "unit": "Python shortcuts",
+  "xp": 130,
+  "steps": [
+    { "type": "info", "title": "Building lists faster", "body": "In lessons 13 and 14, you built a new list by making an empty list [] and using .append() inside a for loop. Python has a one line shortcut for that!" },
+    { "type": "info", "body": "Think of a factory belt that takes each item, changes it, and drops it straight into a box. In Python, this is called a list comprehension.", "code": "nums = [1, 2, 3]\ndoubled = [n * 2 for n in nums]\nprint(doubled)" },
+    { "type": "info", "body": "Read it from left to right: do n * 2 for every n in nums, inside square brackets [ ]. When it runs, the screen shows: [2, 4, 6]" },
+    { "type": "mcq", "prompt": "What does [x + 1 for x in [10, 20, 30]] show?", "options": ["[10, 20, 30]", "[11, 21, 31]", "[1, 1, 1]", "Error"], "answer": 1, "explanation": "It adds 1 to each number in the list and makes a new list." },
+    { "type": "mcq", "prompt": "What does [w.upper() for w in [\"cat\", \"dog\"]] give?", "options": ["['cat', 'dog']", "CAT DOG", "['CAT', 'DOG']", "Error"], "answer": 2 },
+    { "type": "truefalse", "prompt": "A list comprehension uses square brackets [ ] around the outside.", "answer": true },
+    { "type": "fill", "prompt": "Square every number in nums using a list comprehension. Type the missing word.", "code": "nums = [2, 3, 4]\nsquares = [n ** 2 ___ n in nums]", "answers": ["for"], "caseSensitive": true },
+    { "type": "info", "title": "Filtering inside the shortcut", "body": "You can also add an if test at the end of a list comprehension to keep only the items that pass!", "code": "nums = [1, 2, 3, 4, 5]\nevens = [n for n in nums if n % 2 == 0]\nprint(evens)" },
+    { "type": "mcq", "prompt": "What does the code above show on the screen?", "code": "nums = [1, 2, 3, 4, 5]\nevens = [n for n in nums if n % 2 == 0]\nprint(evens)", "options": ["[2, 4]", "[1, 3, 5]", "[True, False]", "[2, 4, 6]"], "answer": 0, "explanation": "Only 2 and 4 have remainder 0 when divided by 2." },
+    { "type": "mcq", "prompt": "What does [x for x in [3, 8, 2, 9] if x > 5] give?", "options": ["[3, 2]", "[8, 9, 5]", "[5]", "[8, 9]"], "answer": 3 },
+    { "type": "order", "prompt": "Build the list comprehension that triples each n in nums.", "tokens": ["[", "n * 3", "for n in nums", "]"], "distractors": ["append"] },
+    { "type": "info", "title": "Counting spots with enumerate", "body": "In a normal for loop, you get each item, not its spot number. Use enumerate(list) to get BOTH the spot number and the item together!", "code": "pets = [\"cat\", \"dog\"]\nfor i, pet in enumerate(pets):\n    print(i, pet)" },
+    { "type": "info", "body": "Remember counting starts at 0! When it runs, the screen shows: 0 cat, then 1 dog." },
+    { "type": "mcq", "prompt": "What is the first line printed by this code?", "code": "fruits = [\"apple\", \"banana\"]\nfor i, f in enumerate(fruits):\n    print(i, f)", "options": ["1 apple", "apple 0", "0 apple", "0 banana"], "answer": 2 },
+    { "type": "truefalse", "prompt": "enumerate() starts counting spot numbers at 1 by default.", "answer": false },
+    { "type": "fill", "prompt": "Get both the index and item from colors. Type the missing word.", "code": "colors = [\"red\", \"blue\"]\nfor i, c in ___(colors):\n    print(i, c)", "answers": ["enumerate"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "nums = [2, 3, 4]\nres = [x * 10 for x in nums if x > 2]\nprint(res)", "options": ["[30, 40]", "[20, 30, 40]", "[3, 4]", "[20]"], "answer": 0 },
+    { "type": "mcq", "prompt": "Which helper gives both the spot number and item in a for loop?", "options": ["range()", "sorted()", "len()", "enumerate()"], "answer": 3 },
+    { "type": "mcq", "prompt": "What does [len(w) for w in [\"hi\", \"apple\"]] give?", "options": ["[2, 5]", "['hi', 'apple']", "7", "[1, 4]"], "answer": 0 },
+    { "type": "info", "title": "Lesson complete", "body": "Awesome! You learned list comprehensions and enumerate() to write cleaner list code. Next, we will explore handy dictionary helpers!" }
+  ]
+}
