@@ -1,0 +1,28 @@
+{
+  "title": "Building a smart pet",
+  "description": "Combine classes, methods, lists, and files in a mini project.",
+  "icon": "target",
+  "xp": 150,
+  "steps": [
+    { "type": "info", "title": "Putting OOP to work", "body": "In lessons 41 and 42, you built classes with attributes and methods. Now let's combine a class with lists, random, and file saving!" },
+    { "type": "info", "body": "Let's design a Pet class that tracks name, energy, and a list of learned tricks!", "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.energy = 10\n        self.tricks = []" },
+    { "type": "mcq", "prompt": "When p = Pet(\"Pip\") runs, what is p.tricks at the start?", "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n        self.energy = 10\n        self.tricks = []", "options": ["None", "10", "[]", "Pip"], "answer": 2 },
+    { "type": "info", "title": "Teaching tricks and playing", "body": "Next, we add a learn(self, trick) method that appends to self.tricks, and a play(self) method that uses energy!", "code": "    def learn(self, trick):\n        self.tricks.append(trick)\n\n    def play(self):\n        if self.energy >= 3:\n            self.energy -= 3" },
+    { "type": "mcq", "prompt": "If p.energy is 10 and p.play() runs twice, what is p.energy?", "code": "p = Pet(\"Pip\")\np.play()\np.play()\nprint(p.energy)", "options": ["7", "10", "1", "4"], "answer": 3, "explanation": "10 minus 3 is 7, then 7 minus 3 is 4." },
+    { "type": "truefalse", "prompt": "If p.energy is 2, p.play() reduces energy below zero.", "answer": false },
+    { "type": "fill", "prompt": "Add the new trick to self.tricks. Type the missing word.", "code": "def learn(self, trick):\n    self.tricks.___(trick)", "answers": ["append"], "caseSensitive": true },
+    { "type": "info", "title": "Random trick show", "body": "Let's add a show_off(self) method using random.choice (lesson 21) if self.tricks is not empty!", "code": "import random\n\n    def show_off(self):\n        if len(self.tricks) > 0:\n            return random.choice(self.tricks)\n        return \"No tricks yet\"" },
+    { "type": "mcq", "prompt": "What does p.show_off() return if p has learned zero tricks?", "options": ["No tricks yet", "None", "Error", "[]"], "answer": 0 },
+    { "type": "truefalse", "prompt": "len(self.tricks) > 0 checks if the pet knows at least one trick.", "answer": true },
+    { "type": "order", "prompt": "Build the line that teaches p the trick \"roll\".", "tokens": ["p.learn(", "\"roll\"", ")"], "distractors": ["self,"] },
+    { "type": "info", "title": "Saving the pet report", "body": "Finally, we can write a summary method that saves the pet's name, energy, and joined tricks to a file!", "code": "    def save(self):\n        line = f\"{self.name}:{self.energy}\"\n        with open(\"pet.txt\", \"w\") as f:\n            f.write(line)" },
+    { "type": "mcq", "prompt": "If p.name is \"Pip\" and p.energy is 7, what does p.save() write to pet.txt?", "code": "line = f\"{self.name}:{self.energy}\"", "options": ["Pip 7", "Pip:7", "self.name:7", "Error"], "answer": 1 },
+    { "type": "fill", "prompt": "Save the formatted line into the open file f. Type the missing word.", "code": "with open(\"pet.txt\", \"w\") as f:\n    f.___(line)", "answers": ["write"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "p = Pet(\"Pip\")\np.learn(\"sit\")\np.learn(\"spin\")\nprint(\", \".join(p.tricks))", "options": ["['sit', 'spin']", "sit spin", "sit, spin", "2"], "answer": 2 },
+    { "type": "mcq", "prompt": "How many methods did we add to Pet in this lesson?", "options": ["1", "2", "3", "4"], "answer": 3, "explanation": "We added learn, play, show_off, and save (4 methods, plus __init__)." },
+    { "type": "mcq", "prompt": "What does p.energy equal if p = Pet(\"Pip\"); p.energy = 1; p.play()?", "options": ["1", "0", "-2", "4"], "answer": 0, "explanation": "Since 1 >= 3 is False, p.play() does not subtract 3." },
+    { "type": "mcq", "prompt": "Which Python feature bundled the pet's data and actions into one unit?", "options": ["A tuple", "A class", "A set", "A slice"], "answer": 1 },
+    { "type": "mcq", "prompt": "Are you ready for the huge 200 step grand finale in lesson 50?", "options": ["Let's do it!", "Yes, ready!", "Ready to build!", "Bring it on!"], "answer": 0 },
+    { "type": "info", "title": "Lesson complete", "body": "You finished 49 lessons! You built a full Pet class with methods, lists, random, and file saving. Next is Lesson 50: the ultimate 200 step Python Grand Finale!" }
+  ]
+}
