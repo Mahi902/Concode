@@ -16,7 +16,7 @@ export default function PlaygroundLocked() {
 
   return (
     <>
-      <TopBar back={{ to: href(), label: "Home" }} />
+      <TopBar />
       <main className="page">
         <section className="hero pg-hero">
           <Conny emotion={can ? "excited" : "curious"} size={96} />

@@ -10,7 +10,7 @@ export default function PlaygroundPicker() {
   const envs = useEnvs();
   return (
     <>
-      <TopBar back={{ to: href(), label: "Home" }} />
+      <TopBar />
       <main className="page">
         <section className="hero pg-hero">
           <Conny emotion="excited" size={96} />

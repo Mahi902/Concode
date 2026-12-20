@@ -47,7 +47,7 @@ export default function Home() {
       <TopBar />
       <main className="page home">
         <section className="hero">
-          <Conny emotion={emotion} size={96} key={emotion} />
+          <Conny emotion={emotion} size={118} key={emotion} />
           <div className="hero-text">
             <div className="bubble" key={say}>{say}</div>
           </div>

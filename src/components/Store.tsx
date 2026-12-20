@@ -33,7 +33,7 @@ export default function Store() {
   return (
     <section className="store" aria-label="Store">
       <div className="store-head">
-        <h2 className="panel-title">Store</h2>
+        <h2 className="panel-title">Spend your XP</h2>
         <span className="store-bal"><Icon name="bolt" size={18} /> {bal} XP to spend</span>
       </div>
       <p className="muted small">Spending XP never lowers your level, and badges you have earned stay yours.</p>

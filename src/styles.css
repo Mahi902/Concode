@@ -846,3 +846,63 @@ body.has-tabs .page { padding-bottom: 32px; }
 .home .course-list { gap: 10px; }
 @media (hover: hover) { .course:hover, .lesson:hover, .continue:hover, a.stat:hover { transform: none; } }
 .home .course:active, .continue:active { transform: scale(.98); }
+
+/* ===== Part 31: calmer, app-like skin ===== */
+body { background-image: none; }
+.app-shell { background: radial-gradient(110% 34% at 50% -2%, color-mix(in srgb, var(--fox) 14%, transparent), transparent 72%), var(--bg); }
+
+/* top bar: quiet, chips are flat tinted pills */
+.topbar { padding: 10px 16px 4px; }
+.brand { font-size: 1.7rem; }
+.back { display: inline-flex; align-items: center; gap: 2px; padding: 6px 14px 6px 8px; border-radius: 99px; background: var(--surface); border: 1.5px solid var(--line); font-size: .95rem; min-height: 40px; }
+.stats { gap: 6px; }
+.topbar .stat { border: 0; box-shadow: none; background: color-mix(in srgb, currentColor 13%, var(--surface)); padding: 5px 12px 5px 9px; border-radius: 99px; font-size: 1rem; }
+.topbar .stat .icon { width: 18px; height: 18px; }
+
+/* cards: soft and flat instead of chunky */
+.today, .panel, .level-card, .store-item, .course, .lesson, .badge-card, .summary > div, .locked-card, .pg-card, .env {
+  border-width: 1.5px; border-bottom-width: 1.5px; border-radius: 24px;
+  box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.course:active, .lesson:active { border-bottom-width: 1.5px; transform: scale(.98); }
+.home .course, .home .today { border-width: 1.5px; border-bottom-width: 1.5px; }
+.course-icon, .store-icon { box-shadow: none; }
+.course-icon.big { border-radius: 24px; }
+
+/* tab bar: Material-style pill behind the icon */
+.tabbar { background: color-mix(in srgb, var(--surface) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); box-shadow: none; padding-top: 6px; }
+.tab { background: none; min-height: 58px; gap: 3px; font-size: .74rem; font-weight: 800; }
+.tab.on { background: none; color: var(--fox); }
+.tab .tab-icon { width: 62px; height: 32px; border-radius: 16px; transition: background .2s, transform .2s; }
+.tab.on .tab-icon { background: color-mix(in srgb, var(--fox) 18%, transparent); }
+.tab:active .tab-icon { transform: scale(.92); }
+.tab .dot { right: 14px; }
+
+/* buttons: disabled really looks disabled */
+.btn:disabled, .btn.primary:disabled, .lesson-bar .btn:disabled { background: var(--line); border-color: var(--line); border-bottom-color: color-mix(in srgb, var(--muted) 30%, var(--line)); color: var(--muted); animation: none; filter: none; cursor: default; }
+
+/* lessons: slimmer progress, calmer choices */
+.lesson-top { padding: 14px 16px 6px; }
+.progress { height: 12px; box-shadow: none; }
+.progress-fill { min-width: 12px; }
+.progress-fill::after { top: 3px; height: 3px; }
+.choice { border-width: 2px; border-bottom-width: 4px; border-radius: 20px; padding: 14px 16px; font-size: 1.05rem; box-shadow: none; }
+.lesson-bar { box-shadow: 0 -1px 0 var(--line); }
+.coach { margin-bottom: 14px; }
+
+/* segmented switch (Inventory) */
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 16px 0 14px; background: color-mix(in srgb, var(--ink) 7%, var(--bg)); border-radius: 18px; }
+.seg button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; border-radius: 14px; background: transparent; color: var(--muted); font: 800 1.05rem var(--display); transition: background .2s, color .2s; }
+.seg button small { font: 800 .8rem var(--display); display: inline-flex; align-items: center; gap: 2px; padding: 1px 8px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--ink) 30%, transparent); }
+.inv .store { margin-top: 0; }
+.inv .summary { margin-top: 12px; }
+
+/* polish */
+.pg-hero { background: none; border: 0; box-shadow: none; padding: 4px 0 0; }
+.course-head { margin-bottom: 0; }
+.roadmap { margin-top: -8px; }
+@media (hover: none) {
+  .choice:not(.picked):not(.right):not(.wrong):hover { border-color: var(--line); background: var(--surface); }
+  .course:hover, .lesson:hover { border-color: var(--line); }
+}

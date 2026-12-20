@@ -1,16 +1,17 @@
+import { useState } from "react";
 import TopBar from "../components/TopBar";
 import BadgeArt from "../components/BadgeArt";
 import CountUp from "../components/CountUp";
 import Icon from "../components/Icon";
 import Store from "../components/Store";
 import { BADGES, GROUP_TITLES, levelInfo, type BadgeGroup, type Stats } from "../engine/badges";
-import { liveStreak, useProgress } from "../engine/progress";
-import { href } from "../router";
+import { balance, liveStreak, useProgress } from "../engine/progress";
 
 const GROUPS: BadgeGroup[] = ["xp", "streak", "lessons"];
 
 export default function Inventory() {
   const p = useProgress();
+  const [tab, setTab] = useState<"badges" | "store">("badges");
   const lvl = levelInfo(p.xp);
   const stats: Stats = {
     xp: p.xp,
@@ -22,9 +23,8 @@ export default function Inventory() {
 
   return (
     <>
-      <TopBar back={{ to: href(), label: "Home" }} />
-      <main className="page">
-        <h1 className="h1">Inventory</h1>
+      <TopBar />
+      <main className="page inv">
 
         <section className="level-card">
           <div className="level-num"><span>Level</span><strong><CountUp to={lvl.level} ms={600} /></strong></div>
@@ -40,11 +40,14 @@ export default function Inventory() {
           <div><strong><CountUp to={p.longestStreak} ms={600} /></strong><span>best streak</span></div>
         </div>
 
-        <Store />
+        <div className="seg" role="tablist" aria-label="Inventory">
+          <button role="tab" aria-selected={tab === "badges"} className={tab === "badges" ? "on" : ""} onClick={() => setTab("badges")}>Badges <small>{earned}/{BADGES.length}</small></button>
+          <button role="tab" aria-selected={tab === "store"} className={tab === "store" ? "on" : ""} onClick={() => setTab("store")}>Store <small><Icon name="bolt" size={12} /> {balance(p)}</small></button>
+        </div>
 
-        <p className="muted">{earned} of {BADGES.length} badges collected</p>
+        {tab === "store" && <Store />}
 
-        {GROUPS.map((g) => (
+        {tab === "badges" && GROUPS.map((g) => (
           <section key={g} className="badge-group">
             <h2 className="panel-title">{GROUP_TITLES[g]}</h2>
             <div className="badge-grid">

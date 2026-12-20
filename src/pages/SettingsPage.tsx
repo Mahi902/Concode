@@ -27,7 +27,7 @@ export default function SettingsPage() {
 
   return (
     <>
-      <TopBar back={{ to: href(), label: "Home" }} />
+      <TopBar />
       <main className="page settings">
         <h1 className="h1">Settings</h1>
 
