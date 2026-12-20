@@ -1,0 +1,32 @@
+# Concode certification: Worker API + live exam rooms (Durable Objects) + exam page (static assets).
+# Everything here fits the Cloudflare free plan.
+name = "concode-cert"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# The exam page. Files in ../web are served directly; /api/* goes to the Worker.
+[assets]
+directory = "../web"
+
+# One Durable Object per exam attempt. The free plan only allows SQLite-backed ones.
+[[durable_objects.bindings]]
+name = "EXAM_ROOM"
+class_name = "ExamRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ExamRoom"]
+
+# DATABASE_ID_PLACEHOLDER is replaced by scripts/bootstrap-d1.mjs when the workflow deploys.
+[[d1_databases]]
+binding = "DB"
+database_name = "concode-cert"
+database_id = "DATABASE_ID_PLACEHOLDER"
+
+[vars]
+PAPER_SIZE = "200"          # questions per exam (200 marks)
+PASS_ABOVE_PERCENT = "80"   # must score strictly above this
+TAB_GRACE_MS = "4000"       # a tab switch shorter than this is forgiven once
+DISCONNECT_GRACE_MS = "12000"
+ALLOWED_ORIGINS = ""        # comma-separated extra origins; the Worker's own origin is always allowed

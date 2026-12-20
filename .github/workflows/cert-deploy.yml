@@ -1,0 +1,63 @@
+name: Deploy certification
+
+# Deploys the Cloudflare Worker (API + live exams) and the exam page.
+# Does nothing until the two Cloudflare secrets exist, so pushing early never shows a red failure.
+on:
+  push:
+    branches: [main]
+    paths: ["cert/**", ".github/workflows/cert-deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: cert
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cert/worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Cloudflare secrets
+        id: chk
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Certification not deployed::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in Settings, Secrets and variables, Actions. See cert/SETUP.md."
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.chk.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: cert/worker/package-lock.json
+      - name: Install
+        if: steps.chk.outputs.ready == 'true'
+        run: npm ci
+      - name: Check the question bank
+        if: steps.chk.outputs.ready == 'true'
+        run: npm run verify
+      - name: Type check
+        if: steps.chk.outputs.ready == 'true'
+        run: npm run typecheck
+      - name: Find or create the D1 database
+        if: steps.chk.outputs.ready == 'true'
+        run: node scripts/bootstrap-d1.mjs
+      - name: Create tables
+        if: steps.chk.outputs.ready == 'true'
+        run: npx wrangler d1 execute concode-cert --remote --file=schema.sql
+      - name: Load the sample question bank
+        if: steps.chk.outputs.ready == 'true'
+        run: |
+          node scripts/make-seed-sql.mjs bank/sample-bank.json > /tmp/seed.sql
+          npx wrangler d1 execute concode-cert --remote --file=/tmp/seed.sql
+      - name: Deploy
+        if: steps.chk.outputs.ready == 'true'
+        run: npx wrangler deploy

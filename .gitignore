@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.local
 public/pyodide/
+
+cert/worker/.wrangler/
+cert/worker/.seed.sql
