@@ -1,0 +1,28 @@
+{
+  "title": "Object actions",
+  "description": "Add methods to classes so objects can act and update themselves.",
+  "icon": "bolt",
+  "xp": 140,
+  "steps": [
+    { "type": "info", "title": "Teaching an object tricks", "body": "In lesson 41, your objects held attributes like name and hp. Now let's give objects their own functions inside the class!" },
+    { "type": "info", "body": "A function defined inside a class is called a method. Just like __init__, every method takes self as its first parameter.", "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n    def bark(self):\n        print(f\"{self.name} says woof!\")" },
+    { "type": "info", "body": "Call a method using the object name, a dot, and round brackets: d.bark(). Python passes d as self automatically!", "code": "d = Dog(\"Rex\")\nd.bark()" },
+    { "type": "mcq", "prompt": "What does d.bark() show on the screen?", "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n    def bark(self):\n        print(f\"{self.name} says woof!\")\n\nd = Dog(\"Rex\")\nd.bark()", "options": ["Dog says woof!", "self says woof!", "Rex says woof!", "Error"], "answer": 2 },
+    { "type": "truefalse", "prompt": "A method is a function that lives inside a class.", "answer": true },
+    { "type": "fill", "prompt": "Pass self into the jump method. Type the missing word.", "code": "class Player:\n    def jump(___):\n        print(\"Jump!\")", "answers": ["self"], "caseSensitive": true },
+    { "type": "info", "title": "Changing self inside a method", "body": "Methods can also take extra parameters and update the object's own attributes using self!", "code": "class Bank:\n    def __init__(self, coins):\n        self.coins = coins\n    def add(self, amount):\n        self.coins += amount" },
+    { "type": "mcq", "prompt": "What does b.coins equal after b = Bank(10); b.add(5)?", "code": "b = Bank(10)\nb.add(5)\nprint(b.coins)", "options": ["15", "10", "5", "Error"], "answer": 0, "explanation": "b.add(5) adds 5 to self.coins, changing 10 to 15." },
+    { "type": "mcq", "prompt": "When calling b.add(5), how many arguments do you write inside the brackets?", "options": ["2 (self and 5)", "0", "3", "1 (just 5)"], "answer": 3, "explanation": "Python fills in self automatically, so you only pass 5." },
+    { "type": "truefalse", "prompt": "When calling a method, you must type self inside the brackets.", "answer": false },
+    { "type": "order", "prompt": "Build the line that calls the heal method with 20 on hero.", "tokens": ["hero.heal(", "20", ")"], "distractors": ["self,"] },
+    { "type": "info", "title": "Returning values from methods", "body": "Methods can use return from lesson 19 to send an answer back!", "code": "class Box:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n    def area(self):\n        return self.w * self.h" },
+    { "type": "mcq", "prompt": "What does Box(3, 4).area() return?", "code": "b = Box(3, 4)\nprint(b.area())", "options": ["7", "12", "34", "Error"], "answer": 1 },
+    { "type": "fill", "prompt": "Call the reset method on game. Type the missing word.", "code": "game = Game()\ngame.___()", "answers": ["reset"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "class Counter:\n    def __init__(self):\n        self.n = 0\n    def step(self):\n        self.n += 1\n\nc = Counter()\nc.step()\nc.step()\nprint(c.n)", "options": ["0", "1", "2", "Error"], "answer": 2 },
+    { "type": "mcq", "prompt": "What is a function defined inside a class called?", "options": ["An attribute", "A module", "A tuple", "A method"], "answer": 3 },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "class Pet:\n    def __init__(self, hunger):\n        self.hunger = hunger\n    def eat(self):\n        self.hunger -= 2\n\np = Pet(5)\np.eat()\nprint(p.hunger)", "options": ["3", "5", "7", "2"], "answer": 0 },
+    { "type": "mcq", "prompt": "Which line defines a method named run inside a class?", "options": ["def run():", "def run(self):", "method run(self):", "run(self):"], "answer": 1 },
+    { "type": "mcq", "prompt": "If self.hp is 10, what does self.hp += 5 make it?", "options": ["5", "10", "15", "50"], "answer": 2 },
+    { "type": "info", "title": "Lesson complete", "body": "Great work! Your objects can now store data AND perform actions with methods. Next, we will learn zip(), reversing, and step slicing!" }
+  ]
+}
