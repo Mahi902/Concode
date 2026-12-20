@@ -1,0 +1,28 @@
+{
+  "title": "Your quiz game",
+  "description": "Build a quiz game using dictionaries, loops, and functions.",
+  "icon": "crown",
+  "xp": 130,
+  "steps": [
+    { "type": "info", "title": "Project: Quiz game", "body": "In lesson 20, you built a number guessing game. Now let's build a real quiz game using dictionaries, functions, and loops!" },
+    { "type": "info", "body": "We will build it in small pieces. First, we store each question and its right answer inside a dictionary, just like in lesson 26.", "code": "quiz = {\n    \"2 + 2\": \"4\",\n    \"Cat sound\": \"meow\"\n}" },
+    { "type": "mcq", "prompt": "In the quiz dictionary above, what is quiz[\"Cat sound\"]?", "code": "quiz = {\n    \"2 + 2\": \"4\",\n    \"Cat sound\": \"meow\"\n}", "options": ["Cat sound", "4", "meow", "Error"], "answer": 2 },
+    { "type": "info", "title": "Step 2: A check function", "body": "Next, let's make a function from lesson 19 that checks one answer. It takes the user's guess and the right answer, and returns True or False.", "code": "def check(guess, right):\n    clean = guess.strip().lower()\n    return clean == right" },
+    { "type": "info", "body": "Notice .strip().lower() from lessons 8 and 24! If the player types \" MEOW \", it turns into \"meow\" so fair answers count." },
+    { "type": "mcq", "prompt": "What does check(\"  Meow \", \"meow\") return?", "code": "def check(guess, right):\n    clean = guess.strip().lower()\n    return clean == right", "options": ["True", "False", "meow", "Error"], "answer": 0 },
+    { "type": "truefalse", "prompt": "Using .strip().lower() helps ignore extra spaces and capital letters.", "answer": true },
+    { "type": "fill", "prompt": "Return whether clean equals right. Type the missing word.", "code": "def check(guess, right):\n    clean = guess.strip().lower()\n    ___ clean == right", "answers": ["return"], "caseSensitive": true },
+    { "type": "info", "title": "Step 3: Asking every question", "body": "Now we use a for loop over the quiz dictionary and keep a score box starting at 0.", "code": "score = 0\nfor q in quiz:\n    ans = input(q + \": \")\n    if check(ans, quiz[q]):\n        score += 1" },
+    { "type": "mcq", "prompt": "Inside the loop above, what is quiz[q]?", "code": "for q in quiz:\n    ans = input(q + \": \")\n    if check(ans, quiz[q]):\n        score += 1", "options": ["The question text", "The player's score", "The number 0", "The right answer for question q"], "answer": 3 },
+    { "type": "mcq", "prompt": "What happens when check(ans, quiz[q]) returns False?", "options": ["score goes up by 1", "score stays the same", "The loop breaks", "Error"], "answer": 1 },
+    { "type": "order", "prompt": "Build the line that adds 1 to score.", "tokens": ["score", "+=", "1"], "distractors": ["=="] },
+    { "type": "info", "title": "Step 4: Showing the result", "body": "After the loop finishes, we print the final score using an f-string and len(quiz) to show the total questions!", "code": "print(f\"You got {score} out of {len(quiz)}!\")" },
+    { "type": "mcq", "prompt": "If quiz has 2 questions and score is 2, what does that line print?", "code": "print(f\"You got {score} out of {len(quiz)}!\")", "options": ["You got 2 out of 2!", "You got score out of 2!", "You got 2 out of quiz!", "Error"], "answer": 0 },
+    { "type": "truefalse", "prompt": "len(quiz) tells us how many questions are in the quiz dictionary.", "answer": true },
+    { "type": "info", "title": "Bonus: Safety net", "body": "What if you make a maths quiz and use int(input())? Wrap it in try and except from lesson 27 so a typo never crashes the game!" },
+    { "type": "mcq", "prompt": "What does this whole mini quiz show if the player types 4?", "code": "quiz = {\"2 + 2\": \"4\"}\nscore = 0\nfor q in quiz:\n    if \"4\" == quiz[q]:\n        score += 1\nprint(f\"Score: {score}\")", "options": ["Score: 0", "Score: 4", "Score: 1", "Error"], "answer": 2 },
+    { "type": "fill", "prompt": "Get the total number of questions in quiz. Type the missing word.", "code": "total = ___(quiz)", "answers": ["len"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "Which three tools did we combine to build the quiz game?", "options": ["Dictionaries, functions, and for loops", "Only print and input", "import random and while True", "float() and round()"], "answer": 0 },
+    { "type": "info", "title": "Lesson complete", "body": "You finished 30 lessons! You built a real quiz game with dictionaries, functions, and loops. Next, we will learn how to work with tuples and sets!" }
+  ]
+}
