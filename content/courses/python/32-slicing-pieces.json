@@ -1,0 +1,28 @@
+{
+  "title": "Slicing pieces",
+  "description": "Grab parts of lists and strings with slices and negative spots.",
+  "icon": "bolt",
+  "xp": 120,
+  "steps": [
+    { "type": "info", "title": "Counting backwards", "body": "In lessons 13 and 17, you picked the first item with [0]. What if you want the very LAST item without counting how long the list is?" },
+    { "type": "info", "body": "Python lets you count backwards from the end using negative numbers! Spot -1 is the last item, and -2 is second from the end.", "code": "pets = [\"cat\", \"dog\", \"fish\"]\nprint(pets[-1])\nprint(pets[-2])" },
+    { "type": "mcq", "prompt": "What does pets[-1] show for pets = [\"cat\", \"dog\", \"fish\"]?", "options": ["cat", "fish", "dog", "Error"], "answer": 1 },
+    { "type": "mcq", "prompt": "What does word[-1] show for word = \"Python\"?", "options": ["P", "y", "n", "o"], "answer": 2 },
+    { "type": "truefalse", "prompt": "Negative index -1 always gives the last item of a list or string.", "answer": true },
+    { "type": "info", "title": "Cutting a slice", "body": "Imagine slicing a loaf of bread to take out two middle pieces. In Python, write list[start:stop] with a colon inside square brackets!", "code": "nums = [10, 20, 30, 40, 50]\nprint(nums[1:4])" },
+    { "type": "info", "body": "Just like range(1, 4) in lesson 15, a slice starts at start and stops BEFORE stop! So nums[1:4] gives [20, 30, 40]." },
+    { "type": "mcq", "prompt": "What does letters[0:2] show for letters = [\"a\", \"b\", \"c\", \"d\"]?", "code": "letters = [\"a\", \"b\", \"c\", \"d\"]\nprint(letters[0:2])", "options": ["['a', 'b']", "['a', 'b', 'c']", "['b', 'c']", "['a']"], "answer": 0, "explanation": "It grabs spot 0 and spot 1, stopping before spot 2." },
+    { "type": "fill", "prompt": "Grab the last letter of name using a negative index. Type the missing number.", "code": "name = \"Mia\"\nprint(name[___])", "answers": ["-1"] },
+    { "type": "info", "title": "Shortcuts at the ends", "body": "If you leave out the start number like word[:3], Python starts at 0. If you leave out the stop number like word[2:], it goes all the way to the end!", "code": "word = \"coding\"\nprint(word[:3])\nprint(word[3:])" },
+    { "type": "mcq", "prompt": "What does \"coding\"[:3] show?", "options": ["codi", "ing", "od", "cod"], "answer": 3 },
+    { "type": "mcq", "prompt": "What does \"coding\"[3:] show?", "options": ["cod", "ing", "ding", "od"], "answer": 1 },
+    { "type": "truefalse", "prompt": "Slicing a list changes the original list.", "answer": false },
+    { "type": "order", "prompt": "Build the line that prints the first two items of pets.", "tokens": ["print(", "pets[:2]", ")"], "distractors": ["pets[2:]"] },
+    { "type": "info", "body": "Be careful! A slice always stops before the second number, even when you slice a string." },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "nums = [5, 6, 7, 8]\nprint(nums[1:3])", "options": ["[6, 7]", "[5, 6, 7]", "[6, 7, 8]", "[7, 8]"], "answer": 0 },
+    { "type": "fill", "prompt": "Slice from spot 2 to the end of items. Type the missing symbol.", "code": "items = [1, 2, 3, 4]\nprint(items[2___])", "answers": [":"] },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "word = \"apple\"\nprint(word[-2])", "options": ["p", "e", "l", "a"], "answer": 2, "explanation": "-1 is e, so -2 is l." },
+    { "type": "mcq", "prompt": "Which slice gets the first 4 letters of text?", "options": ["text[1:4]", "text[4:]", "text[-4]", "text[:4]"], "answer": 3 },
+    { "type": "info", "title": "Lesson complete", "body": "Awesome! You can now grab the end with -1 and cut slices with [start:stop]. Next, we will learn more handy string and list tricks!" }
+  ]
+}
