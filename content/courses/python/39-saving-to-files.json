@@ -1,0 +1,29 @@
+{
+  "title": "Saving to files",
+  "description": "Write notes to a file and read them back later.",
+  "icon": "flask",
+  "unit": "Working with files",
+  "xp": 130,
+  "steps": [
+    { "type": "info", "title": "Remembering forever", "body": "When a Python program stops, variables and lists disappear! To keep high scores or notes saved on the computer, we write them to a file." },
+    { "type": "info", "body": "Think of writing in a notebook and closing the cover when you finish. In Python, we use with open(\"notes.txt\", \"w\") as f:", "code": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"Hello file!\")" },
+    { "type": "info", "body": "\"w\" stands for write mode, and f.write() puts text inside. The word with automatically closes the file safely when the indented lines finish!" },
+    { "type": "mcq", "prompt": "What does \"w\" mean in open(\"notes.txt\", \"w\")?", "options": ["Wait mode", "Write mode", "Word mode", "Wrong mode"], "answer": 1 },
+    { "type": "mcq", "prompt": "Why do we use the word with when opening a file?", "options": ["It prints the file automatically", "It sorts the words inside", "It closes the file automatically when done", "It deletes the file after reading"], "answer": 2 },
+    { "type": "truefalse", "prompt": "Using \"w\" mode creates the file if it does not exist yet.", "answer": true },
+    { "type": "info", "body": "Be careful! Opening a file in \"w\" mode erases old text inside it first. To add new text to the end without erasing, use \"a\" for append mode!" },
+    { "type": "fill", "prompt": "Write \"Hi\" into the open file f. Type the missing word.", "code": "with open(\"msg.txt\", \"w\") as f:\n    f.___(\"Hi\")", "answers": ["write"], "caseSensitive": true },
+    { "type": "info", "title": "Reading from a file", "body": "To read text back from a file, open it with \"r\" (read mode) and call f.read()!", "code": "with open(\"notes.txt\", \"r\") as f:\n    text = f.read()\nprint(text)" },
+    { "type": "mcq", "prompt": "What does \"r\" stand for in open(\"notes.txt\", \"r\")?", "options": ["Remove", "Repeat", "Read", "Random"], "answer": 2 },
+    { "type": "truefalse", "prompt": "f.read() brings back the text stored inside the file.", "answer": true },
+    { "type": "order", "prompt": "Build the line that opens data.txt for reading as f.", "tokens": ["with", "open(\"data.txt\", \"r\")", "as f:"], "distractors": ["f.write()"] },
+    { "type": "info", "title": "Reading line by line", "body": "If a file has several lines, you can loop straight over f with a for loop and use .strip() from lesson 24 to clean invisible line breaks!", "code": "with open(\"names.txt\", \"r\") as f:\n    for line in f:\n        print(line.strip())" },
+    { "type": "mcq", "prompt": "What happens if you try to open a missing file in \"r\" mode?", "options": ["It creates an empty file", "It returns None", "It prints 0", "Error"], "answer": 3, "explanation": "Read mode needs the file to exist, or Python raises an error (which try/except can catch!)." },
+    { "type": "fill", "prompt": "Open score.txt in read mode. Type the missing letter.", "code": "with open(\"score.txt\", \"___\") as f:\n    print(f.read())", "answers": ["r"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "Which mode adds new text to the end of a file without erasing old text?", "options": ["\"a\"", "\"w\"", "\"r\"", "\"e\""], "answer": 0, "explanation": "\"a\" stands for append, which adds onto the end." },
+    { "type": "mcq", "prompt": "What does this show if score.txt holds \"100\"?", "code": "with open(\"score.txt\", \"r\") as f:\n    best = int(f.read())\nprint(best + 50)", "options": ["10050", "150", "100", "Error"], "answer": 1 },
+    { "type": "mcq", "prompt": "Which method writes text into an opened file f?", "options": ["f.save()", "f.put()", "f.write()", "f.add()"], "answer": 2 },
+    { "type": "mcq", "prompt": "What does \"w\" mode do if the file already has text inside?", "options": ["It keeps the old text", "It asks for permission", "It causes an error", "It replaces the old text"], "answer": 3 },
+    { "type": "info", "title": "Lesson complete", "body": "Awesome! You can now save and read files with open(), \"w\", \"a\", and \"r\". Next, we will put everything together to build a text adventure game!" }
+  ]
+}
