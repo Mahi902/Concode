@@ -1,7 +1,8 @@
 import CourseLogo from "../components/CourseLogo";
 import { getCourse } from "../content/loader";
 import { href } from "../router";
-import { lessonKey, unlockedCount, useProgress } from "../engine/progress";
+import CourseSeal from "../components/CourseSeal";
+import { courseFinished, lessonKey, unlockedCount, useProgress } from "../engine/progress";
 import { CourseIcon } from "../components/Icon";
 import Icon from "../components/Icon";
 import TopBar from "../components/TopBar";
@@ -36,6 +37,7 @@ export default function CoursePage({ courseId }: { courseId: string }) {
   const open = unlockedCount(course.id, course.lessons.map((l) => l.id), p); // lessons you may open
   const doneCount = course.lessons.filter((l) => p.completed[lessonKey(course.id, l.id)]).length;
   const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  const finished = courseFinished(course.id, course.lessons.map((l) => l.id), p);
 
   // Lay out banners and nodes top to bottom.
   const spots: Spot[] = [];
@@ -70,10 +72,11 @@ export default function CoursePage({ courseId }: { courseId: string }) {
             {total > 0 && (
               <div className="course-meter" aria-label={`${doneCount} of ${total} lessons finished`}>
                 <div className="course-meter-bar"><span style={{ width: `${pct}%` }} /></div>
-                <span className="course-meter-text">{doneCount} / {total}</span>
+                <span className="course-meter-text">{finished ? "Finished" : `${doneCount} / ${total}`}</span>
               </div>
             )}
           </div>
+          {finished && <CourseSeal courseId={course.id} size={56} />}
         </div>
 
         {total === 0 ? (

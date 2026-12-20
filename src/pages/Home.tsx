@@ -1,6 +1,6 @@
 import { courses } from "../content/loader";
 import { href } from "../router";
-import { dayKey, dismissBroken, dismissShielded, lessonKey, liveStreak, streakAtRisk, unlockedCount, useProgress, xpToday, type Progress } from "../engine/progress";
+import { dayKey, dismissBroken, dismissShielded, courseFinished, lessonKey, liveStreak, streakAtRisk, unlockedCount, useProgress, xpToday, type Progress } from "../engine/progress";
 import { levelInfo } from "../engine/badges";
 import { useSettings } from "../engine/settings";
 import { CourseIcon } from "../components/Icon";
@@ -8,6 +8,7 @@ import Icon from "../components/Icon";
 import GoalRing from "../components/GoalRing";
 import TopBar from "../components/TopBar";
 import CourseLogo from "../components/CourseLogo";
+import CourseSeal from "../components/CourseSeal";
 import Conny from "../mascot/Conny";
 import type { Emotion } from "../mascot/emotions";
 import { lineFor } from "../mascot/lines";
@@ -90,11 +91,13 @@ export default function Home() {
             {courses.map((c, i) => {
               const done = c.lessons.filter((l) => p.completed[lessonKey(c.id, l.id)]).length;
               const pct = c.lessons.length ? Math.round((done / c.lessons.length) * 100) : 0;
+              const finished = courseFinished(c.id, c.lessons.map((l) => l.id), p);
               return (
-                <a key={c.id} className="box" href={href("course", c.id)} style={{ ["--accent" as string]: c.color, ["--i" as string]: i }}>
+                <a key={c.id} className={`box${finished ? " sealed" : ""}`} href={href("course", c.id)} style={{ ["--accent" as string]: c.color, ["--i" as string]: i }}>
+                  {finished && <CourseSeal courseId={c.id} />}
                   <CourseLogo course={c} size={96} />
                   <strong>{c.title}</strong>
-                  <small>{done} of {c.lessons.length} lessons</small>
+                  <small>{finished ? "Finished" : `${done} of ${c.lessons.length} lessons`}</small>
                   <span className="box-bar" aria-hidden="true"><span style={{ width: `${pct}%` }} /></span>
                 </a>
               );

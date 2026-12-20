@@ -931,3 +931,12 @@ body { background-image: none; }
 .dialog .modal-actions { flex-direction: column-reverse; gap: 8px; }
 .dialog .modal-actions .btn { flex: none; width: 100%; padding: 12px 18px; }
 .dialog .modal-title { font-size: 1.6rem; }
+
+/* Finished course: the final badge stamped on the card, everything else still works. */
+.box { position: relative; }
+.box.sealed { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.box.sealed small { color: var(--good); font-weight: 800; }
+.course-seal { position: relative; display: inline-grid; place-items: center; flex: none; }
+.box > .course-seal { position: absolute; top: 10px; right: 10px; transform: rotate(8deg); animation: medalin .9s var(--pop) backwards; }
+.course-seal .seal-check { position: absolute; right: -4px; bottom: -4px; width: 22px; height: 22px; border-radius: 99px; display: grid; place-items: center; background: var(--good); color: #fff; border: 2px solid var(--surface); }
+.course-seal .seal-tick { display: grid; place-items: center; border-radius: 99px; background: var(--good); color: #fff; }

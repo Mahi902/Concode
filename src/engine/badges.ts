@@ -60,12 +60,17 @@ export const BADGES: BadgeDef[] = [
   { id: "python-master", name: "Python Master", how: "Finish the crown lesson, the last lesson of the Python course", tier: "master", icon: "crown", group: "master", target: 1, value: (s) => s.pythonMaster },
 ];
 
+export const finalBadgeOf = (courseId: string) => badgeById(COURSE_FINAL_BADGE[courseId] ?? "");
+
 export const GROUP_TITLES: Record<BadgeGroup, string> = {
   xp: "XP badges",
   streak: "Streak badges",
   lessons: "Learning badges",
   master: "Master badge",
 };
+
+/** The badge that seals a course once every lesson in it is finished: course id -> badge id. */
+export const COURSE_FINAL_BADGE: Record<string, string> = { python: "python-master" };
 
 export const badgeById = (id: string) => BADGES.find((b) => b.id === id);
 

@@ -201,6 +201,10 @@ export function unlockedCount(courseId: string, lessonIds: string[], p: Progress
   return Math.min(done + 1, lessonIds.length);
 }
 
+/** True when every lesson of the course is finished. */
+export const courseFinished = (courseId: string, lessonIds: string[], p: Progress): boolean =>
+  lessonIds.length > 0 && lessonIds.every((id) => p.completed[lessonKey(courseId, id)]);
+
 /** A short copy-able code holding all progress. */
 export function exportProgress(): string {
   return btoa(JSON.stringify(state));
