@@ -1,0 +1,29 @@
+{
+  "title": "Blueprints and objects",
+  "description": "Create your own object blueprints using classes.",
+  "icon": "rocket",
+  "unit": "Classes and objects",
+  "xp": 140,
+  "steps": [
+    { "type": "info", "title": "Building your own types", "body": "In lessons 19 and 26, you used dictionaries to hold a player's data and functions to run actions. Python lets you bundle data and actions together!" },
+    { "type": "info", "body": "Think of a cookie cutter and the cookies it makes. The blueprint is called a class, and each thing you make from it is an object." },
+    { "type": "info", "body": "We start a blueprint with the word class and a capital letter name, plus a special setup function called __init__.", "code": "class Pet:\n    def __init__(self, name):\n        self.name = name" },
+    { "type": "info", "body": "The word self means THIS object being built right now. Here, self.name = name saves the name inside that pet!" },
+    { "type": "mcq", "prompt": "What does this code show on the screen?", "code": "class Pet:\n    def __init__(self, name):\n        self.name = name\n\np = Pet(\"Milo\")\nprint(p.name)", "options": ["Pet", "self", "Milo", "Error"], "answer": 2, "explanation": "p is a Pet object, and p.name reads the name stored inside it." },
+    { "type": "truefalse", "prompt": "In Python, class names usually start with a capital letter.", "answer": true },
+    { "type": "fill", "prompt": "Start a new blueprint called Dog. Type the missing word.", "code": "___ Dog:\n    def __init__(self, age):\n        self.age = age", "answers": ["class"], "caseSensitive": true },
+    { "type": "info", "title": "Adding more details", "body": "Just like any function, __init__ can take several inputs and save each one on self using a dot!", "code": "class Hero:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\nh = Hero(\"Aria\", 100)\nprint(h.hp)" },
+    { "type": "mcq", "prompt": "What does print(h.hp) show in the code above?", "options": ["Aria", "100", "Hero", "Error"], "answer": 1 },
+    { "type": "mcq", "prompt": "What is the first parameter inside __init__ always named?", "options": ["init", "class", "this", "self"], "answer": 3 },
+    { "type": "truefalse", "prompt": "You can make two different Pet objects from the same Pet class.", "answer": true },
+    { "type": "order", "prompt": "Build the line that creates a Pet named \"Luna\".", "tokens": ["cat", "=", "Pet(\"Luna\")"], "distractors": ["class"] },
+    { "type": "info", "title": "Changing object attributes", "body": "The values saved inside an object are called attributes. You can change them anytime using a dot and =!", "code": "h = Hero(\"Aria\", 100)\nh.hp = 85\nprint(h.hp)" },
+    { "type": "mcq", "prompt": "What does print(h.hp) show at the end of that code?", "code": "h = Hero(\"Aria\", 100)\nh.hp = 85\nprint(h.hp)", "options": ["85", "100", "185", "Error"], "answer": 0 },
+    { "type": "fill", "prompt": "Save speed inside the object using self. Type the missing word.", "code": "class Car:\n    def __init__(self, speed):\n        ___.speed = speed", "answers": ["self"], "caseSensitive": true },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "class Box:\n    def __init__(self, item):\n        self.item = item\n\na = Box(\"pen\")\nb = Box(\"book\")\nprint(a.item, b.item)", "options": ["pen pen", "book book", "pen book", "Box Box"], "answer": 2 },
+    { "type": "mcq", "prompt": "Which symbol reads an attribute like p.name from an object?", "options": [":", "[]", "->", "."], "answer": 3 },
+    { "type": "mcq", "prompt": "What is the special setup function inside a class called?", "options": ["__init__", "start()", "setup()", "create()"], "answer": 0 },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "class Score:\n    def __init__(self, pts):\n        self.pts = pts\n\ns = Score(10)\ns.pts += 5\nprint(s.pts)", "options": ["10", "15", "5", "Error"], "answer": 1 },
+    { "type": "info", "title": "Lesson complete", "body": "Awesome! You learned how to build classes, __init__, and objects. Next, we will give your objects their own built in actions!" }
+  ]
+}
