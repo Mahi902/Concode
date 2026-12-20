@@ -1,0 +1,28 @@
+{
+  "title": "More string and list tricks",
+  "description": "Search text, count matches, and edit lists at any spot.",
+  "icon": "flask",
+  "xp": 120,
+  "steps": [
+    { "type": "info", "title": "Searching inside text", "body": "In lesson 18, you used in to check if an item was inside a list. You can use in on text too, to check if a word or letter is inside!" },
+    { "type": "info", "body": "You can also count how many times a piece appears with .count(), or check the start of text with .startswith().", "code": "msg = \"banana\"\nprint(\"na\" in msg)\nprint(msg.count(\"a\"))\nprint(msg.startswith(\"ba\"))" },
+    { "type": "mcq", "prompt": "What does \"banana\".count(\"a\") show?", "options": ["2", "3", "1", "6"], "answer": 1 },
+    { "type": "mcq", "prompt": "What does \"cat\" in \"caterpillar\" give?", "options": ["False", "cat", "True", "0"], "answer": 2 },
+    { "type": "truefalse", "prompt": "\"hello\".startswith(\"hi\") returns True.", "answer": false },
+    { "type": "fill", "prompt": "Count how many times \"o\" appears in word. Type the missing word.", "code": "word = \"moon\"\nprint(word.___(\"o\"))", "answers": ["count"], "caseSensitive": true },
+    { "type": "info", "title": "Inserting and popping", "body": "In lesson 13, .append() added to the END of a list. Use .insert(spot, item) to put an item at any spot you choose!", "code": "pets = [\"cat\", \"fish\"]\npets.insert(1, \"dog\")\nprint(pets)" },
+    { "type": "info", "body": "When it runs, \"dog\" slides into spot 1, pushing \"fish\" right: ['cat', 'dog', 'fish']." },
+    { "type": "mcq", "prompt": "What does pets become after pets = [\"a\", \"c\"]; pets.insert(1, \"b\")?", "code": "pets = [\"a\", \"c\"]\npets.insert(1, \"b\")\nprint(pets)", "options": ["['a', 'b', 'c']", "['b', 'a', 'c']", "['a', 'c', 'b']", "['a', 'b']"], "answer": 0 },
+    { "type": "info", "title": "Popping an item out", "body": "To remove an item by its spot number and get it back, use .pop(spot). With empty brackets .pop(), it removes the LAST item!", "code": "nums = [10, 20, 30]\nlast = nums.pop()\nprint(last)\nprint(nums)" },
+    { "type": "mcq", "prompt": "What does print(last) show in the code above?", "code": "nums = [10, 20, 30]\nlast = nums.pop()\nprint(last)", "options": ["10", "20", "[10, 20]", "30"], "answer": 3 },
+    { "type": "truefalse", "prompt": "pets.pop(0) removes and returns the first item in pets.", "answer": true },
+    { "type": "fill", "prompt": "Put \"red\" at spot 0 of colors. Type the missing word.", "code": "colors = [\"blue\"]\ncolors.___(0, \"red\")", "answers": ["insert"], "caseSensitive": true },
+    { "type": "order", "prompt": "Build the line that removes the last item of bag.", "tokens": ["bag.pop()"], "distractors": ["bag.insert()", "bag.remove()"] },
+    { "type": "info", "title": "Finding a spot", "body": "Want to know which spot number an item sits at? Use .index(item) on a list, or .find(text) on a string!", "code": "pets = [\"cat\", \"dog\", \"fish\"]\nprint(pets.index(\"dog\"))" },
+    { "type": "mcq", "prompt": "What does pets.index(\"dog\") show for [\"cat\", \"dog\", \"fish\"]?", "options": ["2", "1", "0", "dog"], "answer": 1 },
+    { "type": "mcq", "prompt": "What does \"hello\".find(\"e\") show?", "options": ["2", "0", "1", "-1"], "answer": 2, "explanation": "h is at spot 0, so e is at spot 1." },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "items = [\"a\", \"b\", \"c\"]\nitems.pop(1)\nprint(items)", "options": ["['a', 'c']", "['b', 'c']", "['a', 'b']", "['b']"], "answer": 0 },
+    { "type": "mcq", "prompt": "Which trick checks if a string starts with \"Mr\"?", "options": [".count(\"Mr\")", ".find(\"Mr\")", ".insert(\"Mr\")", ".startswith(\"Mr\")"], "answer": 3 },
+    { "type": "info", "title": "Lesson complete", "body": "Great job! You learned .count(), .startswith(), .find(), .insert(), .pop(), and .index(). Next, we will learn smart function inputs and None!" }
+  ]
+}
