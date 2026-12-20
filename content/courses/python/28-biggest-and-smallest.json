@@ -1,0 +1,29 @@
+{
+  "title": "Biggest and smallest",
+  "description": "Find the smallest, biggest, total, and sorted list.",
+  "icon": "trophy",
+  "unit": "Smart list tools",
+  "xp": 110,
+  "steps": [
+    { "type": "info", "title": "Quick list helpers", "body": "In lessons 13 and 14, you used a for loop to add up numbers in a list. Python actually has built in helpers that do that work in one word!" },
+    { "type": "info", "body": "Use min(list) to find the smallest item, max(list) to find the biggest item, and sum(list) to add all numbers together.", "code": "scores = [12, 5, 20, 8]\nprint(min(scores))\nprint(max(scores))\nprint(sum(scores))" },
+    { "type": "info", "body": "When it runs, the screen shows 5, then 20, then 45. No loop needed!" },
+    { "type": "mcq", "prompt": "What does max([4, 9, 2, 7]) show?", "options": ["2", "9", "22", "4"], "answer": 1 },
+    { "type": "mcq", "prompt": "What does sum([10, 5, 3]) show?", "options": ["10", "3", "18", "15"], "answer": 2 },
+    { "type": "truefalse", "prompt": "min([8, 3, 6]) returns 3.", "answer": true },
+    { "type": "fill", "prompt": "Find the smallest number in nums. Type the missing word.", "code": "nums = [14, 6, 9]\nprint(___(nums))", "answers": ["min"], "caseSensitive": true },
+    { "type": "info", "title": "Sorting without changing", "body": "In lesson 18, pets.sort() changed the original list forever. What if you want a sorted copy and want to keep the original list safe?" },
+    { "type": "info", "body": "Use sorted(list)! It hands back a brand new sorted list, leaving your first list untouched.", "code": "nums = [3, 1, 2]\nordered = sorted(nums)\nprint(ordered)\nprint(nums)" },
+    { "type": "mcq", "prompt": "What does print(nums) show at the end of that code?", "code": "nums = [3, 1, 2]\nordered = sorted(nums)\nprint(nums)", "options": ["[3, 1, 2]", "[1, 2, 3]", "[3, 2, 1]", "Error"], "answer": 0, "explanation": "sorted(nums) makes a new list, so nums stays [3, 1, 2]." },
+    { "type": "mcq", "prompt": "What is the difference between nums.sort() and sorted(nums)?", "options": ["sorted() only works on words", "nums.sort() makes a copy", "They do the exact same thing", "nums.sort() changes nums itself, sorted(nums) makes a new list"], "answer": 3 },
+    { "type": "truefalse", "prompt": "sum([\"a\", \"b\"]) works on a list of strings.", "answer": false },
+    { "type": "info", "body": "min() and max() also work on a list of words! They pick the first and last words in ABC order." },
+    { "type": "mcq", "prompt": "What does min([\"dog\", \"cat\", \"fish\"]) give?", "options": ["dog", "cat", "fish", "Error"], "answer": 1, "explanation": "In ABC order, cat comes before dog and fish." },
+    { "type": "fill", "prompt": "Add all the numbers in prices together. Type the missing word.", "code": "prices = [5, 10, 15]\nprint(___(prices))", "answers": ["sum"], "caseSensitive": true },
+    { "type": "order", "prompt": "Build the line that stores a sorted copy of scores.", "tokens": ["best", "=", "sorted(scores)"], "distractors": ["scores.sort()"] },
+    { "type": "mcq", "prompt": "What does this show on the screen?", "code": "marks = [6, 10, 8]\nprint(max(marks) - min(marks))", "options": ["16", "24", "4", "2"], "answer": 2, "explanation": "max(marks) is 10 and min(marks) is 6, so 10 - 6 is 4." },
+    { "type": "mcq", "prompt": "What does sorted([\"b\", \"a\", \"c\"]) give?", "options": ["['a', 'b', 'c']", "['c', 'b', 'a']", "['b', 'a', 'c']", "abc"], "answer": 0 },
+    { "type": "mcq", "prompt": "Which helper adds up every number in a list?", "options": ["max()", "len()", "add()", "sum()"], "answer": 3 },
+    { "type": "info", "title": "Lesson complete", "body": "Fantastic! You learned min(), max(), sum(), and sorted(). Next, we will put a loop inside another loop!" }
+  ]
+}
