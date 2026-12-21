@@ -978,3 +978,10 @@ button.cert-node { cursor: pointer; padding: 0; font: inherit; }
 .cert-card { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; margin-top: 16px; }
 .ide-pics { flex: 2 1 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
 .ide-pics img { max-width: 100%; align-self: center; background: #fff; border-radius: 12px; }
+.ide-files { flex: none; max-height: 40%; overflow: auto; background: var(--surface); border-bottom: 3px solid var(--line); padding: 4px 8px 8px; }
+.ide-files-bar { display: flex; gap: 16px; padding: 4px 8px; }
+.ide-file { display: flex; align-items: center; border-radius: 8px; }
+.ide-file.on { background: var(--bg); }
+.ide-file button { background: none; border: 0; color: var(--ink); padding: 6px; font-family: "JetBrains Mono", monospace; }
+.ide-file button:first-child { flex: 1; text-align: left; }
+.ide-open-file { flex: none; padding: 3px 12px; font: 700 .85rem "JetBrains Mono", monospace; color: var(--muted); background: var(--surface); }

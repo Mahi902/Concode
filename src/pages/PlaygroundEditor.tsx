@@ -3,7 +3,8 @@ import CodeEditor from "../components/CodeEditor";
 import Conny from "../mascot/Conny";
 import type { Emotion } from "../mascot/emotions";
 import Icon from "../components/Icon";
-import { updateEnv, useEnv } from "../engine/playground";
+import FilePanel, { MAIN } from "../components/FilePanel";
+import { mergeRunFiles, updateEnv, useEnv } from "../engine/playground";
 import { runCode, sendAnswer, stopRun, usePy, warmUp, type ChunkKind } from "../engine/pyRunner";
 import { explain, type Friendly } from "../engine/pyFriendly";
 import { useSettings } from "../engine/settings";
@@ -49,6 +50,8 @@ export default function PlaygroundEditor({ id }: { id: string }) {
   const { suggestions } = useSettings();
   const box = useVisibleBox();
   const [out, setOut] = useState<Seg[]>([]);
+  const [open, setOpen] = useState(MAIN);
+  const [showFiles, setShowFiles] = useState(false);
   const [pics, setPics] = useState<string[]>([]);
   const [err, setErr] = useState<Friendly | null>(null);
   const [info, setInfo] = useState("");
@@ -103,6 +106,8 @@ export default function PlaygroundEditor({ id }: { id: string }) {
     const mine = ++attemptNo.current;
     const skip = shown.current;
     let pos = 0;
+    const sent = env?.files ?? {};
+    // main.py can also be opened and imported like any other file.
     const res = await runCode(code, answers.current, seed.current, (kind, text) => {
       if (mine !== attemptNo.current) return;
       const start = pos;
@@ -114,7 +119,11 @@ export default function PlaygroundEditor({ id }: { id: string }) {
       live.current = true;
       setTyped("");
       setWaiting(true);
-    }, (url) => mine === attemptNo.current && setPics((v) => [...v, url]));
+    }, (url) => mine === attemptNo.current && setPics((v) => [...v, url]), { ...sent, [MAIN]: code }, (got) => {
+      const { [MAIN]: main, ...rest } = got;
+      if (main !== undefined && main !== code) updateEnv(id, { code: main });
+      mergeRunFiles(id, sent, rest);
+    });
     live.current = false;
     if (mine !== attemptNo.current) return;
     if (res.needInput) {
@@ -139,6 +148,8 @@ export default function PlaygroundEditor({ id }: { id: string }) {
   }
 
   const running = py.busy || waiting;
+  const files = env.files ?? {};
+  const file = open !== MAIN && open in files ? open : MAIN;
 
   const run = () => {
     if (running) return;
@@ -228,6 +239,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
           onChange={(e) => updateEnv(env.id, { name: e.target.value })}
           onBlur={(e) => !e.target.value.trim() && updateEnv(env.id, { name: "My program" })}
         />
+        <button className="link-btn" aria-expanded={showFiles} onClick={() => setShowFiles((v) => !v)}>Files</button>
         {running ? (
           <button className="btn danger ide-run" onClick={stop}><Icon name="close" size={18} /> Stop</button>
         ) : (
@@ -237,12 +249,31 @@ export default function PlaygroundEditor({ id }: { id: string }) {
         )}
       </header>
 
+      {showFiles && (
+        <FilePanel
+          files={files}
+          active={file}
+          onOpen={(f) => (setOpen(f), setShowFiles(false))}
+          onAdd={(f) => {
+            updateEnv(env.id, { files: { ...files, [f]: "" } });
+            if (!f.endsWith("/")) (setOpen(f), setShowFiles(false));
+          }}
+          onDelete={(f) =>
+            updateEnv(env.id, {
+              files: Object.fromEntries(Object.entries(files).filter(([k]) => (f.endsWith("/") ? !k.startsWith(f) : k !== f))),
+            })
+          }
+        />
+      )}
+      {file !== MAIN && <div className="ide-open-file">{file}</div>}
+
       <div className={`ide-split${side ? " side" : ""}`} ref={splitBox}>
         <section className="ide-code" style={{ flexBasis: `calc((100% - var(--grip)) * ${split})` }}>
           <CodeEditor
-            value={env.code}
-            onChange={(v) => updateEnv(env.id, { code: v })}
-            errorLine={err?.line ?? null}
+            key={file}
+            value={file === MAIN ? env.code : files[file]}
+            onChange={(v) => updateEnv(env.id, file === MAIN ? { code: v } : { files: { ...files, [file]: v } })}
+            errorLine={file === MAIN ? (err?.line ?? null) : null}
             onRun={run}
             suggestions={suggestions}
             dock={dock}

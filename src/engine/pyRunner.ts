@@ -17,6 +17,7 @@ export interface RunResult {
 export type ChunkKind = "out" | "err" | "in";
 export type OnChunk = (kind: ChunkKind, text: string) => void;
 /** Called when the running program is paused at input() and wants a line (only where Python can pause for real). */
+export type Files = Record<string, string>;
 export type OnAsk = () => void;
 export type OnPicture = (url: string) => void;
 
@@ -37,7 +38,7 @@ const set = (patch: Partial<Snap>) => {
 
 let worker: Worker | null = null;
 let seq = 0;
-let job: { id: number; start: number; onChunk: OnChunk; onAsk?: OnAsk; onPicture?: OnPicture; resolve: (r: RunResult) => void; timer: ReturnType<typeof setTimeout> | null } | null = null;
+let job: { id: number; start: number; onChunk: OnChunk; onAsk?: OnAsk; onPicture?: OnPicture; onFiles?: (f: Files) => void; resolve: (r: RunResult) => void; timer: ReturnType<typeof setTimeout> | null } | null = null;
 
 export function parseError(type: string, message: string): PyError {
   const frames = [...message.matchAll(/File "<exec>", line (\d+)/g)];
@@ -73,6 +74,7 @@ function spawn() {
       finish({ error: { type: "BootError", message: m.message, line: null, last: m.message } });
     } else if (m.type === "out") job?.onChunk(m.kind, m.text);
     else if (m.type === "picture") job?.onPicture?.(m.url);
+    else if (m.type === "files") job?.onFiles?.(m.files);
     else if (m.type === "ask" && job && m.id === job.id) {
       // Waiting for a person is not the program running too long, so the time limit pauses.
       if (job.timer) clearTimeout(job.timer);
@@ -96,14 +98,14 @@ export function warmUp() {
 }
 
 /** Runs the program with the answers typed so far. If it wants one more, the result has needInput set. */
-export function runCode(code: string, answers: string[], seed: number, onChunk: OnChunk, onAsk?: OnAsk, onPicture?: OnPicture): Promise<RunResult> {
+export function runCode(code: string, answers: string[], seed: number, onChunk: OnChunk, onAsk?: OnAsk, onPicture?: OnPicture, files: Files = {}, onFiles?: (f: Files) => void): Promise<RunResult> {
   if (!worker || snap.boot === "failed") spawn();
   return new Promise((resolve) => {
     const id = ++seq;
     const timer = startTimer(id, onChunk);
-    job = { id, start: Date.now(), onChunk, onAsk, onPicture, resolve, timer };
+    job = { id, start: Date.now(), onChunk, onAsk, onPicture, onFiles, resolve, timer };
     set({ busy: true });
-    worker!.postMessage({ type: "run", id, code, answers, seed });
+    worker!.postMessage({ type: "run", id, code, answers, seed, files });
   });
 }
 

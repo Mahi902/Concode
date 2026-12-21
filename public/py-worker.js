@@ -83,6 +83,53 @@ def _concode_pictures():
 _concode_pictures()
 `;
 
+const HOME = "/home/project";
+
+/** Lays the project out as real files, so open(), import and os work as usual. */
+function writeProject(files) {
+  py.runPython(`import os, shutil, sys
+os.chdir("/")
+shutil.rmtree("${HOME}", ignore_errors=True)
+os.makedirs("${HOME}")
+os.chdir("${HOME}")
+if "${HOME}" not in sys.path:
+    sys.path.insert(0, "${HOME}")
+# Forget your modules from the last run, so edits are picked up.
+for name, mod in list(sys.modules.items()):
+    if str(getattr(mod, "__file__", "")).startswith("${HOME}"):
+        del sys.modules[name]
+sys.path_importer_cache.clear()`);
+  for (const [path, text] of Object.entries(files)) {
+    const full = `${HOME}/${path}`;
+    py.FS.mkdirTree(full.slice(0, full.lastIndexOf("/")));
+    if (!path.endsWith("/")) py.FS.writeFile(full, text);
+  }
+}
+
+/** Reads the files back after a run. Only text files are kept. */
+function readProject() {
+  const found = {};
+  const strict = new TextDecoder("utf-8", { fatal: true });
+  const walk = (dir, prefix) => {
+    const names = py.FS.readdir(dir).filter((n) => n !== "." && n !== ".." && n !== "__pycache__");
+    if (!names.length && prefix) found[prefix] = "";
+    for (const n of names) {
+      const full = `${dir}/${n}`;
+      if (py.FS.isDir(py.FS.stat(full).mode)) walk(full, `${prefix}${n}/`);
+      else if (py.FS.stat(full).size > 200000) note(`${prefix}${n} is too big to save.`);
+      else {
+        try {
+          found[prefix + n] = strict.decode(py.FS.readFile(full));
+        } catch {
+          note(`${prefix}${n} is not a text file, so it was not saved.`);
+        }
+      }
+    }
+  };
+  walk(HOME, "");
+  return found;
+}
+
 self.onmessage = async (ev) => {
   const m = ev.data;
   if (m && m.type === "answer") {
@@ -102,7 +149,11 @@ self.onmessage = async (ev) => {
     return;
   }
 
-  await install(String(m.code));
+  const files = m.files || {};
+  writeProject(files);
+  // Do not try to download your own modules.
+  const local = Object.keys(files).filter((p) => p.endsWith(".py")).map((p) => files[p]);
+  await install([String(m.code), ...local].join("\n"));
 
   // Each run gets fresh variables, like starting the program from scratch.
   const queue = Array.isArray(m.answers) ? m.answers.map(String) : [];
@@ -183,6 +234,13 @@ self.onmessage = async (ev) => {
     }
     globals.destroy();
     pending = null;
+  }
+  if (!needed) {
+    try {
+      post({ type: "files", files: readProject() });
+    } catch (e) {
+      note("Could not save the files: " + e.message);
+    }
   }
   if (needed) {
     post({ type: "done", id: m.id, needInput: true });

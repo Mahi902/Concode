@@ -8,6 +8,8 @@ export interface Env {
   name: string;
   code: string;
   input: string;
+  /** Extra files next to main.py (which is `code`). A path ending in "/" is an empty folder. */
+  files?: Record<string, string>;
   created: number;
   updated: number;
 }
@@ -85,7 +87,7 @@ export function createEnv(name: string, templateId: string, lang: string): strin
   return id;
 }
 
-export function updateEnv(id: string, patch: Partial<Pick<Env, "name" | "code" | "input">>) {
+export function updateEnv(id: string, patch: Partial<Pick<Env, "name" | "code" | "input" | "files">>) {
   commit(state.map((e) => (e.id === id ? { ...e, ...patch, updated: Date.now() } : e)));
 }
 
@@ -96,3 +98,18 @@ export function deleteEnv(id: string) {
 const subscribe = (cb: () => void) => (listeners.add(cb), () => listeners.delete(cb));
 export const useEnvs = () => useSyncExternalStore(subscribe, () => state);
 export const useEnv = (id: string) => useEnvs().find((e) => e.id === id);
+
+/** Saves what a run did to the files, without undoing edits you made while it was running. */
+export function mergeRunFiles(id: string, sent: Record<string, string>, got: Record<string, string>) {
+  const env = state.find((e) => e.id === id);
+  if (!env) return;
+  const files = { ...env.files };
+  let changed = false;
+  for (const [path, text] of Object.entries(got)) {
+    if (sent[path] !== text) (files[path] = text), (changed = true);
+  }
+  for (const path of Object.keys(sent)) {
+    if (!(path in got)) delete files[path], (changed = true);
+  }
+  if (changed) updateEnv(id, { files });
+}
