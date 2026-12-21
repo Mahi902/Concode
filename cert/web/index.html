@@ -119,6 +119,7 @@ let running = false;     // exam in progress
 let finished = false;
 let wantStart = false;
 let question = null;
+let resting = false;
 let deadline = 0;        // client time when the current question ends (display only)
 let tick = null;
 let away = false;
@@ -153,7 +154,7 @@ function home() {
 
 function courses() {
   menu("Choose your test", "Pick a course to see its instructions.", [
-    choice("Python", "Python Master certification exam", intro),
+    choice("Python", "Python Master certification exam", () => { location.href = "/test/python"; }),
   ], back(home));
 }
 
@@ -204,6 +205,7 @@ function intro() {
       `${cfg.paperSize} multiple-choice questions, one at a time. You cannot pause or go back.`,
       "Choose an answer by clicking it or pressing its letter. It is sent at once and cannot be changed.",
       "Each question has its own timer, run by the server. An unanswered question scores nothing.",
+      `After every ${cfg.restEvery} questions you get a rest of ${secs(cfg.restMs)} seconds. The exam continues by itself when it ends.`,
       `To pass you must score above ${cfg.passAbovePercent}%.`,
       `Stay on this tab. One short slip is a warning. Being away for more than ${secs(cfg.tabGraceMs)} seconds, or leaving a second time, ends the exam.`,
       `If your connection drops for more than ${secs(cfg.disconnectGraceMs)} seconds the exam ends. Reloading within that time resumes it.`,
@@ -279,6 +281,16 @@ function resultView(r) {
   if (passed && attemptId) Claim.mount(document.getElementById("claim"), attemptId, cfg);
 }
 
+function breakView(m) {
+  resting = true; running = true; question = null; setLive(false); stopClock(); awayBox.classList.remove("on");
+  const end = Date.now() + m.remainingMs;
+  const count = h("div", { class: "big" });
+  show(h("h1", {}, "Rest period"), h("p", { class: "muted" }, `${m.done} of ${m.total} questions done. The next one appears by itself.`), count, h("div", { id: "slot" }));
+  const paint = () => count.replaceChildren(`${Math.max(0, Math.ceil((end - Date.now()) / 1000))}s`);
+  paint();
+  tick = setInterval(paint, 200);
+}
+
 // ---- clock (display only; the server decides when time is up) ----
 function stopClock() { clearInterval(tick); tick = null; bar.style.display = "none"; }
 function runClock() {
@@ -331,6 +343,9 @@ function handle(m) {
     syncAway(true);
   } else if (m.t === "question") {
     running = true; question = m; deadline = Date.now() + m.remainingMs; questionView();
+    if (resting) { resting = false; if (away) { awayBox.classList.add("on"); send({ t: "event", kind: "tab_hidden" }); } }
+  } else if (m.t === "break") {
+    breakView(m);
   } else if (m.t === "warning") {
     document.getElementById("slot")?.replaceChildren(h("div", { class: "note" }, m.message));
   } else if (m.t === "result") {
@@ -351,8 +366,8 @@ function syncAway(force) {
   const changed = now !== away;
   if (!changed && !force) return;
   away = now;
-  awayBox.classList.toggle("on", away && running);
-  if (running && changed) send({ t: "event", kind: away ? "tab_hidden" : "tab_visible" });
+  awayBox.classList.toggle("on", away && running && !resting);
+  if (running && !resting && changed) send({ t: "event", kind: away ? "tab_hidden" : "tab_visible" });
 }
 document.addEventListener("visibilitychange", () => syncAway(false));
 window.addEventListener("blur", () => syncAway(false));
@@ -387,7 +402,7 @@ document.addEventListener("keydown", (e) => {
     } catch { /* fall through to the start screen */ }
     store.set("attempt", null);
   }
-  home();
+  if (location.pathname.replace(/\/$/, "") === "/test/python") intro(); else home();
 })();
 </script>
 </body>

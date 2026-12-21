@@ -56,8 +56,11 @@ export default {
 
     // Rules the exam page shows before an attempt starts.
     if (path === "/api/config") {
+      const stock = await env.DB.prepare("SELECT COUNT(*) AS n FROM questions WHERE active = 1").first<{ n: number }>();
       return json({
-        paperSize: Math.max(1, intVar(env.PAPER_SIZE, 200)),
+        paperSize: Math.min(Math.max(1, intVar(env.PAPER_SIZE, 200)), stock?.n ?? 0),
+        restEvery: intVar(env.REST_EVERY, 50),
+        restMs: intVar(env.REST_MS, 60000),
         passAbovePercent: intVar(env.PASS_ABOVE_PERCENT, 80),
         tabGraceMs: intVar(env.TAB_GRACE_MS, 4000),
         disconnectGraceMs: intVar(env.DISCONNECT_GRACE_MS, 12000),

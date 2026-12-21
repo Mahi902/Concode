@@ -2,6 +2,8 @@ import CourseLogo from "../components/CourseLogo";
 import { getCourse } from "../content/loader";
 import { href } from "../router";
 import CourseSeal from "../components/CourseSeal";
+import { useState } from "react";
+import ExamStage, { examUrl, openExam } from "../components/ExamStage";
 import { courseFinished, lessonKey, unlockedCount, useProgress } from "../engine/progress";
 import { CourseIcon } from "../components/Icon";
 import Icon from "../components/Icon";
@@ -24,6 +26,7 @@ interface Spot {
 export default function CoursePage({ courseId }: { courseId: string }) {
   const course = getCourse(courseId);
   const p = useProgress();
+  const [exam, setExam] = useState<string | null>(null);
 
   if (!course)
     return (
@@ -50,7 +53,8 @@ export default function CoursePage({ courseId }: { courseId: string }) {
     spots.push({ kind: "node", index: i, x: W / 2 + SWING[i % SWING.length], y: y + 40 });
     y += ROW;
   });
-  const height = y + 30;
+  const url = examUrl(course.id);
+  const height = y + (url ? ROW : 30);
   const nodes = spots.filter((s) => s.kind === "node");
 
   // One curved path piece between each pair of neighbouring nodes.
@@ -134,12 +138,22 @@ export default function CoursePage({ courseId }: { courseId: string }) {
               );
             })}
 
-            <div className="roadmap-end" style={{ top: height - 24 }}>
-              <Icon name="trophy" size={28} />
-            </div>
+            {url ? (
+              <div className={`node ${finished ? "current" : "locked"}`} style={{ left: "50%", top: y + 40 }}>
+                <button type="button" className="node-btn cert-node" aria-label="Certificate exam" onClick={() => openExam(finished, url, setExam)}>
+                  <Icon name={finished ? "trophy" : "lock"} size={30} />
+                </button>
+                <span className="node-label"><strong>Certificate</strong></span>
+              </div>
+            ) : (
+              <div className="roadmap-end" style={{ top: height - 24 }}>
+                <Icon name="trophy" size={28} />
+              </div>
+            )}
           </div>
         )}
       </main>
+      {exam && <ExamStage url={exam} onExit={() => setExam(null)} />}
     </>
   );
 }

@@ -1,6 +1,8 @@
 export interface Env {
   DB: D1Database;
   EXAM_ROOM: DurableObjectNamespace;
+  REST_EVERY?: string;
+  REST_MS?: string;
   PAPER_SIZE: string;
   PASS_ABOVE_PERCENT: string;
   TAB_GRACE_MS: string;
@@ -47,6 +49,7 @@ export interface Meta {
   score: number;
   tab: { hiddenAt: number | null; strikes: number };
   disconnectedAt: number | null;
+  breakUntil?: number | null;
   events: ExamEvent[];
   failReason?: string;
   finishedAt?: number;

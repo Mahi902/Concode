@@ -25,6 +25,8 @@ export class ExamRoom extends DurableObject<Env> {
   // ---------- small helpers ----------
   private get tabGraceMs() { return intVar(this.env.TAB_GRACE_MS, 4000); }
   private get disconnectGraceMs() { return intVar(this.env.DISCONNECT_GRACE_MS, 12000); }
+  private get restEvery() { return intVar(this.env.REST_EVERY, 50); }
+  private get restMs() { return intVar(this.env.REST_MS, 60000); }
   private get passAbove() { return intVar(this.env.PASS_ABOVE_PERCENT, 80); }
 
   private getMeta() { return this.ctx.storage.get<Meta>("meta"); }
@@ -56,6 +58,8 @@ export class ExamRoom extends DurableObject<Env> {
   /** Sets the one alarm to whichever deadline comes first. */
   private async reschedule(m: Meta) {
     if (m.status !== "running") return;
+    // Nothing but the end of the break counts while resting.
+    if (m.breakUntil) { await this.ctx.storage.setAlarm(m.breakUntil); return; }
     const times = [m.deadline];
     if (m.tab.hiddenAt !== null) times.push(m.tab.hiddenAt + this.tabGraceMs);
     if (m.disconnectedAt !== null) times.push(m.disconnectedAt + this.disconnectGraceMs);
@@ -122,7 +126,10 @@ export class ExamRoom extends DurableObject<Env> {
     }
 
     this.send(server, { t: "hello", status: m.status, total: m.total, serverNow: now });
-    if (m.status === "running") await this.sendQuestion(m, server);
+    if (m.status === "running") {
+      if (m.breakUntil) this.send(server, this.breakMessage(m));
+      else await this.sendQuestion(m, server);
+    }
     if (m.status === "passed" || m.status === "failed") {
       this.send(server, { t: "result", ...this.resultOf(m) });
       server.close(1000, "finished");
@@ -149,7 +156,7 @@ export class ExamRoom extends DurableObject<Env> {
       await this.serve(m, 0, now);
       return;
     }
-    if (m.status !== "running") return;
+    if (m.status !== "running" || m.breakUntil) return;
 
     if (msg.t === "answer") {
       if (msg.q !== m.index || !Number.isInteger(msg.choice)) return;
@@ -235,7 +242,23 @@ export class ExamRoom extends DurableObject<Env> {
 
   private async advance(m: Meta, now: number) {
     if (m.index + 1 >= m.total) await this.finish(m, "completed", now);
+    else if (this.restEvery > 0 && (m.index + 1) % this.restEvery === 0) await this.rest(m, now);
     else await this.serve(m, m.index + 1, now);
+  }
+
+  private breakMessage(m: Meta) {
+    return { t: "break", done: m.index, total: m.total, remainingMs: Math.max(0, (m.breakUntil ?? 0) - Date.now()) };
+  }
+
+  /** The rest period. The server times it; leaving the tab or dropping offline is allowed during it. */
+  private async rest(m: Meta, now: number) {
+    m.index += 1;
+    m.breakUntil = now + this.restMs;
+    m.tab.hiddenAt = null;
+    this.log(m, "break");
+    await this.saveMeta(m);
+    await this.reschedule(m);
+    this.broadcast(this.breakMessage(m));
   }
 
   /** Ends the attempt. Unanswered questions simply score nothing. */
@@ -285,6 +308,14 @@ export class ExamRoom extends DurableObject<Env> {
     if (m.status === "ready") {
       if (now - m.createdAt >= READY_TTL_MS) await this.ctx.storage.deleteAll();
       else await this.ctx.storage.setAlarm(m.createdAt + READY_TTL_MS);
+      return;
+    }
+
+    if (m.status === "running" && m.breakUntil) {
+      if (now < m.breakUntil) { await this.reschedule(m); return; }
+      m.breakUntil = null;
+      if (m.disconnectedAt !== null) m.disconnectedAt = now; // the grace period starts when the break ends
+      await this.serve(m, m.index, now);
       return;
     }
 

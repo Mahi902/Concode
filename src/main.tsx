@@ -19,6 +19,7 @@ startReminderSync();
 if (Capacitor.isNativePlatform()) {
   import("@capacitor/app").then(({ App: NativeApp }) => {
     NativeApp.addListener("backButton", () => {
+      if (document.body.classList.contains("exam-open")) return; // the only way out is the Exit button
       const atHome = window.location.hash.replace(/^#\/?/, "") === "";
       if (atHome) NativeApp.exitApp();
       else window.history.back();

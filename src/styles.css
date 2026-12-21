@@ -940,3 +940,14 @@ body { background-image: none; }
 .box > .course-seal { position: absolute; top: 10px; right: 10px; transform: rotate(8deg); animation: medalin .9s var(--pop) backwards; }
 .course-seal .seal-check { position: absolute; right: -4px; bottom: -4px; width: 22px; height: 22px; border-radius: 99px; display: grid; place-items: center; background: var(--good); color: #fff; border: 2px solid var(--surface); }
 .course-seal .seal-tick { display: grid; place-items: center; border-radius: 99px; background: var(--good); color: #fff; }
+
+button.cert-node { cursor: pointer; padding: 0; font: inherit; }
+.exam-stage { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: var(--surface); padding-top: env(safe-area-inset-top, 0px); }
+.exam-stage iframe { flex: 1; width: 100%; border: 0; }
+.exam-bar { padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
+.exam-stage button { font: inherit; font-weight: 900; padding: 8px 18px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: inherit; cursor: pointer; }
+.exam-stage button:disabled { opacity: .45; cursor: default; }
+.exam-ask { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(0, 0, 0, .6); }
+.exam-ask form { background: var(--surface); border-radius: 16px; padding: 20px; max-width: 340px; width: 100%; }
+.exam-ask input { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 14px; padding: 10px; font: inherit; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: inherit; }
+.exam-ask form div { display: flex; gap: 10px; justify-content: flex-end; }
