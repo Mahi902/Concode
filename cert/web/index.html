@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Python Master exam | Concode</title>
+<title>Concode Certification</title>
 <style>
 :root {
   --bg: #f3f5f9; --surface: #ffffff; --ink: #161a2e; --muted: #5f667f; --line: #dfe3ee;
@@ -91,6 +91,7 @@ a.btn { text-decoration: none; }
 #live { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; user-select: none; -webkit-user-select: none; }
 #live > div { position: absolute; inset: -50%; transform: rotate(-24deg); display: flex; flex-direction: column; justify-content: space-around;
   white-space: nowrap; font-weight: 900; font-size: 15px; letter-spacing: 1px; color: var(--bad); opacity: .16; }
+.opt.choice { grid-template-columns: 1fr; gap: 2px; padding: 18px; font-size: 1.05rem; }
 @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
 </style>
 </head>
@@ -135,8 +136,49 @@ const REASONS = {
 };
 
 // ---- screens ----
-function intro() {
+const back = (to, label = "Back") => h("p", { class: "fine" }, h("a", { href: "#", onclick: (e) => { e.preventDefault(); to(); } }, label));
+const choice = (title, text, onclick) => h("button", { class: "opt choice", type: "button", onclick }, h("strong", {}, title), h("span", { class: "muted" }, text));
+
+function menu(title, text, choices, ...after) {
   running = false; finished = false; question = null; setLive(false);
+  show(h("h1", {}, title), h("p", { class: "muted" }, text), h("div", { class: "opts" }, choices), after);
+}
+
+function home() {
+  menu("Welcome to Concode Certification", "What would you like to do?", [
+    choice("Take a test", "Sit a live exam and earn a certificate.", courses),
+    choice("Certificates", "See your certificate or verify someone else\u2019s.", certificates),
+  ]);
+}
+
+function courses() {
+  menu("Choose your test", "Pick a course to see its instructions.", [
+    choice("Python", "Python Master certification exam", intro),
+  ], back(home));
+}
+
+function certificates() {
+  menu("Certificates", "Choose an option.", [
+    choice("See my certificate", "View and download a certificate you earned.", myCertificate),
+    choice("Verify a certificate", "Check that a certificate is genuine.", () => { location.href = "/verify"; }),
+  ], back(home));
+}
+
+function myCertificate() {
+  const saved = Claim.remembered();
+  const input = h("input", { type: "text", id: "cid", placeholder: "CNC-PY-XXXX-XXXX", autocomplete: "off", spellcheck: "false" });
+  const form = h("form", { onsubmit: (e) => { e.preventDefault(); const v = input.value.trim().toUpperCase(); if (v) location.href = `/verify?id=${encodeURIComponent(v)}`; } },
+    h("label", { class: "field", for: "cid" }, h("span", { class: "lab" }, "Your certificate id"), input),
+    h("button", { class: "btn", type: "submit" }, "Open my certificate"));
+  show(
+    h("h1", {}, "See my certificate"),
+    saved ? h("p", {}, h("button", { class: "btn", onclick: () => claimScreen(saved) }, "Continue with the exam I passed on this device")) : null,
+    form,
+    back(certificates),
+  );
+}
+
+function intro() {
   const secs = (ms) => Math.round(ms / 1000);
   const open_ = cfg.identityEnabled && cfg.certificatesEnabled;
   const list = (items) => h("ul", { class: "rules" }, items.map((t) => h("li", {}, t)));
@@ -177,8 +219,7 @@ function intro() {
     ]),
     boxes.map(([box, text]) => h("label", { class: "check" }, box, h("span", {}, text))),
     go,
-    Claim.remembered() ? h("p", { class: "fine" }, h("a", { href: "#", onclick: (e) => { e.preventDefault(); claimScreen(Claim.remembered()); } }, "Continue to my certificate")) : null,
-    h("p", { class: "fine" }, h("a", { href: "/verify" }, "Check someone's certificate")),
+    back(courses, "Back to courses"),
   );
 }
 
@@ -232,7 +273,7 @@ function resultView(r) {
       !passed && r.reason ? h("p", {}, REASONS[r.reason] || "The exam ended.") : null,
       passed ? h("p", {}, "Well done, you passed.") : null,
       passed ? h("div", { id: "claim", style: "margin-top:18px" }) : null,
-      h("p", { style: "margin-top:22px" }, h("button", { class: "btn", onclick: () => { store.set("attempt", null); intro(); } }, "Back to the start")),
+      h("p", { style: "margin-top:22px" }, h("button", { class: "btn", onclick: () => { store.set("attempt", null); home(); } }, "Back to the start")),
     ),
   );
   if (passed && attemptId) Claim.mount(document.getElementById("claim"), attemptId, cfg);
@@ -346,7 +387,7 @@ document.addEventListener("keydown", (e) => {
     } catch { /* fall through to the start screen */ }
     store.set("attempt", null);
   }
-  intro();
+  home();
 })();
 </script>
 </body>
