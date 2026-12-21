@@ -29,4 +29,4 @@ npm run seed:local   # local database with the sample bank
 npm run dev          # http://localhost:8787
 ```
 
-The sample bank (`worker/bank/sample-bank.json`) is only for testing. The real 4,000 questions are never committed here.
+`worker/bank/sample-bank.json` holds dummy questions for testing only. The real questions are in `bank.json` in the private repo `Concode-bank`; the deploy loads them using the `BANK_TOKEN` secret. After changing them, run the "Deploy certification" workflow by hand.

@@ -21,6 +21,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      BANK_TOKEN: ${{ secrets.BANK_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - name: Check Cloudflare secrets
@@ -53,11 +54,27 @@ jobs:
       - name: Create tables
         if: steps.chk.outputs.ready == 'true'
         run: bash scripts/ci-run.sh npx wrangler d1 execute concode-cert --remote --yes --file=schema.sql
-      - name: Load the sample question bank
-        if: steps.chk.outputs.ready == 'true'
+      # The real questions live in the private repo Concode-bank, so the answers are never public.
+      # Without the BANK_TOKEN secret this is skipped and the database keeps the questions it already has.
+      - name: Fetch the private question bank
+        if: steps.chk.outputs.ready == 'true' && env.BANK_TOKEN != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/Concode-bank
+          token: ${{ env.BANK_TOKEN }}
+          path: bank-private
+          persist-credentials: false
+      # Output is hidden on purpose: these logs are public and errors would show answers.
+      - name: Load the private question bank
+        if: steps.chk.outputs.ready == 'true' && env.BANK_TOKEN != ''
         run: |
-          node scripts/make-seed-sql.mjs bank/sample-bank.json > /tmp/seed.sql
-          bash scripts/ci-run.sh npx wrangler d1 execute concode-cert --remote --yes --file=/tmp/seed.sql
+          BANK=../../bank-private/bank.json
+          node scripts/verify-bank.mjs "$BANK" >/dev/null 2>&1 || { echo "::error::bank.json failed the check. Run scripts/verify-bank.mjs on it on your own computer."; exit 1; }
+          echo "UPDATE questions SET active = 0;" > /tmp/seed.sql
+          node scripts/make-seed-sql.mjs "$BANK" >> /tmp/seed.sql
+          npx wrangler d1 execute concode-cert --remote --yes --file=/tmp/seed.sql >/dev/null 2>&1 || { echo "::error::Could not load the questions into the database."; exit 1; }
+          echo "Question bank loaded."
+          rm -rf /tmp/seed.sql ../../bank-private
       - name: Deploy
         if: steps.chk.outputs.ready == 'true'
         run: bash scripts/ci-run.sh npx wrangler deploy

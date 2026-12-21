@@ -33,7 +33,7 @@ Everything is free. You never paste a Cloudflare or GitHub token into a chat. To
 
 ### 6. Deploy
 1. Open the **Actions** tab, choose **Deploy certification**, click **Run workflow**.
-2. Wait for it to turn green. It checks the questions, makes the database, loads the sample bank, and deploys.
+2. Wait for it to turn green. It checks the questions, makes the database, loads the private question bank (if `BANK_TOKEN` is set), and deploys.
 3. If it turns red, open the failed step and send me the error text. Do not send tokens.
 
 ### 7. Try the exam
