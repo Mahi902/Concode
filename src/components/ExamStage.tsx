@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { notice } from "../engine/dialog";
 
@@ -18,6 +18,17 @@ export default function ExamStage({ url, onExit }: { url: string; onExit: () => 
   const [asking, setAsking] = useState(false);
   const [typed, setTyped] = useState("");
   const ready = typed.trim().toLowerCase() === PHRASE;
+  const frame = useRef<HTMLIFrameElement>(null);
+  // A new address on every entry, so the exam never continues where it was left.
+  const [src] = useState(() => `${url}?app=${Date.now()}`);
+
+  /** Tells the exam that this press is on Exit, so it is not counted as leaving. */
+  const warnExam = () => frame.current?.contentWindow?.postMessage("concode:exit-dialog", new URL(url).origin);
+  const stay = () => {
+    setAsking(false);
+    frame.current?.focus();
+    frame.current?.contentWindow?.focus();
+  };
 
   useEffect(() => {
     document.body.classList.add("exam-open");
@@ -31,20 +42,27 @@ export default function ExamStage({ url, onExit }: { url: string; onExit: () => 
 
   return createPortal(
     <div className="exam-stage">
-      <iframe src={url} title="Certificate exam" allow="clipboard-write" />
+      <iframe ref={frame} src={src} title="Certificate exam" allow="clipboard-write" />
       <div className="exam-bar">
-        <button type="button" onClick={() => { setTyped(""); setAsking(true); }}>Exit</button>
+        <button
+          type="button"
+          onPointerDown={warnExam}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => { warnExam(); setTyped(""); setAsking(true); }}
+        >
+          Exit
+        </button>
       </div>
       {asking && (
         <div className="exam-ask" role="dialog" aria-modal="true" aria-label="Leave the exam">
           <form onSubmit={(e) => { e.preventDefault(); if (ready) onExit(); }}>
             <p><strong>Leave the exam?</strong></p>
-            <p>If a test is running, being here for more than a few seconds can end it.</p>
+            <p>Pressing Stay keeps your test going. The question timer is still running. Leaving ends the test.</p>
             <label>Type <em>I want to exit</em>
               <input value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
             </label>
             <div>
-              <button type="button" onClick={() => setAsking(false)}>Stay</button>
+              <button type="button" onClick={stay}>Stay</button>
               <button type="submit" disabled={!ready}>Exit</button>
             </div>
           </form>

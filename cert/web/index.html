@@ -221,6 +221,7 @@ function intro() {
     ]),
     boxes.map(([box, text]) => h("label", { class: "check" }, box, h("span", {}, text))),
     go,
+    Claim.remembered() ? h("p", { class: "fine" }, h("a", { href: "#", onclick: (e) => { e.preventDefault(); claimScreen(Claim.remembered()); } }, "Continue to my certificate")) : null,
     back(courses, "Back to courses"),
   );
 }
@@ -361,8 +362,25 @@ function answer(i) {
 }
 
 // ---- leaving the tab ----
+// Inside the Concode app, the app says when its Exit button is pressed, so that press is not counted as leaving.
+// The pause lasts until the exam gets focus back. A hidden page (another app or tab) always counts.
+const APP_ORIGINS = ["https://localhost", "https://mahi902.github.io"];
+let exitOpen = false;
+let blurTimer = null;
+window.addEventListener("message", (e) => {
+  if (e.source !== window.parent || !APP_ORIGINS.includes(e.origin) || e.data !== "concode:exit-dialog") return;
+  exitOpen = true; syncAway(false);
+});
+window.addEventListener("focus", () => { exitOpen = false; });
+/** Losing focus inside a frame waits a moment, so the app's message can arrive first. */
+function onBlur() {
+  if (window.parent === window || document.hidden) { syncAway(false); return; }
+  clearTimeout(blurTimer);
+  blurTimer = setTimeout(() => syncAway(false), 800);
+}
+
 function syncAway(force) {
-  const now = document.hidden || !document.hasFocus();
+  const now = document.hidden || (!exitOpen && !document.hasFocus());
   const changed = now !== away;
   if (!changed && !force) return;
   away = now;
@@ -370,7 +388,7 @@ function syncAway(force) {
   if (running && !resting && changed) send({ t: "event", kind: away ? "tab_hidden" : "tab_visible" });
 }
 document.addEventListener("visibilitychange", () => syncAway(false));
-window.addEventListener("blur", () => syncAway(false));
+window.addEventListener("blur", onBlur);
 window.addEventListener("focus", () => syncAway(false));
 
 // Light friction against copying question text out. It only slows people down; it is not security.
@@ -391,6 +409,9 @@ document.addEventListener("keydown", (e) => {
 
   const claimId = new URLSearchParams(location.search).get("claim");
   if (claimId && /^[0-9a-f-]{36}$/.test(claimId)) { claimScreen(claimId); return; }
+
+  // The app asks for a clean page every time it is opened.
+  if (new URLSearchParams(location.search).has("app")) store.set("attempt", null);
 
   // Resume after a reload if the attempt is still alive.
   const saved = store.get("attempt");
