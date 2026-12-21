@@ -48,7 +48,7 @@ function useVisibleBox() {
 export default function PlaygroundEditor({ id }: { id: string }) {
   const env = useEnv(id);
   const py = usePy();
-  const { suggestions } = useSettings();
+  const { autocomplete } = useSettings();
   const box = useVisibleBox();
   const [out, setOut] = useState<Seg[]>([]);
   const [open, setOpen] = useState(MAIN);
@@ -298,7 +298,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
             onChange={(v) => updateEnv(env.id, file === MAIN ? { code: v } : { files: { ...files, [file]: v } })}
             errorLine={file === MAIN ? (err?.line ?? null) : null}
             onRun={run}
-            suggestions={suggestions}
+            suggestions={autocomplete}
             dock={dock}
           />
         </section>

@@ -46,6 +46,7 @@ const WORD = /\w/;
 /** A code box with line numbers, colours, auto-indent and a row of keys for symbols. */
 export default function CodeEditor({ value, onChange, errorLine, onRun, suggestions, dock }: Props) {
   const ta = useRef<HTMLTextAreaElement>(null);
+  const pro = useSettings().proTools;
   const [caret, setCaret] = useState(-1); // -1 while text is selected or the box is not focused
   const lines = value.split("\n");
   const scroller = useRef<HTMLDivElement>(null);
@@ -58,22 +59,22 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
 
   /** Every place the search text appears (stops at 2000 so a one-letter search stays quick). */
   const hits = useMemo(() => {
-    if (!finding || !query) return [] as number[];
+    if (!pro || !finding || !query) return [] as number[];
     const hay = matchCase ? value : value.toLowerCase();
     const q = matchCase ? query : query.toLowerCase();
     const out: number[] = [];
     for (let i = hay.indexOf(q); i >= 0 && out.length < 2000; i = hay.indexOf(q, i + q.length)) out.push(i);
     return out;
-  }, [finding, query, matchCase, value]);
+  }, [pro, finding, query, matchCase, value]);
   const at = hits.length ? Math.min(cur, hits.length - 1) : 0;
 
   const marks = useMemo<Mark[]>(() => {
-    const m: Mark[] = caret >= 0 ? bracketMarks(value, caret) : [];
+    const m: Mark[] = pro && caret >= 0 ? bracketMarks(value, caret) : [];
     hits.forEach((s, i) => m.push({ s, e: s + query.length, cls: i === at ? "tk-find cur" : "tk-find" }));
     return m;
-  }, [value, caret, hits, at, query]);
+  }, [pro, value, caret, hits, at, query]);
   const html = useMemo(() => highlightLines(value, errorLine, marks), [value, errorLine, marks]);
-  const wrap = useSettings().codeWrap;
+  const { codeWrap: wrap } = useSettings();
   const sug = useMemo(() => (suggestions && caret >= 0 ? suggest(value, caret) : { word: "", items: [] }), [suggestions, value, caret]);
   const width = Math.max(24, ...lines.map((l) => l.length)) + 3;
   const gutter = `calc(${String(lines.length).length}ch + 26px)`;
@@ -183,7 +184,7 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
   /** Phone keyboards do not send reliable key presses, so typing is watched here: closing brackets, skipping over them, and Backspace on an empty pair. */
   useEffect(() => {
     const el = ta.current;
-    if (!el) return;
+    if (!el || !pro) return;
     const onBefore = (ev: Event) => {
       const e = ev as InputEvent;
       if (e.isComposing) return;
@@ -246,15 +247,15 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
       return onRun();
     }
     const mod = e.ctrlKey || e.metaKey;
-    if (mod && e.key.toLowerCase() === "f") {
+    if (pro && mod && e.key.toLowerCase() === "f") {
       e.preventDefault();
       return openFind();
     }
-    if (mod && e.key.toLowerCase() === "h") {
+    if (pro && mod && e.key.toLowerCase() === "h") {
       e.preventDefault();
       return openFind();
     }
-    if (mod && e.key === "/") {
+    if (pro && mod && e.key === "/") {
       e.preventDefault();
       return toggleComment();
     }
@@ -279,7 +280,7 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
       e.preventDefault();
       const last = before[before.length - 1];
       const nextCh = el.value[el.selectionEnd];
-      if (last && PAIRS[last] && PAIRS[last] === nextCh && last !== '"' && last !== "'") {
+      if (pro && last && PAIRS[last] && PAIRS[last] === nextCh && last !== '"' && last !== "'") {
         // Enter between ( ) or { } opens a block and keeps the closing one on its own line.
         insert("\n" + indent + "    " + "\n" + indent);
         const p = el.selectionStart - indent.length - 1;
@@ -305,8 +306,12 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
         <div className="keys" role="toolbar" aria-label="Code keys">
           <button type="button" className="key act" aria-label="Undo" onPointerDown={(e) => e.preventDefault()} onClick={() => undo()}>Undo</button>
           <button type="button" className="key act" aria-label="Redo" onPointerDown={(e) => e.preventDefault()} onClick={() => undo(true)}>Redo</button>
+          {pro && (
+            <>
           <button type="button" className={`key act${finding ? " on" : ""}`} aria-label="Find and replace" onPointerDown={(e) => e.preventDefault()} onClick={() => (finding ? closeFind() : openFind())}>Find</button>
           <button type="button" className="key act" aria-label="Comment or uncomment the line" onPointerDown={(e) => e.preventDefault()} onClick={toggleComment}>#</button>
+            </>
+          )}
           {KEYS.map((k) => (
             <button
               key={k.label}
@@ -324,7 +329,7 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
 
   return (
     <div className="editor">
-      {finding && (
+      {pro && finding && (
         <div className="find-bar" role="search">
           <div className="find-row">
             <input

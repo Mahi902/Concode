@@ -64,18 +64,30 @@ export default function SettingsPage() {
             </select>
           </label>
           <label className="switch-row">
-            <span>
-              Code suggestions
-            </span>
-            <input type="checkbox" checked={s.suggestions} onChange={(e) => {
-                if (!e.target.checked) return setSetting("suggestions", false);
+            <span>Code suggestions</span>
+            <input type="checkbox" checked={s.autocomplete} onChange={(e) => {
+                if (!e.target.checked) return setSetting("autocomplete", false);
                 confirmDialog({
                   title: "Turn on code suggestions?",
                   body: "Words you can tap will show above the keyboard while you type. It is best to keep this off while you are learning, so you remember the words yourself.",
                   confirmLabel: "Turn on",
                   cancelLabel: "Keep it off",
                   emotion: "curious",
-                  onConfirm: () => setSetting("suggestions", true),
+                  onConfirm: () => setSetting("autocomplete", true),
+                });
+              }} />
+          </label>
+          <label className="switch-row">
+            <span>Pro editor tools</span>
+            <input type="checkbox" checked={s.proTools} onChange={(e) => {
+                if (!e.target.checked) return setSetting("proTools", false);
+                confirmDialog({
+                  title: "Turn on pro editor tools?",
+                  body: "Brackets and quotes close by themselves and light up in pairs, and you get find and replace and a comment key. It is best to keep this off while you are learning, so you practise typing and checking code yourself.",
+                  confirmLabel: "Turn on",
+                  cancelLabel: "Keep it off",
+                  emotion: "curious",
+                  onConfirm: () => setSetting("proTools", true),
                 });
               }} />
           </label>

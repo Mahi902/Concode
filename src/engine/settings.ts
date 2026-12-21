@@ -13,7 +13,8 @@ export interface Settings {
   introDone: boolean; // false until the welcome tour has been seen
   name: string;
   dailyGoal: number; // XP per day
-  suggestions: boolean; // code suggestions in the Playground
+  autocomplete: boolean; // code suggestions in the Playground, locked until turned on
+  proTools: boolean; // bracket help, find and replace, comment shortcut: locked until turned on
   codeWrap: boolean; // wrap long lines in the Playground instead of scrolling sideways
   reminders: Reminders;
 }
@@ -24,7 +25,8 @@ const defaults: Settings = {
   introDone: false,
   name: "",
   dailyGoal: 60,
-  suggestions: true,
+  autocomplete: false,
+  proTools: false,
   codeWrap: false,
   reminders: { enabled: false, hour: 18, minute: 0, days: [0, 1, 2, 3, 4, 5, 6], streakSaver: true },
 };
