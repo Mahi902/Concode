@@ -3,7 +3,8 @@ import CodeEditor from "../components/CodeEditor";
 import Conny from "../mascot/Conny";
 import type { Emotion } from "../mascot/emotions";
 import Icon from "../components/Icon";
-import FilePanel, { MAIN } from "../components/FilePanel";
+import FilePanel, { cleanPath, MAIN } from "../components/FilePanel";
+import { readPicked, saveFile, shareProject, toJson } from "../engine/transfer";
 import { mergeRunFiles, updateEnv, useEnv } from "../engine/playground";
 import { runCode, sendAnswer, stopRun, usePy, warmUp, type ChunkKind } from "../engine/pyRunner";
 import { explain, type Friendly } from "../engine/pyFriendly";
@@ -151,6 +152,24 @@ export default function PlaygroundEditor({ id }: { id: string }) {
   const files = env.files ?? {};
   const file = open !== MAIN && open in files ? open : MAIN;
 
+  const project = { name: env.name, code: env.code, files };
+
+  const importFiles = async (list: File[]) => {
+    const next = { ...files };
+    let code = env.code;
+    const skipped: string[] = [];
+    for (const f of list) {
+      const text = await readPicked(f);
+      const path = cleanPath(f.name);
+      if (text === null || !path) skipped.push(f.name);
+      else if ((path === MAIN || path in next) && !window.confirm(`Replace ${path}?`)) continue;
+      else if (path === MAIN) code = text;
+      else next[path] = text;
+    }
+    updateEnv(env.id, { code, files: next });
+    if (skipped.length) window.alert(`Only text files under 1 MB can be imported. Skipped: ${skipped.join(", ")}`);
+  };
+
   const run = () => {
     if (running) return;
     setOut([]);
@@ -251,6 +270,10 @@ export default function PlaygroundEditor({ id }: { id: string }) {
 
       {showFiles && (
         <FilePanel
+          onImport={(list) => void importFiles(list)}
+          onExportFile={() => void saveFile(file.split("/").pop()!, file === MAIN ? env.code : files[file]).catch(() => {})}
+          onExportProject={() => void saveFile(`${env.name}.concode.json`, toJson(project)).catch(() => {})}
+          onShare={() => void shareProject(project).then((m) => m && window.alert(m))}
           files={files}
           active={file}
           onOpen={(f) => (setOpen(f), setShowFiles(false))}

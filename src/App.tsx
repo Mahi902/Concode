@@ -10,6 +10,7 @@ import PlaygroundPicker from "./pages/PlaygroundPicker";
 import { playgroundById } from "./engine/playgrounds";
 import PlaygroundEditor from "./pages/PlaygroundEditor";
 import Intro from "./pages/Intro";
+import SharedProject from "./pages/SharedProject";
 import PlaygroundLocked from "./pages/PlaygroundLocked";
 import { useProgress } from "./engine/progress";
 import Celebrations from "./components/Celebrations";
@@ -28,6 +29,7 @@ function Routes() {
   if (a === "playground") {
     if (!unlocked) return <PlaygroundLocked />;
     if (!b) return <PlaygroundPicker />;
+    if (b === "shared" && c) return <SharedProject data={c} />;
     if (playgroundById(b)) return c ? <PlaygroundEditor key={c} id={c} /> : <PlaygroundList lang={b} />;
     return <PlaygroundEditor key={b} id={b} />; // links made before there were several playgrounds
   }

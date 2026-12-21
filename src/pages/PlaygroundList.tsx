@@ -2,7 +2,8 @@ import { useState } from "react";
 import TopBar from "../components/TopBar";
 import Conny from "../mascot/Conny";
 import Icon from "../components/Icon";
-import { createEnv, deleteEnv, templatesFor, useEnvs } from "../engine/playground";
+import { fromJson, readPicked } from "../engine/transfer";
+import { createEnv, deleteEnv, updateEnv, templatesFor, useEnvs } from "../engine/playground";
 import { confirmDialog } from "../engine/dialog";
 import { askEnv } from "../engine/shop";
 import { envAllowance, useProgress } from "../engine/progress";
@@ -39,6 +40,16 @@ export default function PlaygroundList({ lang }: { lang: string }) {
     const id = createEnv(name, tpl, lang);
     if (id) go("playground", lang, id);
     else askEnv({ full: true });
+  };
+
+  const importProject = async (file?: File) => {
+    if (!file) return;
+    const p = fromJson((await readPicked(file)) ?? "");
+    if (!p) return window.alert("That is not an exported Concode project.");
+    const id = createEnv(p.name, "blank", lang);
+    if (!id) return askEnv({ full: true });
+    updateEnv(id, { code: p.code, files: p.files });
+    go("playground", lang, id);
   };
 
   const remove = (id: string, label: string) =>
@@ -91,6 +102,11 @@ export default function PlaygroundList({ lang }: { lang: string }) {
             <button className="btn primary pg-add" onClick={wantNew}>
               <Icon name="code" size={22} /> New environment
             </button>
+
+            <label className="link-btn">
+              Import a project
+              <input type="file" accept=".json,application/json" hidden onChange={(e) => (void importProject(e.target.files?.[0]), (e.target.value = ""))} />
+            </label>
 
             <p className="muted small pg-count">{all.length} of {limit} environments used</p>
             <h2 className="panel-title pg-title">Your environments</h2>

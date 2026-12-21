@@ -17,9 +17,13 @@ interface Props {
   onOpen: (path: string) => void;
   onAdd: (path: string) => void;
   onDelete: (path: string) => void;
+  onImport: (list: File[]) => void;
+  onExportFile: () => void;
+  onExportProject: () => void;
+  onShare: () => void;
 }
 
-export default function FilePanel({ files, active, onOpen, onAdd, onDelete }: Props) {
+export default function FilePanel({ files, active, onOpen, onAdd, onDelete, onImport, onExportFile, onExportProject, onShare }: Props) {
   // Every file, plus every folder on the way to it.
   const all = new Set<string>([MAIN]);
   for (const path of Object.keys(files)) {
@@ -42,6 +46,13 @@ export default function FilePanel({ files, active, onOpen, onAdd, onDelete }: Pr
       <div className="ide-files-bar">
         <button className="link-btn" onClick={() => ask(false)}>+ File</button>
         <button className="link-btn" onClick={() => ask(true)}>+ Folder</button>
+        <label className="link-btn">
+          Import
+          <input type="file" multiple hidden onChange={(e) => (onImport([...(e.target.files ?? [])]), (e.target.value = ""))} />
+        </label>
+        <button className="link-btn" onClick={onExportFile}>Export file</button>
+        <button className="link-btn" onClick={onExportProject}>Export project</button>
+        <button className="link-btn" onClick={onShare}>Share link</button>
       </div>
       {rows.map((p) => {
         const folder = p.endsWith("/");
