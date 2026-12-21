@@ -641,15 +641,20 @@ body.ide-open { overflow: hidden; overscroll-behavior: none; }
 
 .editor { height: 100%; display: flex; flex-direction: column; background: var(--code-bg); }
 .code-scroll { flex: 1; min-height: 0; display: flex; align-items: stretch; overflow: auto; overscroll-behavior: contain; }
-.code-inner { flex: 1 0 auto; min-width: 100%; display: flex; font: 400 15px/24px "JetBrains Mono", ui-monospace, monospace; }
-.gutter { position: sticky; left: 0; z-index: 2; display: grid; align-content: start; padding: 12px 10px 12px 14px; background: var(--code-bg); border-right: 2px solid var(--code-line); color: #6c74a8; text-align: right; user-select: none; }
-.gutter span { height: 24px; }
-.gutter .err { color: #fff; background: var(--bad); border-radius: 6px; padding: 0 4px; margin: 0 -4px; }
-.code-area { position: relative; flex: 1; font: inherit; }
-.code-hl, .code-input { position: absolute; inset: 0; margin: 0; padding: 12px 16px; border: 0; font: inherit; letter-spacing: 0; tab-size: 4; white-space: pre; word-wrap: normal; }
-.code-hl { color: var(--code-ink); pointer-events: none; overflow: hidden; }
-.code-hl .cl { display: block; height: 24px; margin: 0 -16px; padding: 0 16px; }
+.code-area { position: relative; flex: 1 0 auto; min-width: 100%; min-height: 100%; height: max-content; font: 400 15px/24px "JetBrains Mono", ui-monospace, monospace; }
+.code-area.wrap { flex: 1 1 0; min-width: 0; }
+.code-hl, .code-input { margin: 0; border: 0; font: inherit; letter-spacing: 0; tab-size: 4; white-space: pre; word-wrap: normal; }
+.code-hl { min-height: 100%; display: flex; flex-direction: column; color: var(--code-ink); pointer-events: none; }
+.code-row { display: flex; flex: none; }
+.code-row:first-child { padding-top: 0; }
+.ln { position: sticky; left: 0; z-index: 2; flex: 0 0 var(--gutter); box-sizing: border-box; padding: 0 10px 0 14px; background: var(--code-bg); border-right: 2px solid var(--code-line); color: #6c74a8; text-align: right; user-select: none; }
+.ln.err { color: #fff; background: var(--bad); }
+.lt { flex: 1; min-width: 0; }
+.code-hl .cl { display: block; min-height: 24px; padding: 0 16px; }
 .code-hl .cl.err { background: color-mix(in srgb, var(--bad) 28%, transparent); }
+.code-hl { padding: 12px 0; box-sizing: border-box; }
+.code-input { position: absolute; inset: 0; box-sizing: border-box; padding: 12px 16px 12px calc(var(--gutter) + 16px); }
+.code-area.wrap .code-input, .code-area.wrap .code-hl { white-space: pre-wrap; overflow-wrap: break-word; }
 .code-input { width: 100%; height: 100%; resize: none; overflow: hidden; background: transparent; color: transparent; -webkit-text-fill-color: transparent; caret-color: #fff; }
 .code-input:focus { outline: none; }
 .code-input::selection { background: rgba(124, 92, 255, .45); }
@@ -951,3 +956,8 @@ button.cert-node { cursor: pointer; padding: 0; font: inherit; }
 .exam-ask form { background: var(--surface); border-radius: 16px; padding: 20px; max-width: 340px; width: 100%; }
 .exam-ask input { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 14px; padding: 10px; font: inherit; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: inherit; }
 .exam-ask form div { display: flex; gap: 10px; justify-content: flex-end; }
+
+/* certificate screens: a top bar like the Playground's */
+.stage-bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 3px solid var(--line); background: var(--surface); }
+.stage-bar strong { flex: 1; font: 800 1.2rem var(--display); }
+.cert-card { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; margin-top: 16px; }

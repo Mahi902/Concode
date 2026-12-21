@@ -55,15 +55,16 @@ export default function ExamStage({ url, onExit }: { url: string; onExit: () => 
       onPointerDown={warnExam}
       onMouseDown={(e) => { if (!(e.target instanceof HTMLInputElement)) e.preventDefault(); }}
     >
-      <iframe ref={frame} src={src} title="Certificate exam" allow="clipboard-write" />
-      <div className="exam-bar" onClick={(e) => { if (e.target === e.currentTarget) stay(); }}>
+      <div className="stage-bar" onClick={(e) => { if (e.target === e.currentTarget) stay(); }}>
         <button
           type="button"
           onClick={() => { warnExam(); setTyped(""); setAsking(true); }}
         >
           Exit
         </button>
+        <strong>Certificate exam</strong>
       </div>
+      <iframe ref={frame} src={src} title="Certificate exam" allow="clipboard-write" />
       {asking && (
         <div className="exam-ask" role="dialog" aria-modal="true" aria-label="Leave the exam">
           <form onSubmit={(e) => { e.preventDefault(); if (ready) onExit(); }}>
@@ -79,6 +80,24 @@ export default function ExamStage({ url, onExit }: { url: string; onExit: () => 
           </form>
         </div>
       )}
+    </div>,
+    document.body,
+  );
+}
+
+const CERTIFICATES = "https://concode-cert.mahi902.workers.dev/certificates";
+
+/** The certificate page inside the app. "Open in browser" is for downloading, which the app cannot do. */
+export function CertViewer({ onClose }: { onClose: () => void }) {
+  const [src] = useState(() => `${CERTIFICATES}?app=${Date.now()}`);
+  return createPortal(
+    <div className="exam-stage">
+      <div className="stage-bar">
+        <button type="button" onClick={onClose}>Close</button>
+        <strong>Certificates</strong>
+        <button type="button" onClick={() => window.open(CERTIFICATES, "_blank")}>Open in browser</button>
+      </div>
+      <iframe src={src} title="Certificates" allow="clipboard-write" />
     </div>,
     document.body,
   );

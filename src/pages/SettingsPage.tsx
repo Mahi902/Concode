@@ -57,6 +57,13 @@ export default function SettingsPage() {
         <section className="panel">
           <h2 className="panel-title">Playground</h2>
           <label className="switch-row">
+            <span>Long lines of code</span>
+            <select value={s.codeWrap ? "wrap" : "flex"} onChange={(e) => setSetting("codeWrap", e.target.value === "wrap")}>
+              <option value="flex">Flex (scroll sideways)</option>
+              <option value="wrap">Wrap</option>
+            </select>
+          </label>
+          <label className="switch-row">
             <span>
               Code suggestions
             </span>

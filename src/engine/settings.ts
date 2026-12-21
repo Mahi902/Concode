@@ -14,6 +14,7 @@ export interface Settings {
   name: string;
   dailyGoal: number; // XP per day
   suggestions: boolean; // code suggestions in the Playground
+  codeWrap: boolean; // wrap long lines in the Playground instead of scrolling sideways
   reminders: Reminders;
 }
 
@@ -24,6 +25,7 @@ const defaults: Settings = {
   name: "",
   dailyGoal: 60,
   suggestions: false,
+  codeWrap: false,
   reminders: { enabled: false, hour: 18, minute: 0, days: [0, 1, 2, 3, 4, 5, 6], streakSaver: true },
 };
 

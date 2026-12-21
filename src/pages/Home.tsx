@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { CertViewer } from "../components/ExamStage";
 import { courses } from "../content/loader";
 import { href } from "../router";
 import { dayKey, dismissBroken, dismissShielded, courseFinished, lessonKey, liveStreak, streakAtRisk, unlockedCount, useProgress, xpToday, type Progress } from "../engine/progress";
@@ -25,7 +27,20 @@ function nextUp(p: Progress) {
   return null;
 }
 
+function useOnline() {
+  const [online, setOnline] = useState(navigator.onLine);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    return () => { window.removeEventListener("online", update); window.removeEventListener("offline", update); };
+  }, []);
+  return online;
+}
+
 export default function Home() {
+  const online = useOnline();
+  const [certs, setCerts] = useState(false);
   const p = useProgress();
   const { name, dailyGoal } = useSettings();
   const streak = liveStreak(p);
@@ -104,7 +119,15 @@ export default function Home() {
             })}
           </div>
         )}
+
+        {online && (
+          <button type="button" className="playground-card cert-card" onClick={() => setCerts(true)}>
+            <span className="playground-icon"><Icon name="trophy" size={28} /></span>
+            <span className="playground-text"><strong>Certificates</strong><span>See yours or verify one</span></span>
+          </button>
+        )}
       </main>
+      {certs && <CertViewer onClose={() => setCerts(false)} />}
 
       {p.shielded && !p.shielded.seen && (
         <div className="modal-back" role="dialog" aria-modal="true" aria-label="Streak protected">

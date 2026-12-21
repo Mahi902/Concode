@@ -145,7 +145,11 @@ function menu(title, text, choices, ...after) {
   show(h("h1", {}, title), h("p", { class: "muted" }, text), h("div", { class: "opts" }, choices), after);
 }
 
+// The app's certificate viewer stays on certificates: exams are taken from the course, which protects them.
+const certOnly = location.pathname.replace(/\/$/, "") === "/certificates" && new URLSearchParams(location.search).has("app");
+
 function home() {
+  if (certOnly) { certificates(); return; }
   menu("Welcome to Concode Certification", "What would you like to do?", [
     choice("Take a test", "Sit a live exam and earn a certificate.", courses),
     choice("Certificates", "See your certificate or verify someone else\u2019s.", certificates),
@@ -162,7 +166,7 @@ function certificates() {
   menu("Certificates", "Choose an option.", [
     choice("See my certificate", "View and download a certificate you earned.", myCertificate),
     choice("Verify a certificate", "Check that a certificate is genuine.", () => { location.href = "/verify"; }),
-  ], back(home));
+  ], certOnly ? null : back(home));
 }
 
 function myCertificate() {
@@ -423,7 +427,8 @@ document.addEventListener("keydown", (e) => {
     } catch { /* fall through to the start screen */ }
     store.set("attempt", null);
   }
-  if (location.pathname.replace(/\/$/, "") === "/test/python") intro(); else home();
+  const path = location.pathname.replace(/\/$/, "");
+  if (path === "/test/python") intro(); else if (path === "/certificates") certificates(); else home();
 })();
 </script>
 </body>

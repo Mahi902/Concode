@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { highlightLines } from "../engine/highlight";
 import { suggest, type Suggestion } from "../engine/suggest";
+import { useSettings } from "../engine/settings";
 
 interface Props {
   value: string;
@@ -38,16 +39,16 @@ const KEYS: { label: string; text: string; back?: number; wide?: boolean }[] = [
   { label: "}", text: "}" },
 ];
 
-const LINE = 24; // px, must match .code-area in styles.css
-
 /** A code box with line numbers, colours, auto-indent and a row of keys for symbols. */
 export default function CodeEditor({ value, onChange, errorLine, onRun, suggestions, dock }: Props) {
   const ta = useRef<HTMLTextAreaElement>(null);
   const [caret, setCaret] = useState(-1); // -1 while text is selected or the box is not focused
   const lines = value.split("\n");
-  const html = useMemo(() => highlightLines(value, errorLine).join(""), [value, errorLine]);
+  const html = useMemo(() => highlightLines(value, errorLine), [value, errorLine]);
+  const wrap = useSettings().codeWrap;
   const sug = useMemo(() => (suggestions && caret >= 0 ? suggest(value, caret) : { word: "", items: [] }), [suggestions, value, caret]);
   const width = Math.max(24, ...lines.map((l) => l.length)) + 3;
+  const gutter = `calc(${String(lines.length).length}ch + 26px)`;
 
   const insert = (text: string, back = 0) => {
     const el = ta.current;
@@ -141,14 +142,16 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
   return (
     <div className="editor">
       <div className="code-scroll">
-        <div className="code-inner">
-          <div className="gutter" aria-hidden="true">
-            {lines.map((_, i) => (
-              <span key={i} className={errorLine === i + 1 ? "err" : ""}>{i + 1}</span>
-            ))}
-          </div>
-          <div className="code-area" style={{ minHeight: lines.length * LINE + 24, minWidth: `calc(${width}ch + 32px)` }}>
-            <pre className="code-hl" aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />
+          {/* Each number shares a row with its line, so they stay level at any text size, wrapped or not. */}
+          <div className={`code-area${wrap ? " wrap" : ""}`} style={{ ["--gutter" as string]: gutter, minWidth: wrap ? undefined : `calc(${width}ch + ${gutter} + 32px)` }}>
+            <div className="code-hl" aria-hidden="true">
+              {html.map((line, i) => (
+                <div className="code-row" key={i}>
+                  <span className={`ln${errorLine === i + 1 ? " err" : ""}`}>{i + 1}</span>
+                  <div className="lt" dangerouslySetInnerHTML={{ __html: line }} />
+                </div>
+              ))}
+            </div>
             <textarea
               ref={ta}
               className="code-input"
@@ -168,11 +171,10 @@ export default function CodeEditor({ value, onChange, errorLine, onRun, suggesti
               autoCorrect="off"
               autoCapitalize="off"
               autoComplete="off"
-              wrap="off"
+              wrap={wrap ? "soft" : "off"}
               aria-label="Python code"
             />
           </div>
-        </div>
       </div>
       {dock ? createPortal(tools, dock) : tools}
     </div>
