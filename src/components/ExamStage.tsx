@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Capacitor, registerPlugin } from "@capacitor/core";
 import { notice } from "../engine/dialog";
 
 const EXAMS: Record<string, string> = { python: "https://concode-cert.mahi902.workers.dev/test/python" };
 const PHRASE = "i want to exit";
+/** Android only (ExamGuardPlugin.java): blocks screenshots, screen recording and screen sharing. */
+const ExamGuard = registerPlugin<{ secure(options: { on: boolean }): Promise<void> }>("ExamGuard");
+const guard = (on: boolean) => {
+  if (Capacitor.getPlatform() === "android") ExamGuard.secure({ on }).catch(() => {});
+};
 
 export const examUrl = (courseId: string) => EXAMS[courseId];
 
@@ -32,22 +38,27 @@ export default function ExamStage({ url, onExit }: { url: string; onExit: () => 
 
   useEffect(() => {
     document.body.classList.add("exam-open");
+    guard(true);
     const root = document.getElementById("root");
     root?.setAttribute("inert", "");
     return () => {
       document.body.classList.remove("exam-open");
+      guard(false);
       root?.removeAttribute("inert");
     };
   }, []);
 
   return createPortal(
-    <div className="exam-stage">
+    <div
+      className="exam-stage"
+      // Any touch on the app's own parts (the whole bottom bar, the exit box) is not leaving the exam.
+      onPointerDown={warnExam}
+      onMouseDown={(e) => { if (!(e.target instanceof HTMLInputElement)) e.preventDefault(); }}
+    >
       <iframe ref={frame} src={src} title="Certificate exam" allow="clipboard-write" />
-      <div className="exam-bar">
+      <div className="exam-bar" onClick={(e) => { if (e.target === e.currentTarget) stay(); }}>
         <button
           type="button"
-          onPointerDown={warnExam}
-          onMouseDown={(e) => e.preventDefault()}
           onClick={() => { warnExam(); setTyped(""); setAsking(true); }}
         >
           Exit
