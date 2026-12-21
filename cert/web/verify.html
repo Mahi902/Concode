@@ -7,52 +7,18 @@
 <title>Check a certificate | Concode</title>
 <link rel="stylesheet" href="/site.css">
 <style>
-.sheet { container-type: inline-size; width: min(100%, 1100px); margin: 18px auto; }
-/* The certificate is paper: it keeps its own colours in light and dark mode. */
-.cert { --ink: #14213d; --soft: #5a6275; --accent: #e8452c;
-  position: relative; aspect-ratio: 297 / 210; background: #fdfdfb; color: var(--ink); padding: 2.2cqw; overflow: hidden;
-  box-shadow: 0 10px 40px rgba(20, 33, 61, .18); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.cert .frame { position: absolute; inset: 2.2cqw; border: .35cqw solid var(--ink); }
-.cert .frame::before { content: ""; position: absolute; inset: .7cqw; border: .12cqw solid var(--ink); }
-.cert .inner { position: absolute; inset: 4.2cqw; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.cert .brand { font-weight: 900; letter-spacing: .5cqw; text-transform: uppercase; font-size: 1.5cqw; display: flex; align-items: center; gap: 1cqw; margin-top: 1.2cqw; }
-.cert .brand i { width: 1.6cqw; height: 1.6cqw; background: var(--accent); border-radius: .4cqw; display: inline-block; }
-.cert .kicker { margin: 3cqw 0 0; font-size: 1.7cqw; color: var(--soft); letter-spacing: .15cqw; }
-.cert .name { font: italic 700 5.6cqw/1.15 Georgia, "Times New Roman", serif; margin: 1.2cqw 0 0; padding: 0 2cqw .8cqw; border-bottom: .15cqw solid var(--accent); max-width: 100%; overflow-wrap: anywhere; }
-.cert .name.m { font-size: 4.2cqw; } .cert .name.l { font-size: 3.2cqw; }
-.cert .has { margin: 2.2cqw 0 0; font-size: 1.7cqw; color: var(--soft); }
-.cert .course { font-weight: 900; font-size: 4.2cqw; letter-spacing: .4cqw; text-transform: uppercase; margin: .6cqw 0 0; }
-.cert .body { margin: 1.4cqw 0 0; max-width: 64%; font-size: 1.55cqw; line-height: 1.5; color: var(--soft); }
-.cert .foot { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 2cqw; }
-.cert .foot .l { text-align: left; font-size: 1.5cqw; line-height: 1.5; }
-.cert .foot .l b { display: block; font-size: 1.15cqw; letter-spacing: .15cqw; text-transform: uppercase; color: var(--soft); }
-.cert .mid { display: flex; flex-direction: column; align-items: center; gap: .4cqw; font-size: 1.1cqw; color: var(--soft); }
-.cert .mid svg { width: 9cqw; height: 9cqw; display: block; background: #fff; }
-.cert .mid .cid { font: 700 1.35cqw "JetBrains Mono", ui-monospace, monospace; color: var(--ink); letter-spacing: .1cqw; }
-.cert .r { text-align: right; font-size: 1.5cqw; }
-.cert .sig { height: 5.4cqw; max-width: 22cqw; object-fit: contain; display: block; margin-left: auto; }
-.cert .sigtext { font: italic 700 3cqw Georgia, serif; display: block; }
-.cert .sigline { border-top: .12cqw solid var(--ink); margin-top: .4cqw; padding-top: .4cqw; line-height: 1.35; }
-.cert .sigline small { display: block; color: var(--soft); font-size: 1.15cqw; }
-.cert .stamp { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-.cert .stamp span { transform: rotate(-18deg); border: .8cqw solid #d23b3b; color: #d23b3b; font-weight: 900; font-size: 11cqw; letter-spacing: 1cqw; padding: .5cqw 3cqw; opacity: .75; background: rgba(255,255,255,.5); }
+.editions { margin: 18px 0; }
+.editions iframe { display: block; width: 100%; aspect-ratio: 1120 / 792; border: 0; box-shadow: 0 10px 40px rgba(20, 33, 61, .18); margin: 12px 0; }
 .facts { display: grid; grid-template-columns: 9em 1fr; gap: 4px 14px; margin: 0; }
 .facts dt { font-weight: 800; color: var(--muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
 details pre { background: var(--code-bg); color: var(--code-ink); padding: 12px; border-radius: 12px; overflow-x: auto; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-@media print {
-  @page { size: A4 landscape; margin: 0; }
-  html, body { background: #fff !important; }
-  .no-print { display: none !important; }
-  .wrap { padding: 0; max-width: none; }
-  .sheet { width: 297mm; margin: 0; }
-  .cert { box-shadow: none; width: 297mm; height: 210mm; aspect-ratio: auto; }
-}
 </style>
 </head>
 <body>
 <main class="wrap wide" id="app"></main>
 <script src="/ui.js"></script>
 <script src="/vendor/qrcode.js"></script>
+<script src="/certificate-template.js"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
@@ -91,33 +57,54 @@ async function checkSignature(d, payload) {
   } catch { return "unsupported"; }
 }
 
-function signatureBlock() {
-  const img = h("img", { class: "sig", src: "/signature.png", alt: `Signature of ${SIGNER.name}` });
-  const holder = h("span", {}, img);
-  img.addEventListener("error", () => holder.replaceChildren(h("span", { class: "sigtext" }, SIGNER.name)));
-  return holder;
+const EDITIONS = [["ivory", "Ivory Gold"], ["obsidian", "Obsidian"], ["amber", "Amber Foil"]];
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** The signature image as a data URL, so downloaded files keep it. Falls back to the typed name. */
+async function signatureMarkup() {
+  try {
+    const res = await fetch("/signature.png");
+    const blob = await res.blob();
+    if (!res.ok || !blob.type.startsWith("image/")) throw new Error("none");
+    const src = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+    return `<img class="signature-img" src="${src}" alt="Signature">`;
+  } catch { return `<span class="signature-text">${esc(SIGNER.name)}</span>`; }
 }
 
-function certificate(p, revoked, url) {
-  const nameClass = p.name.length > 38 ? "name l" : p.name.length > 24 ? "name m" : "name";
-  return h("div", { class: "sheet" },
-    h("div", { class: "cert", role: "img", "aria-label": `Certificate: ${p.name}, ${p.course}, issued ${p.issued}` },
-      h("div", { class: "frame" }),
-      h("div", { class: "inner" },
-        h("div", { class: "brand" }, h("i", {}), "Concode"),
-        h("p", { class: "kicker" }, "THIS CERTIFIES THAT"),
-        h("div", { class: nameClass }, p.name),
-        h("p", { class: "has" }, "has passed the"),
-        h("div", { class: "course" }, p.course),
-        h("p", { class: "body" }, "certification exam: a timed, multiple-choice exam with a pass mark above 80%. The holder's identity was checked by the Concode team."),
-        h("div", { class: "foot" },
-          h("div", { class: "l" }, h("b", {}, "Date issued"), p.issued),
-          h("div", { class: "mid" }, qrSvg(url), h("span", { class: "cid" }, p.id), h("span", {}, "Check it at " + location.host + "/verify")),
-          h("div", { class: "r" }, signatureBlock(), h("div", { class: "sigline" }, SIGNER.name, h("small", {}, SIGNER.title))),
-        ),
-      ),
-      revoked ? h("div", { class: "stamp" }, h("span", {}, "REVOKED")) : null,
-    ));
+/** One complete, script-free HTML document. It is the preview, the download and the printout. */
+function certificateDocument(theme, p, revoked, url, signature) {
+  const qr = qrSvg(url);
+  qr.setAttribute("width", "78"); qr.setAttribute("height", "78"); qr.setAttribute("style", "background:#fff;border-radius:6px;padding:4px;flex-shrink:0");
+  const values = {
+    theme, id: esc(p.id), name: esc(p.name), course: esc(p.course), track: esc(p.course.replace(/ Master$/, "")),
+    date: esc(/^\d{4}-\d\d-\d\d/.test(p.issued) ? new Date(p.issued).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" }) : p.issued), signer: esc(SIGNER.name), signerTitle: esc(SIGNER.title), signature, qr: qr.outerHTML,
+    stamp: revoked ? '<div class="stamp"><span>REVOKED</span></div>' : "",
+  };
+  let art = CERT_TEMPLATE.art.replace(/\{\{(\w+)\}\}/g, (_, k) => values[k]);
+  if (p.name.length > 24) art = art.replace("text-[52px]", "").replace('id="display-recipient-name"', `id="display-recipient-name" style="font-size:${p.name.length > 38 ? 30 : 40}px"`);
+  const fit = "@media screen{#certificate-sheet{position:absolute;left:0;top:0;transform:scale(var(--fit,1))}}";
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1120"><title>Concode certificate ${esc(p.id)}</title>${CERT_TEMPLATE.fonts}<style>${CERT_TEMPLATE.css}${fit}</style></head><body>${art}</body></html>`;
+}
+
+function editions(p, revoked, url, signature) {
+  return h("div", {}, EDITIONS.map(([theme, label]) => {
+    const html = certificateDocument(theme, p, revoked, url, signature);
+    const frame = h("iframe", { title: `${label} certificate for ${p.name}`, scrolling: "no" });
+    const scale = () => frame.contentDocument?.documentElement.style.setProperty("--fit", frame.clientWidth / 1120);
+    frame.addEventListener("load", scale);
+    new ResizeObserver(scale).observe(frame);
+    frame.srcdoc = html;
+    const download = () => {
+      const a = h("a", { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: `concode-${p.id}-${theme}.html` });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    return h("section", { class: "editions" },
+      h("h2", {}, label), frame,
+      revoked ? null : h("div", { class: "row" },
+        h("button", { class: "btn", onclick: () => frame.contentWindow.print() }, "Save as PDF"),
+        h("button", { class: "btn plain", onclick: download }, "Download file")));
+  }));
 }
 
 async function load() {
@@ -146,12 +133,11 @@ async function load() {
       h("h1", {}, "Certificate check"),
       banner,
       h("div", { class: "row" },
-        h("button", { class: "btn", onclick: () => print() }, "Print or save as PDF"),
         h("button", { class: "btn plain", onclick: async (e) => { try { await navigator.clipboard.writeText(url); e.target.textContent = "Link copied"; } catch { e.target.textContent = url; } } }, "Copy link"),
         h("a", { class: "btn plain", href: "/verify" }, "Check another")),
-      h("p", { class: "muted", style: "margin-top:10px" }, "To save a PDF: press the print button, then choose Save as PDF as the printer."),
+      h("p", { class: "muted", style: "margin-top:10px" }, "Your certificate comes in three editions. To get a PDF, press Save as PDF, then choose Save as PDF as the printer."),
     ),
-    certificate(p, revoked, url),
+    trusted ? editions(p, revoked, url, await signatureMarkup()) : null,
     h("div", { class: "no-print" },
       h("h2", {}, "The facts"),
       h("dl", { class: "facts" },
