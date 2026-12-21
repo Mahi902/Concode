@@ -16,6 +16,8 @@ export interface RunResult {
 }
 export type ChunkKind = "out" | "err" | "in";
 export type OnChunk = (kind: ChunkKind, text: string) => void;
+/** Called when the running program is paused at input() and wants a line (only where Python can pause for real). */
+export type OnAsk = () => void;
 
 interface Snap {
   boot: "idle" | "loading" | "ready" | "failed";
@@ -34,7 +36,7 @@ const set = (patch: Partial<Snap>) => {
 
 let worker: Worker | null = null;
 let seq = 0;
-let job: { id: number; start: number; onChunk: OnChunk; resolve: (r: RunResult) => void; timer: ReturnType<typeof setTimeout> } | null = null;
+let job: { id: number; start: number; onChunk: OnChunk; onAsk?: OnAsk; resolve: (r: RunResult) => void; timer: ReturnType<typeof setTimeout> | null } | null = null;
 
 export function parseError(type: string, message: string): PyError {
   const frames = [...message.matchAll(/File "<exec>", line (\d+)/g)];
@@ -49,7 +51,7 @@ export function parseError(type: string, message: string): PyError {
 
 function finish(result: Omit<RunResult, "ms">) {
   if (!job) return;
-  clearTimeout(job.timer);
+  if (job.timer) clearTimeout(job.timer);
   const { resolve, start } = job;
   job = null;
   set({ busy: false });
@@ -69,6 +71,12 @@ function spawn() {
       set({ boot: "failed", failure: m.message });
       finish({ error: { type: "BootError", message: m.message, line: null, last: m.message } });
     } else if (m.type === "out") job?.onChunk(m.kind, m.text);
+    else if (m.type === "ask" && job && m.id === job.id) {
+      // Waiting for a person is not the program running too long, so the time limit pauses.
+      if (job.timer) clearTimeout(job.timer);
+      job.timer = null;
+      job.onAsk?.();
+    }
     else if (m.type === "done" && job && m.id === job.id) {
       finish(m.needInput ? { needInput: true } : m.error ? { error: parseError(m.error.type, m.error.message) } : {});
     }
@@ -86,20 +94,31 @@ export function warmUp() {
 }
 
 /** Runs the program with the answers typed so far. If it wants one more, the result has needInput set. */
-export function runCode(code: string, answers: string[], seed: number, onChunk: OnChunk): Promise<RunResult> {
+export function runCode(code: string, answers: string[], seed: number, onChunk: OnChunk, onAsk?: OnAsk): Promise<RunResult> {
   if (!worker || snap.boot === "failed") spawn();
   return new Promise((resolve) => {
     const id = ++seq;
-    const timer = setTimeout(() => {
-      // Stop a program that has been running for too long (usually a loop that never ends).
-      if (job?.id !== id) return;
-      onChunk("err", "\n");
-      stopRun(true);
-    }, TIME_LIMIT_MS);
-    job = { id, start: Date.now(), onChunk, resolve, timer };
+    const timer = startTimer(id, onChunk);
+    job = { id, start: Date.now(), onChunk, onAsk, resolve, timer };
     set({ busy: true });
     worker!.postMessage({ type: "run", id, code, answers, seed });
   });
+}
+
+function startTimer(id: number, onChunk: OnChunk) {
+  return setTimeout(() => {
+    // Stop a program that has been running for too long (usually a loop that never ends).
+    if (job?.id !== id) return;
+    onChunk("err", "\n");
+    stopRun(true);
+  }, TIME_LIMIT_MS);
+}
+
+/** Gives the typed line to a program that is paused at input(). The worker shows it in the output itself. */
+export function sendAnswer(text: string) {
+  if (!job || !worker) return;
+  job.timer = startTimer(job.id, job.onChunk);
+  worker.postMessage({ type: "answer", id: job.id, text });
 }
 
 /** Stops the running program. Python restarts in the background (about a second or two). */

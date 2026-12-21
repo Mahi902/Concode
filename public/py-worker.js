@@ -3,9 +3,12 @@
 // Messages out: { type: "ready" } | { type: "out", kind: "out" | "err" | "in", text } |
 //               { type: "done", id, needInput?: true, error?: { type, message } } | { type: "fatal", message }
 //
-// input() works like normal Python: when the program asks for a line the user has not typed yet,
-// the run is stopped and reported as "needInput". The page shows a typing box, then runs the program
-// again from the top with the new answer added. Output already shown is skipped, so it looks seamless.
+// input() works like normal Python. Where the browser can pause Python in the middle of a line (stack
+// switching), the program really stops at input(), the page shows a typing box, and the program carries on
+// from the same spot when the answer arrives ({ type: "ask" } out, { type: "answer", id, text } in).
+// Where it cannot, the old way is used: the run is stopped and reported as "needInput", the page shows a
+// typing box, then runs the program again from the top with the new answer added. Output already shown
+// is skipped, so it looks seamless.
 import { loadPyodide } from "./pyodide/pyodide.mjs";
 
 const post = (m) => self.postMessage(m);
@@ -23,8 +26,20 @@ const booting = loadPyodide({ indexURL: new URL("./pyodide/", import.meta.url).h
   });
 booting.catch(() => {});
 
+let pending = null; // { id, resolve } while a live input() is waiting for the user
+
 self.onmessage = async (ev) => {
   const m = ev.data;
+  if (m && m.type === "answer") {
+    if (pending && pending.id === m.id) {
+      const { resolve } = pending;
+      pending = null;
+      const line = String(m.text);
+      post({ type: "out", kind: "in", text: line + "\n" });
+      resolve(line);
+    }
+    return;
+  }
   if (!m || m.type !== "run") return;
   try {
     await booting;
@@ -57,14 +72,26 @@ self.onmessage = async (ev) => {
   };
   py.setStdin({ stdin: () => nextLine() });
   py.globals.set("_concode_next_line", nextLine);
+  // Live input: tell the page to show the typing box, then wait for the answer.
+  py.globals.set(
+    "_concode_ask",
+    () =>
+      new Promise((resolve) => {
+        pending = { id: m.id, resolve };
+        post({ type: "ask", id: m.id });
+      }),
+  );
 
   const setup = [
     "import builtins, sys, random",
+    "from pyodide.ffi import run_sync, can_run_sync",
     "class _ConcodeNeedInput(BaseException):",
     "    pass",
     "def _concode_input(prompt=''):",
     "    sys.stdout.write(str(prompt))",
     "    sys.stdout.flush()",
+    "    if can_run_sync():",
+    "        return run_sync(_concode_ask())",
     "    line = _concode_next_line()",
     "    if line is None:",
     "        raise _ConcodeNeedInput()",
@@ -88,6 +115,7 @@ self.onmessage = async (ev) => {
       /* nothing to flush */
     }
     globals.destroy();
+    pending = null;
   }
   if (needed) {
     post({ type: "done", id: m.id, needInput: true });

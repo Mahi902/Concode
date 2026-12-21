@@ -4,7 +4,7 @@ import Conny from "../mascot/Conny";
 import type { Emotion } from "../mascot/emotions";
 import Icon from "../components/Icon";
 import { updateEnv, useEnv } from "../engine/playground";
-import { runCode, stopRun, usePy, warmUp, type ChunkKind } from "../engine/pyRunner";
+import { runCode, sendAnswer, stopRun, usePy, warmUp, type ChunkKind } from "../engine/pyRunner";
 import { explain, type Friendly } from "../engine/pyFriendly";
 import { useSettings } from "../engine/settings";
 import { href } from "../router";
@@ -58,6 +58,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
   const [side, setSide] = useState(() => localStorage.getItem(SIDE_KEY) === "1"); // code on the left, output on the right
   const [dock, setDock] = useState<HTMLDivElement | null>(null);
 
+  const live = useRef(false); // the program is really paused at input() (no re-run needed)
   const shown = useRef(0); // characters of output already on screen
   const answers = useRef<string[]>([]);
   const seed = useRef(1);
@@ -92,9 +93,10 @@ export default function PlaygroundEditor({ id }: { id: string }) {
   }, []);
 
   /**
-   * Runs the program with every answer typed so far. When it asks input() for one more, it stops, the box
-   * for typing appears, and after you press Enter the program runs again from the top. The output you have
-   * already seen is skipped, so it feels like one program that paused.
+   * Runs the program. Where Python can pause for real, input() waits right there and the program carries on
+   * after you press Enter. Where it cannot, the program stops at input(), and after you press Enter it runs
+   * again from the top with every answer typed so far; the output you have already seen is skipped, so it
+   * feels like one program that paused.
    */
   const attempt = async (code: string) => {
     const mine = ++attemptNo.current;
@@ -106,13 +108,20 @@ export default function PlaygroundEditor({ id }: { id: string }) {
       pos += text.length;
       if (pos <= skip) return;
       append(kind, start < skip ? text.slice(skip - start) : text);
+    }, () => {
+      if (mine !== attemptNo.current) return;
+      live.current = true;
+      setTyped("");
+      setWaiting(true);
     });
+    live.current = false;
     if (mine !== attemptNo.current) return;
     if (res.needInput) {
       setTyped("");
       setWaiting(true);
       return;
     }
+    setWaiting(false);
     if (shown.current > MAX_OUT) { shown.current = 0; setOut((p) => [...p, { kind: "err", text: "\n(Output was cut off because it was very long.)\n" }]); }
     if (res.stopped) setInfo("Stopped.");
     else if (res.error) setErr(explain(res.error, code));
@@ -144,7 +153,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
   };
 
   const stop = () => {
-    if (waiting) {
+    if (waiting && !live.current) {
       attemptNo.current++;
       setWaiting(false);
       setInfo("Stopped.");
@@ -156,9 +165,15 @@ export default function PlaygroundEditor({ id }: { id: string }) {
   const submitAnswer = () => {
     if (!waiting) return;
     const line = typed.replace(/\r?\n/g, " ");
-    answers.current = [...answers.current, line];
     setWaiting(false);
     setTyped("");
+    if (live.current) {
+      // The program is paused right at input(); hand it the answer and it carries on.
+      live.current = false;
+      sendAnswer(line);
+      return;
+    }
+    answers.current = [...answers.current, line];
     // Show what was typed straight away. The re-run skips over this part of its own output.
     append("in", line + "\n");
     void attempt(env.code);
