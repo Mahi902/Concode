@@ -976,3 +976,5 @@ button.cert-node { cursor: pointer; padding: 0; font: inherit; }
 .stage-bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 3px solid var(--line); background: var(--surface); }
 .stage-bar strong { flex: 1; font: 800 1.2rem var(--display); }
 .cert-card { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; margin-top: 16px; }
+.ide-pics { flex: 2 1 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.ide-pics img { max-width: 100%; align-self: center; background: #fff; border-radius: 12px; }

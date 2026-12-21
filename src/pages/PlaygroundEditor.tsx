@@ -49,6 +49,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
   const { suggestions } = useSettings();
   const box = useVisibleBox();
   const [out, setOut] = useState<Seg[]>([]);
+  const [pics, setPics] = useState<string[]>([]);
   const [err, setErr] = useState<Friendly | null>(null);
   const [info, setInfo] = useState("");
   const [ran, setRan] = useState(false);
@@ -113,7 +114,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
       live.current = true;
       setTyped("");
       setWaiting(true);
-    });
+    }, (url) => mine === attemptNo.current && setPics((v) => [...v, url]));
     live.current = false;
     if (mine !== attemptNo.current) return;
     if (res.needInput) {
@@ -142,6 +143,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
   const run = () => {
     if (running) return;
     setOut([]);
+    setPics([]);
     setErr(null);
     setInfo("");
     setRan(true);
@@ -260,7 +262,7 @@ export default function PlaygroundEditor({ id }: { id: string }) {
         <section className="ide-out" aria-live="polite">
           <div className="ide-out-head">
             <strong>Output</strong>
-            {out.length > 0 && !running && <button className="link-btn" onClick={() => (setOut([]), setErr(null), setInfo(""), shown.current = 0)}>Clear</button>}
+            {(out.length > 0 || pics.length > 0) && !running && <button className="link-btn" onClick={() => (setOut([]), setPics([]), setErr(null), setInfo(""), shown.current = 0)}>Clear</button>}
           </div>
           <pre className="console" ref={consoleEl} onClick={() => answerEl.current?.focus()}>
             {out.length === 0 && !waiting ? <span className="console-empty">{running ? "Running..." : "Output shows up here."}</span> : null}
@@ -287,6 +289,11 @@ export default function PlaygroundEditor({ id }: { id: string }) {
               />
             )}
           </pre>
+          {pics.length > 0 && (
+            <div className="ide-pics">
+              {pics.map((u, i) => <img key={i} src={u} alt={`Drawing ${i + 1}`} />)}
+            </div>
+          )}
 
           <div className={`ide-status${err ? " bad" : ""}`} role={err ? "alert" : undefined}>
             <Conny emotion={emotion} size={52} key={emotion} />

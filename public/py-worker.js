@@ -15,9 +15,17 @@ const post = (m) => self.postMessage(m);
 const decoder = new TextDecoder();
 let py = null;
 
-const booting = loadPyodide({ indexURL: new URL("./pyodide/", import.meta.url).href })
-  .then((p) => {
+// Extra libraries are not bundled (too big), so they download from here the first time. Needs internet.
+const booting = loadPyodide({
+  indexURL: new URL("./pyodide/", import.meta.url).href,
+  packageBaseUrl: "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/",
+})
+  .then(async (p) => {
     py = p;
+    // Our own turtle module (the real one needs a desktop window).
+    py.FS.mkdirTree("/concode");
+    py.FS.writeFile("/concode/turtle.py", await (await fetch(new URL("./turtle.py", import.meta.url))).text());
+    py.runPython("import sys, os\nsys.path.insert(0, '/concode')\nos.environ['MPLBACKEND'] = 'Agg'");
     post({ type: "ready" });
   })
   .catch((e) => {
@@ -27,6 +35,53 @@ const booting = loadPyodide({ indexURL: new URL("./pyodide/", import.meta.url).h
 booting.catch(() => {});
 
 let pending = null; // { id, resolve } while a live input() is waiting for the user
+
+const note = (text) => post({ type: "out", kind: "out", text: text + "\n" });
+
+/** Downloads whatever the program imports and does not have yet. */
+async function install(code) {
+  try {
+    await py.loadPackagesFromImports(code, { messageCallback: () => {} });
+    py.globals.set("_concode_src", code);
+    const missing = py
+      .runPython(
+        "import importlib.util\nfrom pyodide.code import find_imports\n' '.join(sorted({n.split('.')[0] for n in find_imports(_concode_src) if not importlib.util.find_spec(n.split('.')[0])}))",
+      )
+      .split(" ")
+      .filter(Boolean);
+    if (!missing.length) return;
+    await py.loadPackage("micropip", { messageCallback: () => {} });
+    const micropip = py.pyimport("micropip");
+    for (const name of missing) {
+      note(`Installing ${name}...`);
+      try {
+        await micropip.install(name);
+      } catch {
+        note(`Could not install ${name}.`);
+      }
+    }
+  } catch {
+    // A syntax error is reported by the run itself. No internet shows up as a failed import.
+  }
+}
+
+/** Sends charts and turtle drawings to the page as pictures. */
+const PICTURES = `
+def _concode_pictures():
+    import sys, io, base64
+    plt = sys.modules.get("matplotlib.pyplot")
+    if plt:
+        for n in plt.get_fignums():
+            b = io.BytesIO()
+            plt.figure(n).savefig(b, format="png", bbox_inches="tight")
+            _concode_picture("data:image/png;base64," + base64.b64encode(b.getvalue()).decode())
+        plt.close("all")
+    t = sys.modules.get("turtle")
+    if t and t._svg():
+        _concode_picture("data:image/svg+xml;base64," + base64.b64encode(t._svg().encode()).decode())
+        t._items.clear()
+_concode_pictures()
+`;
 
 self.onmessage = async (ev) => {
   const m = ev.data;
@@ -46,6 +101,8 @@ self.onmessage = async (ev) => {
   } catch {
     return;
   }
+
+  await install(String(m.code));
 
   // Each run gets fresh variables, like starting the program from scratch.
   const queue = Array.isArray(m.answers) ? m.answers.map(String) : [];
@@ -82,6 +139,11 @@ self.onmessage = async (ev) => {
       }),
   );
 
+  py.globals.set("_concode_picture", (url) => {
+    if (!needed) post({ type: "picture", url });
+  });
+  py.runPython("import sys\nsys.modules.pop('turtle', None)");
+
   const setup = [
     "import builtins, sys, random",
     "from pyodide.ffi import run_sync, can_run_sync",
@@ -108,6 +170,11 @@ self.onmessage = async (ev) => {
   } catch (e) {
     error = { type: String(e.type || e.name || "Error"), message: String(e.message || e) };
   } finally {
+    try {
+      py.runPython(PICTURES);
+    } catch (e) {
+      note("Could not draw the picture: " + e.message);
+    }
     // Push out any text printed without a final newline, so it cannot leak into the next run.
     try {
       py.runPython("import sys\nsys.stdout.flush()\nsys.stderr.flush()", { filename: "<concode>" });
