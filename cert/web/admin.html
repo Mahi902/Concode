@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Review | Concode</title>
+<link rel="stylesheet" href="/site.css">
+<style>
+.cols { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+.qitem { display: block; width: 100%; text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.qitem.on { border-color: var(--fox); }
+.qitem small { display: block; color: var(--muted); }
+.imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 800px) { .imgs { grid-template-columns: 1fr; } }
+.imgs img { width: 100%; border-radius: 12px; border: 2px solid var(--line); cursor: zoom-in; background: #fff; }
+.tabs { display: flex; gap: 8px; margin: 14px 0; }
+.tabs button { border: 2px solid var(--line); background: var(--surface); border-radius: 99px; padding: 6px 16px; font-weight: 800; }
+.tabs button.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="wrap wide" id="app"></main>
+<script src="/ui.js"></script>
+<script src="/vault.js"></script>
+<script>
+"use strict";
+const app = document.getElementById("app");
+let token = null, priv = null, cfg = { minAge: 18 };
+let urls = [];
+const show = (...n) => app.replaceChildren(...n);
+const api = (path, opts = {}) => fetch(path, { ...opts, headers: { authorization: `Bearer ${token}`, "content-type": "application/json", ...(opts.headers || {}) } });
+const post = (path, body) => api(path, { method: "POST", body: JSON.stringify(body) });
+const ageOn = (dob) => { const d = new Date(dob + "T00:00:00Z"); if (Number.isNaN(+d)) return -1; const n = new Date(); let a = n.getUTCFullYear() - d.getUTCFullYear(); if (n.getUTCMonth() < d.getUTCMonth() || (n.getUTCMonth() === d.getUTCMonth() && n.getUTCDate() < d.getUTCDate())) a--; return a; };
+
+// ---------- unlock ----------
+function lock(message) {
+  token = null; priv = null;
+  const t = h("input", { type: "password", id: "tok", autocomplete: "off" });
+  const k = h("input", { type: "file", id: "key", accept: ".json,application/json" });
+  const status = h("div", {}, message ? h("p", { class: "note bad" }, message) : null);
+  const go = h("button", { class: "btn", type: "submit" }, "Unlock");
+  show(h("div", { style: "max-width:560px" },
+    h("h1", {}, "Review"),
+    h("p", { class: "muted" }, "Owner only. Your admin token and private key stay in this tab's memory and are never sent to the server (the key is only used here, to open sealed files)."),
+    h("form", { onsubmit: async (e) => { e.preventDefault(); go.disabled = true; status.replaceChildren(); try { await unlock(t.value, k.files[0] ? await k.files[0].text() : ""); } catch (err) { status.replaceChildren(h("p", { class: "note bad" }, err.message)); go.disabled = false; } } },
+      h("label", { class: "field" }, h("span", { class: "lab" }, "Admin token"), t),
+      h("label", { class: "field" }, h("span", { class: "lab" }, "Vault private key file"), k, h("span", { class: "hint" }, "The file called vault-private.jwk.json that the key page gave you.")),
+      status, go)));
+}
+
+async function unlock(tokenValue, keyText) {
+  let key;
+  try { key = JSON.parse(keyText); } catch { throw new Error("That key file is not valid. Choose vault-private.jwk.json."); }
+  if (key.kty !== "RSA" || !key.d) throw new Error("That is not the private vault key. It must contain the private part.");
+  token = tokenValue.trim(); priv = key;
+  const res = await api("/api/admin/queue");
+  if (res.status === 401) { token = null; priv = null; throw new Error("The admin token was not accepted."); }
+  try { cfg = await (await fetch("/api/config")).json(); } catch { /* keep default */ }
+  home("review");
+}
+globalThis.AdminPage = { unlock };
+
+// ---------- shell ----------
+function home(tab) {
+  const tabs = h("div", { class: "tabs" },
+    ...[["review", "To review"], ["certs", "Certificates"]].map(([id, label]) => h("button", { class: tab === id ? "on" : "", onclick: () => home(id) }, label)),
+    h("button", { onclick: () => lock() }, "Lock"));
+  const body = h("div", {});
+  show(h("h1", {}, "Review"), tabs, body);
+  (tab === "certs" ? certsView : queueView)(body);
+}
+
+// ---------- review queue ----------
+async function queueView(body) {
+  body.replaceChildren(h("p", { class: "muted" }, "Loading..."));
+  const q = await (await api("/api/admin/queue")).json();
+  const list = h("div", {}), panel = h("div", {});
+  body.replaceChildren(h("div", { class: "cols" }, h("div", {}, h("h2", { style: "margin-top:0" }, `Waiting (${q.length})`), list), panel));
+  if (!q.length) list.append(h("p", { class: "muted" }, "Nothing is waiting for review."));
+  for (const item of q) {
+    const nameEl = h("small", {}, "opening...");
+    const b = h("button", { class: "qitem", onclick: () => { for (const x of list.children) x.classList?.remove("on"); b.classList.add("on"); review(item, panel, () => queueView(body)); } },
+      h("strong", {}, "Submission ", item.attemptId.slice(0, 8)), nameEl, h("small", {}, `Sent ${fmtTime(item.submittedAt)}`),
+      item.eventCount > 0 ? h("small", {}, `${item.eventCount} exam events`) : null);
+    list.append(b);
+    blobJson(item.attemptId, "pii").then((p) => { nameEl.textContent = p.name; }).catch(() => { nameEl.textContent = "cannot open (wrong key?)"; });
+  }
+}
+
+async function blob(attemptId, kind) {
+  const res = await api(`/api/admin/identity/${attemptId}/blob/${kind}`);
+  if (!res.ok) throw new Error("missing");
+  return Vault.open(priv, await res.text());
+}
+const blobJson = async (id, kind) => JSON.parse(new TextDecoder().decode(await blob(id, kind)));
+
+async function review(item, panel, refresh) {
+  for (const u of urls) URL.revokeObjectURL(u); urls = [];
+  panel.replaceChildren(h("p", { class: "muted" }, "Opening sealed files..."));
+  try {
+    const [detail, pii, idBytes, selfieBytes] = await Promise.all([
+      api(`/api/admin/identity/${item.attemptId}`).then((r) => r.json()),
+      blobJson(item.attemptId, "pii"), blob(item.attemptId, "id"), blob(item.attemptId, "selfie"),
+    ]);
+    const url = (bytes) => { const u = URL.createObjectURL(new Blob([bytes], { type: "image/jpeg" })); urls.push(u); return u; };
+    const age = ageOn(pii.dob), a = detail.attempt;
+    const nameInput = h("input", { type: "text", value: pii.name, maxlength: "100" });
+    const reason = h("textarea", { placeholder: "Why? The learner will see this and can send new photos." });
+    const out = h("div", {});
+    const img = (src, alt) => h("img", { src, alt, onclick: () => window.open(src, "_blank") });
+
+    const approve = h("button", { class: "btn", onclick: async () => {
+      approve.disabled = true;
+      const r = await post(`/api/admin/identity/${item.attemptId}/approve`, { name: nameInput.value });
+      const j = await r.json();
+      if (r.ok) out.replaceChildren(h("p", { class: "note good" }, "Certificate issued: ", h("a", { href: `/verify?id=${j.certificateId}`, target: "_blank" }, j.certificateId)), h("button", { class: "btn plain", onclick: refresh }, "Next"));
+      else { approve.disabled = false; out.replaceChildren(h("p", { class: "note bad" }, `Not issued (${j.error}).`)); }
+    } }, "Approve and issue certificate");
+    const reject = h("button", { class: "btn danger", onclick: async () => {
+      if (!reason.value.trim()) { out.replaceChildren(h("p", { class: "note bad" }, "Write a reason first.")); return; }
+      const r = await post(`/api/admin/identity/${item.attemptId}/reject`, { reason: reason.value });
+      if (r.ok) refresh(); else out.replaceChildren(h("p", { class: "note bad" }, "Could not reject."));
+    } }, "Reject");
+
+    const events = a.events.filter((e) => e.kind !== "started" && e.kind !== "finished");
+    panel.replaceChildren(
+      h("div", { class: "card" },
+        h("h2", { style: "margin-top:0" }, "Who they say they are"),
+        h("table", {},
+          h("tr", {}, h("th", {}, "Name"), h("td", {}, pii.name)),
+          h("tr", {}, h("th", {}, "Date of birth"), h("td", {}, `${pii.dob} `, age < cfg.minAge ? h("span", { class: "tag bad" }, `age ${age}: under ${cfg.minAge}, reject`) : h("span", { class: "tag good" }, `age ${age}`))),
+          h("tr", {}, h("th", {}, "Country"), h("td", {}, pii.country)),
+          h("tr", {}, h("th", {}, "Email"), h("td", {}, pii.email)))),
+      h("div", { class: "imgs" },
+        h("div", {}, h("p", { class: "muted" }, "ID document"), img(url(idBytes), "The ID document")),
+        h("div", {}, h("p", { class: "muted" }, "Face photo"), img(url(selfieBytes), "The face photo"))),
+      h("div", { class: "card" },
+        h("h2", { style: "margin-top:0" }, "The exam"),
+        h("p", {}, `Score ${a.score} of ${a.total}. Review flag: `, h("span", { class: events.length ? "tag warn" : "tag good" }, a.review_status)),
+        events.length ? h("table", {}, h("tr", {}, h("th", {}, "When"), h("th", {}, "Event"), h("th", {}, "Question"), h("th", {}, "Detail")),
+          ...events.map((e) => h("tr", {}, h("td", {}, fmtTime(e.at)), h("td", {}, e.kind), h("td", {}, e.q ?? ""), h("td", {}, e.detail ?? "")))) : h("p", { class: "muted" }, "No tab or connection events.")),
+      h("div", { class: "card" },
+        h("h2", { style: "margin-top:0" }, "Decide"),
+        h("p", { class: "muted" }, "Check: the name matches the ID. The ID looks real, is readable and has not expired. The face matches the ID photo. They are old enough."),
+        h("label", { class: "field" }, h("span", { class: "lab" }, "Name to print on the certificate"), nameInput),
+        approve,
+        h("label", { class: "field", style: "margin-top:22px" }, h("span", { class: "lab" }, "Or reject with a reason"), reason),
+        reject, out));
+  } catch {
+    panel.replaceChildren(h("p", { class: "note bad" }, "Could not open this submission. The private key may not match, or the files were already deleted."));
+  }
+}
+
+// ---------- certificates ----------
+async function certsView(body) {
+  body.replaceChildren(h("p", { class: "muted" }, "Loading..."));
+  const rows = await (await api("/api/admin/certificates")).json();
+  const msg = h("div", {});
+  const tr = (c) => {
+    const reason = h("input", { type: "text", placeholder: "Reason for revoking", style: "min-width:14em" });
+    const act = c.status === "valid"
+      ? h("span", {}, reason, " ", h("button", { class: "btn danger", onclick: async () => { if (!reason.value.trim()) { msg.replaceChildren(h("p", { class: "note bad" }, "Write a reason first.")); return; } await post(`/api/admin/certificates/${c.id}/revoke`, { reason: reason.value }); certsView(body); } }, "Revoke"))
+      : h("span", {}, c.revoked_reason ?? "", " ", h("button", { class: "btn plain", onclick: async () => { await post(`/api/admin/certificates/${c.id}/restore`, {}); certsView(body); } }, "Restore"));
+    return h("tr", {}, h("td", {}, h("a", { href: `/verify?id=${c.id}`, target: "_blank" }, c.id)), h("td", {}, c.holder_name), h("td", {}, c.course),
+      h("td", {}, new Date(c.issued_at).toISOString().slice(0, 10)), h("td", {}, h("span", { class: c.status === "valid" ? "tag good" : "tag bad" }, c.status)), h("td", {}, act));
+  };
+  body.replaceChildren(h("h2", { style: "margin-top:0" }, `Issued (${rows.length})`), msg,
+    rows.length ? h("table", {}, h("tr", {}, ...["Id", "Name", "Course", "Issued", "Status", ""].map((x) => h("th", {}, x))), ...rows.map(tr)) : h("p", { class: "muted" }, "No certificates yet."));
+}
+
+lock();
+</script>
+</body>
+</html>

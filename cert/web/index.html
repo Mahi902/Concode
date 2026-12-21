@@ -79,6 +79,15 @@ pre.code { background: var(--code-bg); color: var(--code-ink); border-radius: 14
 #away.on { display: grid; }
 #away div { max-width: 420px; }
 
+.field { display: block; margin: 14px 0; }
+.field .lab { display: block; font-weight: 800; margin-bottom: 4px; }
+.field .hint, .hint { display: block; color: var(--muted); font-size: .9rem; margin-top: 4px; }
+.field input[type=text], .field input[type=email], .field input[type=date] { width: 100%; font: inherit; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
+.field input[type=file] { width: 100%; font: inherit; }
+.prev img { max-width: 100%; max-height: 220px; border-radius: 12px; border: 2px solid var(--line); display: block; }
+a.btn { text-decoration: none; }
+.fine { margin-top: 28px; font-size: .95rem; }
+.fine a { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
 </style>
 </head>
@@ -87,25 +96,16 @@ pre.code { background: var(--code-bg); color: var(--code-ink); border-radius: 14
 <div id="away" role="alertdialog" aria-live="assertive"><div><h2>Come back to the exam</h2><p>You have left this tab or window. Return now or the exam will end.</p></div></div>
 <main class="wrap" id="app"></main>
 
+<script src="/ui.js"></script>
+<script src="/vault.js"></script>
+<script src="/claim.js"></script>
 <script>
 "use strict";
 const app = document.getElementById("app");
 const bar = document.getElementById("bar");
 const awayBox = document.getElementById("away");
 
-// Tiny DOM helper. Server text is only ever inserted as text, never as HTML.
-const h = (tag, props, ...kids) => {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(props || {})) {
-    if (k === "class") el.className = v;
-    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
-    else if (v === true) el.setAttribute(k, "");
-    else if (v !== false && v != null) el.setAttribute(k, v);
-  }
-  for (const kid of kids.flat()) if (kid != null) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
-  return el;
-};
-const show = (...nodes) => { app.replaceChildren(...nodes); window.scrollTo(0, 0); };
+const show = (...nodes) => { app.replaceChildren(...nodes.flat().filter((n) => n != null && n !== false)); window.scrollTo(0, 0); };
 
 // ---- state ----
 let cfg = null;          // rules from /api/config
@@ -140,7 +140,9 @@ function intro() {
   agree.addEventListener("change", () => { go.disabled = !agree.checked; });
   show(
     h("h1", {}, "Python Master exam"),
-    h("p", { class: "muted" }, "This is the test version of the certification exam. Certificates are not issued yet."),
+    h("p", { class: "muted" }, cfg.identityEnabled && cfg.certificatesEnabled
+      ? "Pass the exam, then confirm who you are to receive a signed certificate that anyone can check."
+      : "This is the test version of the certification exam. Certificates are not switched on yet."),
     h("ul", { class: "rules" },
       h("li", {}, `${cfg.paperSize} questions, all multiple choice, shown one at a time. You cannot go back.`),
       h("li", {}, "Every question has its own timer, run by the server. When it ends, the next question appears and the missed one scores nothing."),
@@ -151,7 +153,16 @@ function intro() {
     ),
     h("label", { class: "check", for: "agree" }, agree, h("span", {}, "I have read the rules and I am ready to start.")),
     go,
+    Claim.remembered() ? h("p", { class: "fine" }, h("a", { href: "#", onclick: (e) => { e.preventDefault(); claimScreen(Claim.remembered()); } }, "Continue to my certificate")) : null,
+    h("p", { class: "fine" }, h("a", { href: "/verify" }, "Check someone's certificate")),
   );
+}
+
+function claimScreen(id) {
+  attemptId = id;
+  const box = h("div", {});
+  show(h("h1", {}, "Your certificate"), box, h("p", { class: "fine" }, h("a", { href: "/" }, "Back to the start")));
+  Claim.mount(box, id, cfg);
 }
 
 function connecting(text) { show(h("h1", {}, "Python Master exam"), h("p", { class: "muted" }, text)); }
@@ -184,10 +195,12 @@ function resultView(r) {
       h("div", { class: "big" }, `${r.score} / ${r.total}`),
       h("p", { class: "muted" }, `${r.percent}% (above ${cfg.passAbovePercent}% needed)`),
       !passed && r.reason ? h("p", {}, REASONS[r.reason] || "The exam ended.") : null,
-      passed ? h("p", {}, "Well done. Identity checks and the certificate are not built yet, so nothing is issued from this test version.") : null,
+      passed ? h("p", {}, "Well done, you passed.") : null,
+      passed ? h("div", { id: "claim", style: "margin-top:18px" }) : null,
       h("p", { style: "margin-top:22px" }, h("button", { class: "btn", onclick: () => { store.set("attempt", null); intro(); } }, "Back to the start")),
     ),
   );
+  if (passed && attemptId) Claim.mount(document.getElementById("claim"), attemptId, cfg);
 }
 
 // ---- clock (display only; the server decides when time is up) ----
@@ -285,13 +298,16 @@ document.addEventListener("keydown", (e) => {
   try { cfg = await (await fetch("/api/config")).json(); }
   catch { show(h("h1", {}, "Exam unavailable"), h("p", {}, "The exam server did not answer. Try again in a moment.")); return; }
 
+  const claimId = new URLSearchParams(location.search).get("claim");
+  if (claimId && /^[0-9a-f-]{36}$/.test(claimId)) { claimScreen(claimId); return; }
+
   // Resume after a reload if the attempt is still alive.
   const saved = store.get("attempt");
   if (saved) {
     try {
       const r = await (await fetch(`/api/attempts/${saved}/result`)).json();
       if (r.status === "running") { attemptId = saved; connecting("Reconnecting to your exam..."); open(); return; }
-      if (r.status === "passed" || r.status === "failed") { resultView(r); return; }
+      if (r.status === "passed" || r.status === "failed") { attemptId = saved; resultView(r); return; }
     } catch { /* fall through to the start screen */ }
     store.set("attempt", null);
   }

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Make your keys | Concode</title>
+<link rel="stylesheet" href="/site.css">
+<style>
+textarea.mono { font-size: .8rem; min-height: 74px; word-break: break-all; }
+.box { border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 14px 0; background: var(--surface); }
+.box.danger { border-color: var(--bad); }
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <h1>Make your keys</h1>
+  <p class="muted">Do this once, on your own computer. Every key is made inside this page, in your browser. Nothing is sent anywhere, and nothing here touches the exam server.</p>
+  <p><button class="btn" id="go">Make my keys</button> <span class="muted" id="busy"></span></p>
+  <div id="out" hidden></div>
+</main>
+<script src="/ui.js"></script>
+<script>
+"use strict";
+const b64url = (u8) => btoa(String.fromCharCode(...u8)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+function secretBox(title, nameInGithub, value, help) {
+  const ta = h("textarea", { class: "mono", readonly: true, "aria-label": title }); ta.value = value;
+  const copy = h("button", { class: "btn plain", type: "button", onclick: async (e) => { try { await navigator.clipboard.writeText(value); e.target.textContent = "Copied"; } catch { ta.select(); e.target.textContent = "Selected: press Ctrl+C"; } } }, "Copy");
+  return h("div", { class: "box" }, h("strong", {}, title), h("p", { class: "muted" }, "GitHub secret name: ", h("code", {}, nameInGithub), ". ", help), ta, h("div", { class: "row", style: "margin-top:8px" }, copy));
+}
+
+document.getElementById("go").addEventListener("click", async (e) => {
+  const busy = document.getElementById("busy"), out = document.getElementById("out");
+  e.target.disabled = true; busy.textContent = "Working. This takes a few seconds...";
+  try {
+    const admin = b64url(crypto.getRandomValues(new Uint8Array(32)));
+    const sign = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
+    const signingKey = JSON.stringify(await crypto.subtle.exportKey("jwk", sign.privateKey));
+    const vault = await crypto.subtle.generateKey({ name: "RSA-OAEP", modulusLength: 3072, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["encrypt", "decrypt"]);
+    const vaultPublic = JSON.stringify(await crypto.subtle.exportKey("jwk", vault.publicKey));
+    const vaultPrivate = JSON.stringify(await crypto.subtle.exportKey("jwk", vault.privateKey));
+
+    const file = new Blob([vaultPrivate], { type: "application/json" });
+    const dl = h("a", { class: "btn", href: URL.createObjectURL(file), download: "vault-private.jwk.json" }, "Download vault-private.jwk.json");
+
+    out.replaceChildren(
+      h("h2", {}, "Step 1: save your private key file now"),
+      h("div", { class: "box danger" },
+        h("p", {}, h("strong", {}, "This file opens every learner's ID photo. "), "Download it, then keep copies somewhere safe and private (a password manager, and a USB stick). If you lose it, nobody can open the stored documents. If someone else gets it, they can."),
+        h("p", { class: "note bad" }, "Never put this file on GitHub, never paste it into a chat, and never upload it to the exam site except into your own admin page."),
+        dl),
+      h("h2", {}, "Step 2: add three secrets to GitHub"),
+      h("p", { class: "muted" }, "Open your Concode repo, Settings, Secrets and variables, Actions, New repository secret. Make three, one for each box below, copying the name and the value exactly."),
+      secretBox("Admin token", "ADMIN_TOKEN", admin, "This is your password for the admin page."),
+      secretBox("Certificate signing key", "SIGNING_KEY", signingKey, "Signs every certificate. Keep it secret."),
+      secretBox("Vault public key", "VAULT_PUBLIC_KEY", vaultPublic, "Locks learner files. It is safe because it can only lock, not open."),
+      h("h2", {}, "Step 3: switch it on"),
+      h("p", {}, "In GitHub, open Actions, choose Deploy certification, press Run workflow. When it turns green, the identity checks and certificates are live, and you can open ", h("code", {}, "/admin.html"), " on your site."),
+      h("p", { class: "muted" }, "When you have finished, close this page. If you lose the admin token, run this page again and replace the three secrets together with a new private key. Old documents sealed with the old key will no longer open."));
+    out.hidden = false; busy.textContent = "";
+  } catch (err) {
+    busy.textContent = "";
+    out.hidden = false; out.replaceChildren(h("p", { class: "note bad" }, "Your browser could not make the keys (" + (err.message || err) + "). Try a recent Chrome, Edge, Firefox or Safari."));
+    e.target.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Check a certificate | Concode</title>
+<link rel="stylesheet" href="/site.css">
+<style>
+.sheet { container-type: inline-size; width: min(100%, 1100px); margin: 18px auto; }
+/* The certificate is paper: it keeps its own colours in light and dark mode. */
+.cert { --ink: #14213d; --soft: #5a6275; --accent: #e8452c;
+  position: relative; aspect-ratio: 297 / 210; background: #fdfdfb; color: var(--ink); padding: 2.2cqw; overflow: hidden;
+  box-shadow: 0 10px 40px rgba(20, 33, 61, .18); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cert .frame { position: absolute; inset: 2.2cqw; border: .35cqw solid var(--ink); }
+.cert .frame::before { content: ""; position: absolute; inset: .7cqw; border: .12cqw solid var(--ink); }
+.cert .inner { position: absolute; inset: 4.2cqw; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cert .brand { font-weight: 900; letter-spacing: .5cqw; text-transform: uppercase; font-size: 1.5cqw; display: flex; align-items: center; gap: 1cqw; margin-top: 1.2cqw; }
+.cert .brand i { width: 1.6cqw; height: 1.6cqw; background: var(--accent); border-radius: .4cqw; display: inline-block; }
+.cert .kicker { margin: 3cqw 0 0; font-size: 1.7cqw; color: var(--soft); letter-spacing: .15cqw; }
+.cert .name { font: italic 700 5.6cqw/1.15 Georgia, "Times New Roman", serif; margin: 1.2cqw 0 0; padding: 0 2cqw .8cqw; border-bottom: .15cqw solid var(--accent); max-width: 100%; overflow-wrap: anywhere; }
+.cert .name.m { font-size: 4.2cqw; } .cert .name.l { font-size: 3.2cqw; }
+.cert .has { margin: 2.2cqw 0 0; font-size: 1.7cqw; color: var(--soft); }
+.cert .course { font-weight: 900; font-size: 4.2cqw; letter-spacing: .4cqw; text-transform: uppercase; margin: .6cqw 0 0; }
+.cert .body { margin: 1.4cqw 0 0; max-width: 64%; font-size: 1.55cqw; line-height: 1.5; color: var(--soft); }
+.cert .foot { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 2cqw; }
+.cert .foot .l { text-align: left; font-size: 1.5cqw; line-height: 1.5; }
+.cert .foot .l b { display: block; font-size: 1.15cqw; letter-spacing: .15cqw; text-transform: uppercase; color: var(--soft); }
+.cert .mid { display: flex; flex-direction: column; align-items: center; gap: .4cqw; font-size: 1.1cqw; color: var(--soft); }
+.cert .mid svg { width: 9cqw; height: 9cqw; display: block; background: #fff; }
+.cert .mid .cid { font: 700 1.35cqw "JetBrains Mono", ui-monospace, monospace; color: var(--ink); letter-spacing: .1cqw; }
+.cert .r { text-align: right; font-size: 1.5cqw; }
+.cert .sig { height: 5.4cqw; max-width: 22cqw; object-fit: contain; display: block; margin-left: auto; }
+.cert .sigtext { font: italic 700 3cqw Georgia, serif; display: block; }
+.cert .sigline { border-top: .12cqw solid var(--ink); margin-top: .4cqw; padding-top: .4cqw; line-height: 1.35; }
+.cert .sigline small { display: block; color: var(--soft); font-size: 1.15cqw; }
+.cert .stamp { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.cert .stamp span { transform: rotate(-18deg); border: .8cqw solid #d23b3b; color: #d23b3b; font-weight: 900; font-size: 11cqw; letter-spacing: 1cqw; padding: .5cqw 3cqw; opacity: .75; background: rgba(255,255,255,.5); }
+.facts { display: grid; grid-template-columns: 9em 1fr; gap: 4px 14px; margin: 0; }
+.facts dt { font-weight: 800; color: var(--muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+details pre { background: var(--code-bg); color: var(--code-ink); padding: 12px; border-radius: 12px; overflow-x: auto; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .wrap { padding: 0; max-width: none; }
+  .sheet { width: 297mm; margin: 0; }
+  .cert { box-shadow: none; width: 297mm; height: 210mm; aspect-ratio: auto; }
+}
+</style>
+</head>
+<body>
+<main class="wrap wide" id="app"></main>
+<script src="/ui.js"></script>
+<script src="/vendor/qrcode.js"></script>
+<script>
+"use strict";
+const app = document.getElementById("app");
+const SIGNER = { name: "Mohtadi Azad Mahi", title: "Creator of Concode" };
+const unb64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+const show = (...n) => app.replaceChildren(...n);
+
+function lookupForm(msg) {
+  const input = h("input", { type: "text", id: "cid", placeholder: "CNC-PY-XXXX-XXXX", autocomplete: "off", spellcheck: "false" });
+  const form = h("form", { class: "row", onsubmit: (e) => { e.preventDefault(); const v = input.value.trim().toUpperCase(); if (v) location.href = `/verify?id=${encodeURIComponent(v)}`; } },
+    input, h("button", { class: "btn", type: "submit" }, "Check"));
+  show(h("div", { class: "wrap", style: "padding:0;max-width:640px" },
+    h("h1", {}, "Check a certificate"),
+    h("p", { class: "muted" }, "Type the certificate id printed at the bottom of the certificate."),
+    msg ? h("p", { class: "note bad" }, msg) : null, form));
+}
+
+function qrSvg(text) {
+  const qr = qrcode(0, "M"); qr.addData(text); qr.make();
+  const n = qr.getModuleCount(), NS = "http://www.w3.org/2000/svg";
+  let d = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + 1} ${r + 1}h1v1h-1z`;
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${n + 2} ${n + 2}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "QR code that opens this certificate check");
+  const path = document.createElementNS(NS, "path"); path.setAttribute("d", d); path.setAttribute("fill", "#14213d");
+  svg.append(path);
+  return svg;
+}
+
+/** Re-checks the signature in the visitor's own browser, so the server does not have to be trusted. */
+async function checkSignature(d, payload) {
+  try {
+    const key = await crypto.subtle.importKey("jwk", d.publicKey, { name: "Ed25519" }, false, ["verify"]);
+    const ok = await crypto.subtle.verify({ name: "Ed25519" }, key, unb64(d.signature), new TextEncoder().encode(d.payload));
+    return ok ? "ok" : "bad";
+  } catch { return "unsupported"; }
+}
+
+function signatureBlock() {
+  const img = h("img", { class: "sig", src: "/signature.png", alt: `Signature of ${SIGNER.name}` });
+  const holder = h("span", {}, img);
+  img.addEventListener("error", () => holder.replaceChildren(h("span", { class: "sigtext" }, SIGNER.name)));
+  return holder;
+}
+
+function certificate(p, revoked, url) {
+  const nameClass = p.name.length > 38 ? "name l" : p.name.length > 24 ? "name m" : "name";
+  return h("div", { class: "sheet" },
+    h("div", { class: "cert", role: "img", "aria-label": `Certificate: ${p.name}, ${p.course}, issued ${p.issued}` },
+      h("div", { class: "frame" }),
+      h("div", { class: "inner" },
+        h("div", { class: "brand" }, h("i", {}), "Concode"),
+        h("p", { class: "kicker" }, "THIS CERTIFIES THAT"),
+        h("div", { class: nameClass }, p.name),
+        h("p", { class: "has" }, "has passed the"),
+        h("div", { class: "course" }, p.course),
+        h("p", { class: "body" }, "certification exam: a timed, multiple-choice exam with a pass mark above 80%. The holder's identity was checked by the Concode team."),
+        h("div", { class: "foot" },
+          h("div", { class: "l" }, h("b", {}, "Date issued"), p.issued),
+          h("div", { class: "mid" }, qrSvg(url), h("span", { class: "cid" }, p.id), h("span", {}, "Check it at " + location.host + "/verify")),
+          h("div", { class: "r" }, signatureBlock(), h("div", { class: "sigline" }, SIGNER.name, h("small", {}, SIGNER.title))),
+        ),
+      ),
+      revoked ? h("div", { class: "stamp" }, h("span", {}, "REVOKED")) : null,
+    ));
+}
+
+async function load() {
+  const id = (new URLSearchParams(location.search).get("id") || "").trim().toUpperCase();
+  if (!id) { lookupForm(); return; }
+  show(h("p", { class: "muted" }, "Checking..."));
+  let res;
+  try { res = await fetch(`/api/certificates/${encodeURIComponent(id)}`); } catch { lookupForm("Could not reach the server. Try again in a moment."); return; }
+  if (res.status === 404) { lookupForm(`No certificate with the id ${id} was found. Check the id and try again.`); return; }
+  const d = await res.json();
+  const p = JSON.parse(d.payload);
+  const sig = await checkSignature(d);
+  const revoked = d.status === "revoked";
+  const matches = p.id === d.id && p.id === id;
+  const trusted = matches && (sig === "ok" || (sig === "unsupported" && d.signatureValid));
+
+  let banner;
+  if (!trusted) banner = h("p", { class: "note bad" }, "Warning: this certificate's signature does not match. Do not trust it.");
+  else if (revoked) banner = h("p", { class: "note bad" }, `This certificate was revoked on ${d.revokedAt}${d.revokedReason ? ". Reason: " + d.revokedReason : ""}. It is not valid.`);
+  else banner = h("p", { class: "note good" }, sig === "ok" ? "Valid certificate. The signature was checked in your own browser." : "Valid certificate. Your browser cannot re-check signatures, so the server checked it.");
+
+  const url = `${location.origin}/verify?id=${p.id}`;
+  document.title = `${p.name} - ${p.course} | Concode`;
+  show(
+    h("div", { class: "no-print" },
+      h("h1", {}, "Certificate check"),
+      banner,
+      h("div", { class: "row" },
+        h("button", { class: "btn", onclick: () => print() }, "Print or save as PDF"),
+        h("button", { class: "btn plain", onclick: async (e) => { try { await navigator.clipboard.writeText(url); e.target.textContent = "Link copied"; } catch { e.target.textContent = url; } } }, "Copy link"),
+        h("a", { class: "btn plain", href: "/verify" }, "Check another")),
+      h("p", { class: "muted", style: "margin-top:10px" }, "To save a PDF: press the print button, then choose Save as PDF as the printer."),
+    ),
+    certificate(p, revoked, url),
+    h("div", { class: "no-print" },
+      h("h2", {}, "The facts"),
+      h("dl", { class: "facts" },
+        h("dt", {}, "Holder"), h("dd", {}, p.name),
+        h("dt", {}, "Course"), h("dd", {}, p.course),
+        h("dt", {}, "Issued"), h("dd", {}, p.issued),
+        h("dt", {}, "Certificate id"), h("dd", {}, p.id),
+        h("dt", {}, "Status"), h("dd", {}, revoked ? "Revoked" : "Valid")),
+      h("details", { style: "margin-top:18px" },
+        h("summary", {}, "Technical proof (for anyone who wants to check the maths)"),
+        h("p", { class: "muted" }, "The certificate text below was signed with Ed25519. The public key and signature let anyone verify it with standard tools."),
+        h("pre", {}, `signed text:\n${d.payload}\n\nsignature (base64):\n${d.signature}\n\npublic key (JWK):\n${JSON.stringify(d.publicKey)}`)),
+    ));
+}
+load();
+</script>
+</body>
+</html>
