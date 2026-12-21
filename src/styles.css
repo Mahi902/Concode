@@ -665,10 +665,25 @@ body.ide-open { overflow: hidden; overscroll-behavior: none; }
 .tk-fn { color: #6fd3ff; }
 .tk-call { color: #8fb8ff; }
 .tk-def { color: #ffd86b; font-weight: 700; }
+.tk-bm { background: rgba(124, 240, 192, .28); outline: 1px solid #7ff0c0; border-radius: 3px; }
+.tk-bm.bad { background: rgba(255, 90, 110, .35); outline-color: #ff5a6e; }
+.tk-find { background: rgba(255, 200, 80, .28); border-radius: 3px; }
+.tk-find.cur { background: rgba(255, 200, 80, .6); outline: 1px solid #ffc766; }
 .keys { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; background: #12152b; scrollbar-width: none; }
 .keys::-webkit-scrollbar { display: none; }
 .key { flex: none; min-width: 38px; height: 38px; padding: 0 10px; border-radius: 10px; border: 0; border-bottom: 3px solid #0b0d1d; background: #2c3156; color: #e9ecff; font: 700 1.05rem "JetBrains Mono", monospace; }
 .key.wide { padding: 0 16px; background: var(--grape); border-bottom-color: #4a35b8; }
+.key.act { background: #232850; color: #c9b8ff; font: 800 .8rem "Nunito", system-ui, sans-serif; }
+.key.act.on { background: #7c5cff; color: #fff; }
+.find-bar { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; background: #171a34; border-bottom: 2px solid var(--code-line); }
+.find-row { display: flex; align-items: center; gap: 6px; }
+.find-in { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border-radius: 9px; border: 2px solid #2c3156; background: #0f1226; color: #e9ecff; font: 600 .9rem "JetBrains Mono", monospace; }
+.find-in:focus { outline: none; border-color: #7c5cff; }
+.find-count { flex: none; min-width: 36px; text-align: center; color: #9aa3d6; font: 800 .8rem "Nunito", system-ui, sans-serif; }
+.find-btn { flex: none; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 9px; border: 0; background: #2c3156; color: #e9ecff; font: 800 .8rem "Nunito", system-ui, sans-serif; }
+.find-btn.wide { padding: 0 14px; background: var(--grape); }
+.find-btn.on { background: #7c5cff; }
+.find-btn:disabled { opacity: .4; }
 .key:active { transform: translateY(2px); border-bottom-width: 1px; }
 
 .console { flex: 1; min-height: 0; margin: 0; overflow: auto; overscroll-behavior: contain; padding: 10px 14px; border-radius: 16px; background: var(--code-bg); color: var(--code-ink); border-bottom: 5px solid #0f1124; font: 400 .98rem/1.5 "JetBrains Mono", monospace; white-space: pre-wrap; word-break: break-word; }

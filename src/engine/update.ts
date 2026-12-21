@@ -1,5 +1,8 @@
 /** Build number of this app. The Android workflow sets it; it is 0 on the web. */
 declare const __APP_BUILD__: number;
+declare const __APP_RELEASE__: string;
+/** The feature release, from package.json. It goes up with every update that is pushed. */
+export const APP_RELEASE: string = __APP_RELEASE__;
 export const APP_BUILD: number = __APP_BUILD__;
 export const APP_VERSION = APP_BUILD > 0 ? `1.0.${APP_BUILD}` : "web";
 

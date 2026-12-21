@@ -24,7 +24,7 @@ const defaults: Settings = {
   introDone: false,
   name: "",
   dailyGoal: 60,
-  suggestions: false,
+  suggestions: true,
   codeWrap: false,
   reminders: { enabled: false, hour: 18, minute: 0, days: [0, 1, 2, 3, 4, 5, 6], streakSaver: true },
 };

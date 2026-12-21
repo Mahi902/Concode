@@ -5,7 +5,7 @@ import { href } from "../router";
 import { exportProgress, importProgress } from "../engine/progress";
 import { setSetting, useSettings } from "../engine/settings";
 import { confirmDialog } from "../engine/dialog";
-import { APP_BUILD, APP_VERSION, RELEASES_PAGE, checkForUpdate, type UpdateResult } from "../engine/update";
+import { APP_BUILD, APP_RELEASE, APP_VERSION, RELEASES_PAGE, checkForUpdate, type UpdateResult } from "../engine/update";
 
 const GOALS = [
   { xp: 30, label: "Relaxed" },
@@ -103,7 +103,7 @@ export default function SettingsPage() {
 
         <section className="panel">
           <h2 className="panel-title">About and updates</h2>
-          <p className="muted">Version {APP_VERSION}</p>
+          <p className="muted">Version {APP_VERSION} (release {APP_RELEASE})</p>
           <button className="btn primary" onClick={check} disabled={update === "checking"}>
             {update === "checking" ? "Checking..." : "Check for updates"}
           </button>
@@ -123,7 +123,7 @@ export default function SettingsPage() {
         </section>
 
         <p className="muted small center">
-          Concode {APP_VERSION}. Made by{" "}
+          Concode {APP_VERSION} (release {APP_RELEASE}). Made by{" "}
           <a className="link" href="https://github.com/Mahi902" target="_blank" rel="noopener noreferrer">Mahi902</a>.
         </p>
       </main>
